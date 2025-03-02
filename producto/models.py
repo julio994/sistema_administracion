@@ -7,5 +7,5 @@ class Producto(models.Model):
     disponibilidad= models.BooleanField(default=True)
     foto= models.ImageField(upload_to="fotos", null=True, blank=True)
 
-    def __dtr__(self):
+    def __str__(self):
         return self.nombre
