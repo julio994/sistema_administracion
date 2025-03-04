@@ -9,6 +9,13 @@
 <body>
     <h1>SISTEMA </H2>
 
+        {% if user.is_authenticated %}
+            {{user.username}} 
+        {% else %}
+            <a href="{% url "Login" %}"> Login</a>
+        {% endif %}
+
+
     {% block content %} 
 
     {% endblock content%}
