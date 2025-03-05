@@ -23,10 +23,10 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('producto/', include('producto.urls')),
     path('usuarios/', include('users.urls')),
-    path("pedidos/", include("orden.urls")),
+    path("orden/", include("orden.urls")),
     path("estacion/", include("estacion.urls")),
     path("medida/", include("medida.urls")),
-    path("insumo/", include("insumo.urls")),
+    path("compra/", include("compra.urls")),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
