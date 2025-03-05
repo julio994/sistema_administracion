@@ -1,0 +1,6 @@
+<form action="{% url "crear_medida"%}" method='post'>
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Agregar</button>
+
+</form>

@@ -25,6 +25,7 @@ urlpatterns = [
     path('usuarios/', include('users.urls')),
     path("pedidos/", include("orden.urls")),
     path("estacion/", include("estacion.urls")),
+    path("medida/", include("medida.urls")),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

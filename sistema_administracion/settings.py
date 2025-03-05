@@ -45,7 +45,8 @@ INSTALLED_APPS = [
     'producto',
     'users',
     'orden',
-    'estacion'
+    'estacion',
+    'medida'
 ]
 
 MIDDLEWARE = [
