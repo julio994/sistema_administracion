@@ -40,10 +40,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'crispy_forms',
+    'rest_framework',
     'crispy_tailwind',
     'producto',
     'users',
-    'orden'
+    'orden',
+    'estacion'
 ]
 
 MIDDLEWARE = [
@@ -139,3 +141,11 @@ CRISPY_TEMPLATE_PACK= "tailwind"
 LOGIN_REDIRECT_URL= "lista_productos"
 LOGOUT_REDIRECT_URL= "lista_productos"
 LOGIN_URL='login'
+
+REST_FRAMEWORK = {
+    # Use Django's standard `django.contrib.auth` permissions,
+    # or allow read-only access for unauthenticated users.
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly'
+    ]
+}
