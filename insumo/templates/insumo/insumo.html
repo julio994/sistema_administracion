@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold text-gray-700 mb-4">Lista de Insumos</h1>
+    
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-200 shadow-md rounded-lg">
+            <thead class="bg-gray-800 text-white">
+                <tr>
+                    <th class="py-3 px-4 text-left">Nombre</th>
+                    <th class="py-3 px-4 text-left">Estación</th>
+                    <th class="py-3 px-4 text-left">Medida</th>
+                    <th class="py-3 px-4 text-center">Cantidad Inicial</th>
+                    <th class="py-3 px-4 text-center">Cantidad Compra</th>
+                    <th class="py-3 px-4 text-center">Cantidad Venta</th>
+                    <th class="py-3 px-4 text-center">Cantidad Total</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                {% for insumo in insumos %}
+                <tr class="border-t border-gray-200 hover:bg-gray-100">
+                    <td class="py-3 px-4">{{ insumo.nombre }}</td>
+                    <td class="py-3 px-4">{{ insumo.estacion }}</td>
+                    <td class="py-3 px-4">{{ insumo.medida }}</td>
+                    <td class="py-3 px-4 text-center">{{ insumo.cantidad_inicial }}</td>
+                    <td class="py-3 px-4 text-center">{{ insumo.cantidad_compra }}</td>
+                    <td class="py-3 px-4 text-center">{{ insumo.cantidad_venta }}</td>
+                    <td class="py-3 px-4 text-center font-bold">{{ insumo.cantidad_total }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="py-4 text-center text-gray-500">No hay insumos registrados</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

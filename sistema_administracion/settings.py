@@ -46,7 +46,8 @@ INSTALLED_APPS = [
     'users',
     'orden',
     'estacion',
-    'medida'
+    'medida',
+    'insumo'
 ]
 
 MIDDLEWARE = [
