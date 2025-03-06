@@ -1,6 +1,5 @@
 from django.db import models
 from insumo.models import Insumo
-from medida.models import Medida
 from django.dispatch import receiver
 
 class Compra(models.Model):

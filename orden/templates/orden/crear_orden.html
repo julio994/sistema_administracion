@@ -1,59 +1,78 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
-  <h2 class="text-2xl font-bold mb-4">Crear Orden</h2>
 
-  <form method="post" class="space-y-4">
-    {% csrf_token %}
-    
-    <div class="p-4 border rounded-lg bg-gray-50">
-      <h3 class="font-semibold text-lg mb-2">Datos de la Orden</h3>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label class="block font-medium text-gray-700">{{ form.user.label }}</label>
-          {{ form.user }}
-        </div>
-        <div>
-          <label class="block font-medium text-gray-700">{{ form.order_date.label }}</label>
-          {{ form.order_date }}
-        </div>
-        <div>
-          <label class="block font-medium text-gray-700">{{ form.is_active.label }}</label>
-          {{ form.is_active }}
-        </div>
-      </div>
-    </div>
+<!-- Lista de Productos en Cards -->
+<div class="grid grid-cols-3 gap-4">
+  {% for producto in productos %}
+  <div class="card border p-4 cursor-pointer" 
+       data-nombre="{{ producto.nombre }}" 
+       data-precio="{{ producto.precio }}"
+       onclick="agregarProducto(this)">
+      <h3 class="text-lg font-bold">{{ producto.nombre }}</h3>
+      <p class="text-gray-600">Precio: ${{ producto.precio }}</p>
+  </div>
+  {% endfor %}
+</div>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  {{ formset.management_form }}
 
-    <h3 class="font-semibold text-lg mt-4">Productos</h3>
-    {{ formset.management_form }}
-
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse border border-gray-300">
-        <thead class="bg-gray-100">
+  <table>
+      <thead>
           <tr>
-            <th class="border border-gray-300 px-4 py-2">Producto</th>
-            <th class="border border-gray-300 px-4 py-2">Valor</th>
-            <th class="border border-gray-300 px-4 py-2">Cantidad</th>
-            <th class="border border-gray-300 px-4 py-2">Total</th>
+              <th>Producto</th>
+              <th>Valor</th>
+              <th>Cantidad</th>
+              <th>Total</th>
           </tr>
-        </thead>
-        <tbody>
+      </thead>
+      <tbody id="tabla-productos">
           {% for form in formset %}
           <tr>
-            <td class="border border-gray-300 px-4 py-2">{{ form.producto }}</td>
-            <td class="border border-gray-300 px-4 py-2">{{ form.valor }}</td>
-            <td class="border border-gray-300 px-4 py-2">{{ form.cantidad }}</td>
-            <td class="border border-gray-300 px-4 py-2">{{ form.total }}</td>
+              <td>
+                  <input type="text" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="border p-1 w-full producto-input" readonly>
+              </td>
+              <td>
+                  <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 w-full valor-input">
+              </td>
+              <td>
+                  <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:1 }}" class="border p-1 w-full cantidad-input">
+              </td>
+              <td class="total-cell">
+                  {{ form.total }}
+              </td>
           </tr>
           {% endfor %}
-        </tbody>
-      </table>
-    </div>
+      </tbody>
+  </table>
 
-    <button type="submit" class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-      Guardar Orden
-    </button>
-  </form>
-</div>
+  <button type="submit">Guardar Orden</button>
+</form>
+
+
+
+<script>
+  function agregarProducto(card) {
+    let nombre = card.getAttribute("data-nombre");
+    let precio = card.getAttribute("data-precio");
+
+    // Buscar la primera fila vacía en la tabla
+    let filas = document.querySelectorAll("#tabla-productos tr");
+    for (let fila of filas) {
+        let inputProducto = fila.querySelector(".producto-input");
+        let inputValor = fila.querySelector(".valor-input");
+
+        // Si el campo de producto está vacío, llenarlo con la selección
+        if (!inputProducto.value) {
+            inputProducto.value = nombre;
+            inputValor.value = precio;
+            break; // Detener el bucle después de llenar una fila
+        }
+    }
+}
+</script>
+
+
 {% endblock %}
