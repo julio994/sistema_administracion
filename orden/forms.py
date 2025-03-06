@@ -1,8 +1,22 @@
-from django.forms import ModelForm
-from .models import OrdenProducto
+from django import forms
+from .models import Orden, OrdenProducto
+from django.forms import inlineformset_factory
 
+class OrdenForm(forms.ModelForm):
+    class Meta:
+        model = Orden
+        fields = ["user", "is_active"]  # `user` se asignará automáticamente en la vista
 
-class OrdenProductoForm(ModelForm):
+class OrdenProductoForm(forms.ModelForm):
     class Meta:
         model = OrdenProducto
-        fields = ["producto"]
+        fields = ["producto", "valor", "cantidad", "total"]
+
+# Crear el Formset para OrdenProducto, vinculado a Orden
+OrdenProductoFormSet = inlineformset_factory(
+    Orden, 
+    OrdenProducto, 
+    form=OrdenProductoForm,
+    extra=1,  # Número de filas vacías adicionales
+    can_delete=True  # Permitir eliminar productos de la orden
+)

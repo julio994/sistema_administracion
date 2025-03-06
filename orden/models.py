@@ -1,3 +1,4 @@
+
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -16,7 +17,9 @@ class Orden(models.Model):
 class OrdenProducto(models.Model):
     orden = models.ForeignKey(Orden, on_delete=models.CASCADE)
     producto = models.ForeignKey(Producto, on_delete=models.PROTECT)
+    valor = models.IntegerField(null=True, blank=True)
     cantidad = models.IntegerField(null=True, blank=True)
+    total = models.IntegerField(null=True, blank=True)
 
     def __str__(self) -> str:
         return f"{self.orden} - {self.producto}"

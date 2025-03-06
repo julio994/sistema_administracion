@@ -1,1 +1,59 @@
-hola 
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+  <h2 class="text-2xl font-bold mb-4">Crear Orden</h2>
+
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    
+    <div class="p-4 border rounded-lg bg-gray-50">
+      <h3 class="font-semibold text-lg mb-2">Datos de la Orden</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-medium text-gray-700">{{ form.user.label }}</label>
+          {{ form.user }}
+        </div>
+        <div>
+          <label class="block font-medium text-gray-700">{{ form.order_date.label }}</label>
+          {{ form.order_date }}
+        </div>
+        <div>
+          <label class="block font-medium text-gray-700">{{ form.is_active.label }}</label>
+          {{ form.is_active }}
+        </div>
+      </div>
+    </div>
+
+    <h3 class="font-semibold text-lg mt-4">Productos</h3>
+    {{ formset.management_form }}
+
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse border border-gray-300">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="border border-gray-300 px-4 py-2">Producto</th>
+            <th class="border border-gray-300 px-4 py-2">Valor</th>
+            <th class="border border-gray-300 px-4 py-2">Cantidad</th>
+            <th class="border border-gray-300 px-4 py-2">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for form in formset %}
+          <tr>
+            <td class="border border-gray-300 px-4 py-2">{{ form.producto }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ form.valor }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ form.cantidad }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ form.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <button type="submit" class="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+      Guardar Orden
+    </button>
+  </form>
+</div>
+{% endblock %}
