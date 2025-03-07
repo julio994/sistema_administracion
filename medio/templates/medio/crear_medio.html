@@ -1,0 +1,8 @@
+hola
+
+<form action="{% url "crear_medio"%}" method='post'>
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Agregar</button>
+
+</form>
