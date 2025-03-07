@@ -61,29 +61,6 @@
 </div>
 
 <script>
-
-    /*
-  function agregarProducto(card) {
-    let productoId = card.getAttribute("data-id");
-    let productoNombre = card.querySelector("h3").innerText;
-    let precio = card.getAttribute("data-precio").replace(",", ".");
-
-    let filas = document.querySelectorAll("#tabla-productos tr");
-    for (let fila of filas) {
-        let inputProducto = fila.querySelector(".producto-input");
-        let inputValor = fila.querySelector(".valor-input");
-        let productoNombreSpan = fila.querySelector(".producto-nombre");
-
-        if (!inputProducto.value) {
-            inputProducto.value = productoId;
-            productoNombreSpan.innerText = productoNombre;
-            inputValor.value = precio;
-            break;
-        }
-    }
-  }
-  */
-
   function agregarProducto(card) {
     let productoId = card.getAttribute("data-id");
     let productoNombre = card.querySelector("h3").innerText;
@@ -106,7 +83,10 @@
             // Actualiza el total
             let nuevoTotal = (parseFloat(inputCantidad.value) * precio).toFixed(2);
             totalCell.innerText = `$${nuevoTotal}`;
-            return;  // Salimos de la función para evitar usar otra fila
+
+            // Actualizar el subtotal
+            calcularSubtotal();
+            return;
         }
     }
 
@@ -124,11 +104,31 @@
             inputValor.value = precio.toFixed(2);
             inputCantidad.value = 1;
             totalCell.innerText = `$${precio.toFixed(2)}`;
+
+            // Actualizar el subtotal
+            calcularSubtotal();
             break;
         }
     }
-}
+  }
 
+  function calcularSubtotal() {
+    let total = 0;
+    let filas = document.querySelectorAll("#tabla-productos tr");
+
+    for (let fila of filas) {
+        let totalCell = fila.querySelector(".total-cell");
+        if (totalCell.innerText) {
+            total += parseFloat(totalCell.innerText.replace("$", "").replace(",", ".")) || 0;
+        }
+    }
+
+    // Escribir el valor en el campo de subtotal
+    let inputSubtotal = document.querySelector("#id_sub_total");
+    if (inputSubtotal) {
+        inputSubtotal.value = total.toFixed(2);
+    }
+  }
 </script>
 
 {% endblock %}

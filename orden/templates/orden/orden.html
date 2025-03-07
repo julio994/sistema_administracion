@@ -15,6 +15,14 @@
         <span class="text-lg font-semibold">Fecha de la Orden: </span>
         <span class="text-lg">{{ orden.order_date|date:"F j, Y H:m" }}</span>
     </div>
+    <div class="mb-2">
+        <span class="text-lg font-semibold">Medio de pago: </span>
+        <span class="text-lg">{{ orden.medio.nombre|title }}</span>
+    </div>
+    <div class="mb-2">
+        <span class="text-lg font-semibold">Cliente: </span>
+        <span class="text-lg">{{ orden.sub_total|title }}</span>
+    </div>
 
     <div class="mt-6">
         <h3 class="text-xl font-bold mb-2">Artículos en tu orden:</h3>
