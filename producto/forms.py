@@ -8,6 +8,7 @@ class ProductoForm(forms.Form):
     precio=forms.DecimalField(max_digits=10, decimal_places=1, label="precio")
     disponibilidad= forms.BooleanField(initial=True, label="disponibilidad")
     foto= forms.ImageField(label="foto",required=False)
+    
 
     def save(self):
         Producto.objects.create(

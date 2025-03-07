@@ -1,18 +1,18 @@
 from django.views.generic import DetailView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
+from django.views.generic import ListView
 
 from .models import Compra
 from .forms import CompraInsumoForm
 
 
-class CompraView(LoginRequiredMixin, DetailView):
+class CompraView(ListView):
     model = Compra
     template_name = "compra/compra.html"
-    context_object_name = "compra"
+    context_object_name = "compras"
 
-    def get_object(self, queryset=None):
-        return Compra.objects.filter(is_active=True, user=self.request.user).first()
+
 
 
 class CreateCompraInsumoView(LoginRequiredMixin, CreateView):
@@ -22,7 +22,7 @@ class CreateCompraInsumoView(LoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         compra, _ = Compra.objects.get_or_create(
-            is_active=True,
+            
             user=self.request.user,
         )
         form.instance.compra = compra

@@ -6,14 +6,15 @@
 <div class="grid grid-cols-3 gap-4">
   {% for producto in productos %}
   <div class="card border p-4 cursor-pointer" 
-       data-nombre="{{ producto.nombre }}" 
-       data-precio="{{ producto.precio }}"
+       data-id="{{ producto.id }}" 
+       data-precio="{{ producto.precio|floatformat:2 }}" 
        onclick="agregarProducto(this)">
       <h3 class="text-lg font-bold">{{ producto.nombre }}</h3>
       <p class="text-gray-600">Precio: ${{ producto.precio }}</p>
   </div>
   {% endfor %}
 </div>
+
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}
@@ -32,7 +33,8 @@
           {% for form in formset %}
           <tr>
               <td>
-                  <input type="text" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="border p-1 w-full producto-input" readonly>
+                  <input type="hidden" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="producto-input">
+                  <span class="producto-nombre"></span>  <!-- Nombre visible -->
               </td>
               <td>
                   <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 w-full valor-input">
@@ -51,28 +53,26 @@
   <button type="submit">Guardar Orden</button>
 </form>
 
-
-
 <script>
   function agregarProducto(card) {
-    let nombre = card.getAttribute("data-nombre");
-    let precio = card.getAttribute("data-precio");
+    let productoId = card.getAttribute("data-id");  // ID del producto
+    let productoNombre = card.querySelector("h3").innerText;  // Nombre visible
+    let precio = card.getAttribute("data-precio").replace(",", "."); // Reemplazar coma por punto
 
-    // Buscar la primera fila vacía en la tabla
     let filas = document.querySelectorAll("#tabla-productos tr");
     for (let fila of filas) {
         let inputProducto = fila.querySelector(".producto-input");
         let inputValor = fila.querySelector(".valor-input");
+        let productoNombreSpan = fila.querySelector(".producto-nombre");
 
-        // Si el campo de producto está vacío, llenarlo con la selección
         if (!inputProducto.value) {
-            inputProducto.value = nombre;
+            inputProducto.value = productoId;  // Guardar el ID
+            productoNombreSpan.innerText = productoNombre;  // Mostrar el nombre visible
             inputValor.value = precio;
-            break; // Detener el bucle después de llenar una fila
+            break;
         }
     }
-}
+  }
 </script>
-
 
 {% endblock %}
