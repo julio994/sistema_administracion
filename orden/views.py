@@ -78,7 +78,7 @@ class CreateOrdenView(LoginRequiredMixin, CreateView):
 
 
 OrdenProductoFormSet = inlineformset_factory(
-    Orden, OrdenProducto, form=OrdenProductoForm, extra=1, can_delete=True
+    Orden, OrdenProducto, form=OrdenProductoForm, extra=3, can_delete=True
 )
 class CreateOrdenView(LoginRequiredMixin, CreateView):
     template_name = "orden/crear_orden.html"

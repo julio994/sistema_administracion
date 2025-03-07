@@ -2,62 +2,71 @@
 
 {% block content %}
 
-<!-- Lista de Productos en Cards -->
-<div class="grid grid-cols-3 gap-4">
-  {% for producto in productos %}
-  <div class="card border p-4 cursor-pointer" 
-       data-id="{{ producto.id }}" 
-       data-precio="{{ producto.precio|floatformat:2 }}" 
-       onclick="agregarProducto(this)">
-      <h3 class="text-lg font-bold">{{ producto.nombre }}</h3>
-      <p class="text-gray-600">Precio: ${{ producto.precio }}</p>
+<div class="flex gap-4">
+  <!-- Sección de productos (70%) -->
+  <div class="flex-[7]">
+    <div class="grid grid-cols-3 gap-4">
+      {% for producto in productos %}
+      <div class="card border p-4 cursor-pointer text-sm" 
+           data-id="{{ producto.id }}" 
+           data-precio="{{ producto.precio|floatformat:2 }}" 
+           onclick="agregarProducto(this)">
+          <h3 class="text-base font-bold">{{ producto.nombre }}</h3>
+          <p class="text-gray-600">Precio: ${{ producto.precio }}</p>
+      </div>
+      {% endfor %}
+    </div>
   </div>
-  {% endfor %}
+
+  <!-- Sección del formulario (30%) -->
+  <div class="flex-[3]">
+    <form method="post" class="text-sm">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {{ formset.management_form }}
+
+      <table class="w-full max-w-xs border-collapse text-xs">
+          <thead>
+              <tr class="border-b text-left">
+                  <th class="p-1">Producto</th>
+                  <th class="p-1">Valor</th>
+                  <th class="p-1">Cant.</th>
+                  <th class="p-1">Total</th>
+              </tr>
+          </thead>
+          <tbody id="tabla-productos">
+              {% for form in formset %}
+              <tr class="border-b">
+                  <td class="p-1">
+                      <input type="hidden" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="producto-input">
+                      <span class="producto-nombre text-xs"></span> <!-- Nombre visible -->
+                  </td>
+                  <td class="p-1">
+                      <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
+                  </td>
+                  <td class="p-1">
+                      <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:1 }}" class="border p-1 text-xs w-12 cantidad-input">
+                  </td>
+                  <td class="p-1 total-cell">
+                      {{ form.total }}
+                  </td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+
+      <button type="submit" class="mt-2 bg-blue-500 text-white text-xs p-1 w-full rounded">Guardar Orden</button>
+    </form>
+  </div>
 </div>
 
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  {{ formset.management_form }}
-
-  <table>
-      <thead>
-          <tr>
-              <th>Producto</th>
-              <th>Valor</th>
-              <th>Cantidad</th>
-              <th>Total</th>
-          </tr>
-      </thead>
-      <tbody id="tabla-productos">
-          {% for form in formset %}
-          <tr>
-              <td>
-                  <input type="hidden" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="producto-input">
-                  <span class="producto-nombre"></span>  <!-- Nombre visible -->
-              </td>
-              <td>
-                  <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 w-full valor-input">
-              </td>
-              <td>
-                  <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:1 }}" class="border p-1 w-full cantidad-input">
-              </td>
-              <td class="total-cell">
-                  {{ form.total }}
-              </td>
-          </tr>
-          {% endfor %}
-      </tbody>
-  </table>
-
-  <button type="submit">Guardar Orden</button>
-</form>
-
 <script>
+
+    /*
   function agregarProducto(card) {
-    let productoId = card.getAttribute("data-id");  // ID del producto
-    let productoNombre = card.querySelector("h3").innerText;  // Nombre visible
-    let precio = card.getAttribute("data-precio").replace(",", "."); // Reemplazar coma por punto
+    let productoId = card.getAttribute("data-id");
+    let productoNombre = card.querySelector("h3").innerText;
+    let precio = card.getAttribute("data-precio").replace(",", ".");
 
     let filas = document.querySelectorAll("#tabla-productos tr");
     for (let fila of filas) {
@@ -66,13 +75,60 @@
         let productoNombreSpan = fila.querySelector(".producto-nombre");
 
         if (!inputProducto.value) {
-            inputProducto.value = productoId;  // Guardar el ID
-            productoNombreSpan.innerText = productoNombre;  // Mostrar el nombre visible
+            inputProducto.value = productoId;
+            productoNombreSpan.innerText = productoNombre;
             inputValor.value = precio;
             break;
         }
     }
   }
+  */
+
+  function agregarProducto(card) {
+    let productoId = card.getAttribute("data-id");
+    let productoNombre = card.querySelector("h3").innerText;
+    let precio = parseFloat(card.getAttribute("data-precio").replace(",", "."));
+
+    let filas = document.querySelectorAll("#tabla-productos tr");
+
+    for (let fila of filas) {
+        let inputProducto = fila.querySelector(".producto-input");
+        let inputValor = fila.querySelector(".valor-input");
+        let inputCantidad = fila.querySelector(".cantidad-input");
+        let totalCell = fila.querySelector(".total-cell");
+        let productoNombreSpan = fila.querySelector(".producto-nombre");
+
+        // Si el producto ya está en la tabla, solo sumamos la cantidad
+        if (inputProducto.value == productoId) {
+            let cantidadActual = parseInt(inputCantidad.value) || 0;
+            inputCantidad.value = cantidadActual + 1;
+
+            // Actualiza el total
+            let nuevoTotal = (parseFloat(inputCantidad.value) * precio).toFixed(2);
+            totalCell.innerText = `$${nuevoTotal}`;
+            return;  // Salimos de la función para evitar usar otra fila
+        }
+    }
+
+    // Si el producto no está en la tabla, llena la primera fila vacía
+    for (let fila of filas) {
+        let inputProducto = fila.querySelector(".producto-input");
+        let inputValor = fila.querySelector(".valor-input");
+        let inputCantidad = fila.querySelector(".cantidad-input");
+        let totalCell = fila.querySelector(".total-cell");
+        let productoNombreSpan = fila.querySelector(".producto-nombre");
+
+        if (!inputProducto.value) {  // Si la fila está vacía, la llenamos
+            inputProducto.value = productoId;
+            productoNombreSpan.innerText = productoNombre;
+            inputValor.value = precio.toFixed(2);
+            inputCantidad.value = 1;
+            totalCell.innerText = `$${precio.toFixed(2)}`;
+            break;
+        }
+    }
+}
+
 </script>
 
 {% endblock %}

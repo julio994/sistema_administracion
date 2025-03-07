@@ -17,6 +17,6 @@ OrdenProductoFormSet = inlineformset_factory(
     Orden, 
     OrdenProducto, 
     form=OrdenProductoForm,
-    extra=1,  # Número de filas vacías adicionales
+    extra=3,  # Número de filas vacías adicionales
     can_delete=True  # Permitir eliminar productos de la orden
 )
