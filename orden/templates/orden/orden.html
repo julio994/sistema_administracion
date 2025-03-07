@@ -8,6 +8,10 @@
         <span class="text-lg">{{ orden.user.username|title }}</span>
     </div>
     <div class="mb-2">
+        <span class="text-lg font-semibold">Cliente: </span>
+        <span class="text-lg">{{ orden.cliente.nombre|title }}</span>
+    </div>
+    <div class="mb-2">
         <span class="text-lg font-semibold">Fecha de la Orden: </span>
         <span class="text-lg">{{ orden.order_date|date:"F j, Y H:m" }}</span>
     </div>

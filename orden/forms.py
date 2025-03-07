@@ -5,7 +5,7 @@ from django.forms import inlineformset_factory
 class OrdenForm(forms.ModelForm):
     class Meta:
         model = Orden
-        fields = ["user", "is_active"]  # `user` se asignará automáticamente en la vista
+        fields = ["user", "cliente", "is_active"]  # `user` se asignará automáticamente en la vista
 
 class OrdenProductoForm(forms.ModelForm):
     class Meta:

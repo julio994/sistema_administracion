@@ -3,10 +3,12 @@ from django.db import models
 from django.contrib.auth.models import User
 
 from producto.models import Producto
+from cliente.models import Cliente
 
 
 class Orden(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
+    cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
     is_active = models.BooleanField(default=True)
     order_date = models.DateTimeField(auto_now_add=True)
 
