@@ -1,11 +1,11 @@
 from django import forms
-from .models import Compra, CompraInsumo
 from django.forms import inlineformset_factory
+from .models import Compra, CompraInsumo
 
 class CompraForm(forms.ModelForm):
     class Meta:
         model = Compra
-        fields = ['total']  # Puedes agregar otros campos si los tienes
+        fields = ['total']
 
 class CompraInsumoForm(forms.ModelForm):
     class Meta:
