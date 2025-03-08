@@ -17,22 +17,6 @@ class CompraView(ListView):
     context_object_name = "compras"
 
 
-
-
-class CreateCompraInsumoView(LoginRequiredMixin, CreateView):
-    template_name = "compra/crear_compra.html"
-    form_class = CompraInsumoForm
-    success_url = reverse_lazy("compra")
-
-    def form_valid(self, form):
-        compra, _ = Compra.objects.get_or_create(
-            
-            user=self.request.user,
-        )
-        form.instance.compra = compra
-        form.instance.quantity = 1
-        form.save()
-        return super().form_valid(form)
     
 
 class CreateCompraView(LoginRequiredMixin, View):
@@ -47,10 +31,13 @@ class CreateCompraView(LoginRequiredMixin, View):
 
         if compra_form.is_valid() and formset.is_valid():
             compra = compra_form.save()  # Guardar la compra
-            detalles = formset.save(commit=False)
+            detalles = formset.save(commit=False)  # No guardar aún los detalles
+
             for detalle in detalles:
                 detalle.compra = compra  # Asignar la compra a cada detalle
                 detalle.save()
+
+            formset.save_m2m()  # Guardar relaciones ManyToMany si existieran
 
             return redirect("compra")  # Redirigir a la lista de compras
 
