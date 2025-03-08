@@ -1,21 +1,17 @@
 from django import forms
-from .models import Producto
+from django.forms import inlineformset_factory
+from .models import Producto, Subproducto
+from django.forms import modelformset_factory
 
+class ProductoForm(forms.ModelForm):
+    class Meta:
+        model = Producto
+        fields = ['nombre', 'descripcion', 'precio', 'disponibilidad', 'foto']
 
-class ProductoForm(forms.Form):
-    nombre= forms.CharField(max_length=200, label="Nombre")    
-    descripcion= forms.CharField(max_length=300, label="descripcion")
-    precio=forms.DecimalField(max_digits=10, decimal_places=1, label="precio")
-    disponibilidad= forms.BooleanField(initial=True, label="disponibilidad")
-    foto= forms.ImageField(label="foto",required=False)
-    
+class SubproductoForm(forms.ModelForm):
+    class Meta:
+        model = Subproducto
+        fields = ['nombre', 'precio']
 
-    def save(self):
-        Producto.objects.create(
-            nombre=self.cleaned_data['nombre'],   
-            descripcion=self.cleaned_data['descripcion'], 
-            precio=self.cleaned_data['precio'],
-            disponibilidad=self.cleaned_data['disponibilidad'],
-            foto=self.cleaned_data['foto'] ,
-
-        )
+# Formset para agregar varios subproductos a un producto
+SubproductoFormSet = modelformset_factory(Subproducto, form=SubproductoForm, extra=1, can_delete=True)
