@@ -1,7 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-from producto.models import Producto
+from producto.models import Producto, Subproducto
 from medio.models import Medio
 from cliente.models import Cliente
 
@@ -24,8 +24,8 @@ class Orden(models.Model):
 class OrdenProducto(models.Model):
     orden = models.ForeignKey(Orden, on_delete=models.CASCADE)
     producto = models.ForeignKey(Producto, on_delete=models.PROTECT)
+    subproducto = models.ForeignKey(Subproducto, on_delete=models.SET_NULL, null=True, blank=True)
     valor = models.IntegerField(null=True, blank=True)
-
     cantidad = models.IntegerField(null=True, blank=True)
     total = models.IntegerField(null=True, blank=True)
 
@@ -36,4 +36,4 @@ class OrdenProducto(models.Model):
         self.orden.calcular_subtotal()  # 🔹 Actualiza el subtotal de la orden
 
     def __str__(self):
-        return f"{self.orden} - {self.producto}"
+        return f"{self.orden} - {self.producto}- {self.subproducto}" 

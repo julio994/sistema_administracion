@@ -36,46 +36,6 @@ class CreateOrdenProductoView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
     
 
-'''
-class CreateOrdenView(LoginRequiredMixin, CreateView):
-    template_name = "orden/crear_orden.html"
-    success_url = reverse_lazy("orden")
-
-    def get(self, request, *args, **kwargs):
-        form = OrdenForm(initial={"user": request.user})
-        formset = OrdenProductoFormSet()
-        productos = Producto.objects.all()  # Obtener los productos desde la BD
-        return render(
-            request, self.template_name, 
-            {"form": form, "formset": formset, "productos": productos}
-        )
-
-    def post(self, request, *args, **kwargs):
-        form = OrdenForm(request.POST)
-        formset = OrdenProductoFormSet(request.POST)
-        productos = Producto.objects.all()  # También pasamos productos en POST
-
-        if form.is_valid() and formset.is_valid():
-            orden = form.save(commit=False)
-            orden.user = request.user  # Asigna el usuario actual
-            orden.save()
-
-            orden_productos = formset.save(commit=False)
-            for orden_producto in orden_productos:
-                orden_producto.orden = orden
-                if orden_producto.valor and orden_producto.cantidad:
-                    orden_producto.total = orden_producto.valor * orden_producto.cantidad
-                orden_producto.save()
-
-            return redirect(self.success_url)
-
-        return render(
-            request, self.template_name, 
-            {"form": form, "formset": formset, "productos": productos}
-        )
-
-        '''
-
 
 OrdenProductoFormSet = inlineformset_factory(
     Orden, OrdenProducto, form=OrdenProductoForm, extra=3, can_delete=True
