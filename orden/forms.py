@@ -10,7 +10,7 @@ class OrdenForm(forms.ModelForm):
 class OrdenProductoForm(forms.ModelForm):
     class Meta:
         model = OrdenProducto
-        fields = ["producto","subproducto", "valor", "cantidad", "total"]
+        fields = ["producto", "valor", "cantidad", "total"]
 
 # Crear el Formset para OrdenProducto, vinculado a Orden
 OrdenProductoFormSet = inlineformset_factory(
