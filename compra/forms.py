@@ -5,7 +5,7 @@ from .models import Compra, CompraInsumo
 class CompraForm(forms.ModelForm):
     class Meta:
         model = Compra
-        fields = ['total']
+        fields = ['total','medio_pago']
 
 class CompraInsumoForm(forms.ModelForm):
     class Meta:
@@ -16,6 +16,6 @@ class CompraInsumoForm(forms.ModelForm):
 CompraInsumoFormSet = inlineformset_factory(
     Compra, CompraInsumo, 
     form=CompraInsumoForm,
-    extra=1,  # Número de filas vacías adicionales en el formset
+    extra=3,  # Número de filas vacías adicionales en el formset
     can_delete=True  # Permitir eliminar insumos de la compra
 )

@@ -3,7 +3,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import ListView
 
-
+from django.views.generic import TemplateView
 from django.shortcuts import render, redirect
 from django.views.generic import View
 from django.forms import inlineformset_factory
@@ -17,28 +17,30 @@ class CompraView(ListView):
     context_object_name = "compras"
 
 
-    
+class CreateCompraView(TemplateView):
+    template_name = 'compra/crear_compra.html'
 
-class CreateCompraView(LoginRequiredMixin, View):
-    def get(self, request):
-        compra_form = CompraForm()
-        formset = CompraInsumoFormSet(queryset=CompraInsumo.objects.none())  # Formset vacío
-        return render(request, "compra/crear_compra.html", {"compra_form": compra_form, "formset": formset})
+    def get(self, request, *args, **kwargs):
+        form = CompraForm()
+        formset = CompraInsumoFormSet()
+        return self.render_to_response({'form': form, 'formset': formset})
 
-    def post(self, request):
-        compra_form = CompraForm(request.POST)
+    def post(self, request, *args, **kwargs):
+        form = CompraForm(request.POST)
         formset = CompraInsumoFormSet(request.POST)
 
-        if compra_form.is_valid() and formset.is_valid():
-            compra = compra_form.save()  # Guardar la compra
-            detalles = formset.save(commit=False)  # No guardar aún los detalles
+        if form.is_valid():
+            compra = form.save()
+            print(f'Compra guardada con ID: {compra.id}')  # DEBUG
+            formset.instance = compra
 
-            for detalle in detalles:
-                detalle.compra = compra  # Asignar la compra a cada detalle
-                detalle.save()
+            if formset.is_valid():
+                formset.save()
+                print('Insumos guardados correctamente')  # DEBUG
+                return redirect('compra')
+            else:
+                print('Error en formset:', formset.errors)  # DEBUG
+        else:
+            print('Error en form:', form.errors)  # DEBUG
 
-            formset.save_m2m()  # Guardar relaciones ManyToMany si existieran
-
-            return redirect("compra")  # Redirigir a la lista de compras
-
-        return render(request, "compra/crear_compra.html", {"compra_form": compra_form, "formset": formset})
+        return self.render_to_response({'form': form, 'formset': formset})

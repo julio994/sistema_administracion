@@ -1,115 +1,54 @@
 {% extends 'base.html' %}
+
 {% block content %}
-<div class="max-w-4xl mx-auto p-6 bg-white shadow-lg rounded-lg">
-    <h2 class="text-2xl font-bold mb-4 text-center">Registrar Compra</h2>
-
-    <form method="post" class="space-y-6">
+<div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-xl font-semibold mb-4">Registrar Compra</h2>
+    
+    <form method="post" class="space-y-4">
         {% csrf_token %}
-
-        <!-- Datos de la Compra -->
-        <fieldset class="p-4 border rounded-lg">
-            <legend class="text-lg font-semibold">Datos de la Compra</legend>
-            <div class="mt-2">
-                {{ compra_form.as_p }}
-                <label for="id_total" class="block font-semibold mt-4">Total de la Compra:</label>
-                <input type="text" id="total_compra" name="total" class="w-full p-2 border rounded-md bg-gray-100" readonly>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium">Total:</label>
+                {{ form.total }}
             </div>
-        </fieldset>
-
-        <!-- Detalles de los Insumos -->
-        <fieldset class="p-4 border rounded-lg">
-            <legend class="text-lg font-semibold">Detalles de los Insumos</legend>
-            
-            {{ formset.management_form }}
-
-            <div class="overflow-x-auto">
-                <table class="w-full border-collapse border border-gray-300 mt-4">
-                    <thead class="bg-gray-100">
-                        <tr class="text-left">
-                            <th class="p-2 border">Insumo</th>
-                            <th class="p-2 border">Medida</th>
-                            <th class="p-2 border">Cantidad</th>
-                            <th class="p-2 border">Valor</th>
-                            <th class="p-2 border text-center">Eliminar</th>
-                        </tr>
-                    </thead>
-                    <tbody id="formset_body">
-                        {% for form in formset %}
-                        <tr class="formset_row border-b">
-                            <td class="p-2 border">{{ form.insumo }}</td>
-                            <td class="p-2 border">{{ form.medida }}</td>
-                            <td class="p-2 border">{{ form.cantidad }}</td>
-                            <td class="p-2 border">
-                                {{ form.valor }}
-                            </td>
-                            <td class="p-2 border text-center">
-                                {{ form.DELETE }}
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+            <div>
+                <label class="block text-sm font-medium">Medio de Pago:</label>
+                {{ form.medio_pago }}
             </div>
-
-            <!-- Botón para agregar fila -->
-            <button type="button" id="add_row"
-                class="mt-4 px-4 py-2 bg-blue-600 text-white font-semibold rounded-md shadow hover:bg-blue-700 transition">
-                ➕ Agregar Fila
-            </button>
-        </fieldset>
-
-        <!-- Botón de Guardar -->
-        <button type="submit"
-            class="w-full bg-green-600 text-white py-2 rounded-md font-semibold shadow-md hover:bg-green-700 transition">
-            💾 Guardar Compra
+        </div>
+        
+        <h3 class="text-lg font-semibold mt-6">Insumos</h3>
+        {{ formset.management_form }}
+        
+        <div class="overflow-x-auto">
+            <table class="w-full border border-gray-300 rounded-lg text-sm">
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="p-2">Insumo</th>
+                        <th class="p-2">Medida</th>
+                        <th class="p-2">Cantidad</th>
+                        <th class="p-2">Valor</th>
+                        <th class="p-2">Eliminar</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for form in formset %}
+                    <tr class="hover:bg-gray-100 transition">
+                        <td class="p-2">{{ form.insumo }}</td>
+                        <td class="p-2">{{ form.medida }}</td>
+                        <td class="p-2">{{ form.cantidad }}</td>
+                        <td class="p-2">{{ form.valor }}</td>
+                        <td class="p-2 text-center">{{ form.DELETE }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition">
+            Guardar Compra
         </button>
     </form>
 </div>
-
-<!-- JavaScript para actualizar el total automáticamente -->
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const addButton = document.getElementById("add_row");
-        const formsetBody = document.getElementById("formset_body");
-        const totalForms = document.getElementById("id_detalles-TOTAL_FORMS");
-        const totalCompra = document.getElementById("total_compra");
-
-        // Función para actualizar el total
-        function actualizarTotal() {
-            let total = 0;
-            document.querySelectorAll("input[name$='-valor']").forEach(input => {
-                let valor = parseFloat(input.value) || 0;
-                total += valor;
-            });
-            totalCompra.value = total.toFixed(2);
-        }
-
-        // Agregar evento para calcular total al escribir en los campos de valor
-        document.querySelectorAll("input[name$='-valor']").forEach(input => {
-            input.addEventListener("input", actualizarTotal);
-        });
-
-        // Agregar una nueva fila dinámica
-        addButton.addEventListener("click", function () {
-            let formCount = Number(totalForms.value);
-            let emptyRow = document.querySelector(".formset_row").cloneNode(true);
-
-            emptyRow.querySelectorAll("input, select").forEach(input => {
-                input.name = input.name.replace(/-\d+-/, `-${formCount}-`);
-                input.id = input.id.replace(/-\d+-/, `-${formCount}-`);
-                input.value = "";
-            });
-
-            formsetBody.appendChild(emptyRow);
-            totalForms.value = formCount + 1;
-
-            // Agregar evento de actualización de total a la nueva fila
-            emptyRow.querySelector("input[name$='-valor']").addEventListener("input", actualizarTotal);
-        });
-
-        // Llamar la función al cargar la página
-        actualizarTotal();
-    });
-</script>
-
 {% endblock %}
