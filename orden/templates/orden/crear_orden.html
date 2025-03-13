@@ -90,17 +90,38 @@
     let productoNombre = card.querySelector("h3").innerText;
     let precio = parseFloat(card.getAttribute("data-precio").replace(",", "."));
 
-    agregarFila(productoId, null, productoNombre, precio);
-}
+    // Verificar si el producto tiene subproductos antes de agregarlo
+    let tieneSubproductos = card.querySelectorAll("li").length > 0;
+    if (!tieneSubproductos) {
+        agregarFila(productoId, null, productoNombre, precio);
+    }
+  }
 
-function agregarSubproducto(productoId, subproductoId, nombreCompleto, precio) {
-    precio = parseFloat(precio.replace(",", "."));
-    agregarFila(productoId, subproductoId, nombreCompleto, precio);
-}
+  function agregarSubproducto(productoId, subproductoId, nombreCompleto, precio) {
+      precio = parseFloat(precio.replace(",", "."));
 
-function agregarFila(productoId, subproductoId, nombreCompleto, precio) {
+      // Antes de agregar el subproducto, eliminar la fila del producto si ya fue agregada sin subproducto
+      let filas = document.querySelectorAll("#tabla-productos tr");
+      for (let fila of filas) {
+          let inputProducto = fila.querySelector(".producto-input");
+          let inputSubproducto = fila.querySelector(".subproducto-input");
+
+          if (inputProducto.value == productoId && !inputSubproducto.value) {
+              fila.remove();  // Eliminar la fila con el producto sin subproducto
+              break;
+          }
+      }
+
+      agregarFila(productoId, subproductoId, nombreCompleto, precio);
+  }
+
+  function agregarFila(productoId, subproductoId, nombreCompleto, precioSubproducto) {
     let filas = document.querySelectorAll("#tabla-productos tr");
     let filaVacia = null;
+
+    let productoCard = document.querySelector(`[data-id='${productoId}']`);
+    let precioProducto = parseFloat(productoCard.getAttribute("data-precio")) || 0;
+    let precioTotal = precioProducto + (precioSubproducto || 0);
 
     for (let fila of filas) {
         let inputProducto = fila.querySelector(".producto-input");
@@ -111,25 +132,22 @@ function agregarFila(productoId, subproductoId, nombreCompleto, precio) {
         let productoNombreSpan = fila.querySelector(".producto-nombre");
         let subproductoNombreSpan = fila.querySelector(".subproducto-nombre");
 
-        // Si el producto ya está en la tabla, sumamos cantidad (solo si no tiene subproducto)
         if (inputProducto.value == productoId && (!inputSubproducto.value || inputSubproducto.value == subproductoId)) {
             let cantidadActual = parseInt(inputCantidad.value) || 0;
             inputCantidad.value = cantidadActual + 1;
 
-            let nuevoTotal = (parseFloat(inputCantidad.value) * precio).toFixed(2);
+            let nuevoTotal = (parseFloat(inputCantidad.value) * precioTotal).toFixed(2);
             totalCell.innerText = `$${nuevoTotal}`;
 
             calcularSubtotal();
             return;
         }
 
-        // Guardar la primera fila vacía encontrada
         if (!inputProducto.value && !filaVacia) {
             filaVacia = fila;
         }
     }
 
-    // Si hay una fila vacía, úsala. Si no, alerta al usuario.
     if (filaVacia) {
         let inputProducto = filaVacia.querySelector(".producto-input");
         let inputSubproducto = filaVacia.querySelector(".subproducto-input");
@@ -141,11 +159,11 @@ function agregarFila(productoId, subproductoId, nombreCompleto, precio) {
 
         inputProducto.value = productoId;
         inputSubproducto.value = subproductoId || "";
-        inputValor.value = precio.toFixed(2);
+        inputValor.value = precioTotal.toFixed(2);
         inputCantidad.value = 1;
-        totalCell.innerText = `$${precio.toFixed(2)}`;
+        totalCell.innerText = `$${precioTotal.toFixed(2)}`;
         productoNombreSpan.innerText = nombreCompleto;
-        subproductoNombreSpan.innerText = subproductoId ? "Subproducto seleccionado" : "";
+        subproductoNombreSpan.innerText = subproductoId ? nombreCompleto : "";
 
         calcularSubtotal();
     } else {
@@ -153,13 +171,13 @@ function agregarFila(productoId, subproductoId, nombreCompleto, precio) {
     }
 }
 
-function calcularSubtotal() {
-    let total = 0;
-    document.querySelectorAll(".total-cell").forEach(cell => {
-        total += parseFloat(cell.innerText.replace("$", "")) || 0;
-    });
-    document.getElementById("subtotal").innerText = `$${total.toFixed(2)}`;
-}
+  function calcularSubtotal() {
+      let total = 0;
+      document.querySelectorAll(".total-cell").forEach(cell => {
+          total += parseFloat(cell.innerText.replace("$", "")) || 0;
+      });
+      document.getElementById("subtotal").innerText = `$${total.toFixed(2)}`;
+  }
 </script>
 
 {% endblock %}
