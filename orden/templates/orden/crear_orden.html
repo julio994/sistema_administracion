@@ -54,6 +54,7 @@
           <thead>
               <tr class="border-b text-left">
                   <th class="p-1">Producto</th>
+                  <th class="p-1">Subproducto</th>
                   <th class="p-1">Valor</th>
                   <th class="p-1">Cant.</th>
                   <th class="p-1">Total</th>
@@ -65,6 +66,10 @@
                   <td class="p-1">
                       <input type="hidden" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="producto-input">
                       <span class="producto-nombre text-xs"></span> <!-- Nombre visible -->
+                  </td>
+                  <td class="p-1">
+                      <input type="hidden" name="{{ form.subproducto.html_name }}" value="{{ form.subproducto.value|default_if_none:'' }}" class="subproducto-input">
+                      <span class="subproducto-nombre text-xs"></span> <!-- Nombre visible -->
                   </td>
                   <td class="p-1">
                       <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
@@ -153,6 +158,10 @@ function crearFilaNueva(productoId, productoNombre, precio) {
         <td class="p-1">
             <input type="hidden" name="producto" value="${productoId}" class="producto-input">
             <span class="producto-nombre text-xs">${productoNombre}</span>
+        </td>
+        <td class="p-1">
+            <input type="hidden" name="subproducto" value="${subproductoId}" class="subproducto-input">
+            <span class="subproducto-nombre text-xs">${subproductoNombre}</span>
         </td>
         <td class="p-1">
             <input type="text" name="valor" value="${precio.toFixed(2)}" class="border p-1 text-xs w-16 valor-input">
