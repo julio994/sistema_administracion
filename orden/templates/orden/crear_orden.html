@@ -23,22 +23,16 @@
 
     <h3 class="text-green-600 font-semibold">${{ producto.precio }}</h3>
 
-    {% if producto.subproductos.all %}
-      <details class="mt-2">
-        <summary class="cursor-pointer font-medium text-blue-600">Ver subproductos</summary>
-        <ul class="mt-2 bg-gray-100 p-2 rounded">
-          {% for subproducto in producto.subproductos.all %}
-            <li class="border-b py-1">
-              {{ subproducto.nombre }} - ${{ subproducto.precio }}
-            </li>
+      {% for subproducto in producto.subproductos.all %}
+        <li class="border-b py-1 cursor-pointer"
+            onclick="agregarSubproducto('{{ producto.id }}', '{{ subproducto.id }}', '{{ producto.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
+            data-id="{{ subproducto.id }}"
+            data-precio="{{ subproducto.precio }}">
+          {{ subproducto.nombre }} - ${{ subproducto.precio }}
+        </li>
           {% endfor %}
-        </ul>
-      </details>
-    {% else %}
-      <p class="text-sm text-gray-500">No hay subproductos disponibles</p>
-    {% endif %}
-  </div>
-{% endfor %}
+            </div>
+          {% endfor %}
           </div>
         </div>
       </div>
@@ -96,22 +90,32 @@
     let productoNombre = card.querySelector("h3").innerText;
     let precio = parseFloat(card.getAttribute("data-precio").replace(",", "."));
 
+    agregarFila(productoId, null, productoNombre, precio);
+}
+
+function agregarSubproducto(productoId, subproductoId, nombreCompleto, precio) {
+    precio = parseFloat(precio.replace(",", "."));
+    agregarFila(productoId, subproductoId, nombreCompleto, precio);
+}
+
+function agregarFila(productoId, subproductoId, nombreCompleto, precio) {
     let filas = document.querySelectorAll("#tabla-productos tr");
     let filaVacia = null;
 
     for (let fila of filas) {
         let inputProducto = fila.querySelector(".producto-input");
+        let inputSubproducto = fila.querySelector(".subproducto-input");
         let inputValor = fila.querySelector(".valor-input");
         let inputCantidad = fila.querySelector(".cantidad-input");
         let totalCell = fila.querySelector(".total-cell");
         let productoNombreSpan = fila.querySelector(".producto-nombre");
+        let subproductoNombreSpan = fila.querySelector(".subproducto-nombre");
 
-        // Si el producto ya está en la tabla, solo sumamos la cantidad
-        if (inputProducto.value == productoId) {
+        // Si el producto ya está en la tabla, sumamos cantidad (solo si no tiene subproducto)
+        if (inputProducto.value == productoId && (!inputSubproducto.value || inputSubproducto.value == subproductoId)) {
             let cantidadActual = parseInt(inputCantidad.value) || 0;
             inputCantidad.value = cantidadActual + 1;
 
-            // Actualiza el total
             let nuevoTotal = (parseFloat(inputCantidad.value) * precio).toFixed(2);
             totalCell.innerText = `$${nuevoTotal}`;
 
@@ -125,73 +129,36 @@
         }
     }
 
-    // Si hay una fila vacía, úsala. Si no, creamos una nueva.
+    // Si hay una fila vacía, úsala. Si no, alerta al usuario.
     if (filaVacia) {
-        llenarFila(filaVacia, productoId, productoNombre, precio);
+        let inputProducto = filaVacia.querySelector(".producto-input");
+        let inputSubproducto = filaVacia.querySelector(".subproducto-input");
+        let inputValor = filaVacia.querySelector(".valor-input");
+        let inputCantidad = filaVacia.querySelector(".cantidad-input");
+        let totalCell = filaVacia.querySelector(".total-cell");
+        let productoNombreSpan = filaVacia.querySelector(".producto-nombre");
+        let subproductoNombreSpan = filaVacia.querySelector(".subproducto-nombre");
+
+        inputProducto.value = productoId;
+        inputSubproducto.value = subproductoId || "";
+        inputValor.value = precio.toFixed(2);
+        inputCantidad.value = 1;
+        totalCell.innerText = `$${precio.toFixed(2)}`;
+        productoNombreSpan.innerText = nombreCompleto;
+        subproductoNombreSpan.innerText = subproductoId ? "Subproducto seleccionado" : "";
+
+        calcularSubtotal();
     } else {
-        crearFilaNueva(productoId, productoNombre, precio);
+        alert("No hay más espacio en la tabla para agregar productos.");
     }
-
-    calcularSubtotal();
-}
-
-function llenarFila(fila, productoId, productoNombre, precio) {
-    let inputProducto = fila.querySelector(".producto-input");
-    let inputValor = fila.querySelector(".valor-input");
-    let inputCantidad = fila.querySelector(".cantidad-input");
-    let totalCell = fila.querySelector(".total-cell");
-    let productoNombreSpan = fila.querySelector(".producto-nombre");
-
-    inputProducto.value = productoId;
-    productoNombreSpan.innerText = productoNombre;
-    inputValor.value = precio.toFixed(2);
-    inputCantidad.value = 1;
-    totalCell.innerText = `$${precio.toFixed(2)}`;
-}
-
-function crearFilaNueva(productoId, productoNombre, precio) {
-    let tabla = document.querySelector("#tabla-productos");
-    let nuevaFila = document.createElement("tr");
-    nuevaFila.classList.add("border-b");
-
-    nuevaFila.innerHTML = `
-        <td class="p-1">
-            <input type="hidden" name="producto" value="${productoId}" class="producto-input">
-            <span class="producto-nombre text-xs">${productoNombre}</span>
-        </td>
-        <td class="p-1">
-            <input type="hidden" name="subproducto" value="${subproductoId}" class="subproducto-input">
-            <span class="subproducto-nombre text-xs">${subproductoNombre}</span>
-        </td>
-        <td class="p-1">
-            <input type="text" name="valor" value="${precio.toFixed(2)}" class="border p-1 text-xs w-16 valor-input">
-        </td>
-        <td class="p-1">
-            <input type="number" name="cantidad" value="1" class="border p-1 text-xs w-12 cantidad-input">
-        </td>
-        <td class="p-1 total-cell">
-            $${precio.toFixed(2)}
-        </td>
-    `;
-
-    tabla.appendChild(nuevaFila);
 }
 
 function calcularSubtotal() {
     let total = 0;
-    let filas = document.querySelectorAll("#tabla-productos tr");
-
-    for (let fila of filas) {
-        let totalCell = fila.querySelector(".total-cell");
-        if (totalCell.innerText) {
-            total += parseFloat(totalCell.innerText.replace("$", "").replace(",", ".")) || 0;
-        }
-    }
-
-    let inputSubtotal = document.querySelector("#id_sub_total");
-    if (inputSubtotal) {
-        inputSubtotal.value = total.toFixed(2);
-    }
+    document.querySelectorAll(".total-cell").forEach(cell => {
+        total += parseFloat(cell.innerText.replace("$", "")) || 0;
+    });
+    document.getElementById("subtotal").innerText = `$${total.toFixed(2)}`;
 }
 </script>
 
