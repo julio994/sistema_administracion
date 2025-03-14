@@ -50,7 +50,8 @@ INSTALLED_APPS = [
     'insumo',
     'compra',
     'cliente',
-    'medio'
+    'medio',
+    'complemento'
 ]
 
 MIDDLEWARE = [

@@ -30,6 +30,7 @@ urlpatterns = [
     path("cliente/", include("cliente.urls")),
     path("medio/", include("medio.urls")),
     path("insumo/", include("insumo.urls")),
+    path("complemento/", include("complemento.urls")),
 
 ] 
 if settings.DEBUG:

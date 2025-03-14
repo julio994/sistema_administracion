@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Lista de Complementos</h2>
+    <a href="{% url 'crear_complemento' %}" class="btn btn-primary mb-3">Agregar Complemento</a>
+    
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre del Complemento</th>
+                <th>Subproductos</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for complemento in complementos %}
+            <tr>
+                <td>{{ complemento.nombre }}</td>
+                <td>
+                    <ul>
+                        {% for subproducto in complemento.subproductos.all %}
+                        <li>{{ subproducto.nombre }} - ${{ subproducto.precio }}</li>
+                        {% empty %}
+                        <li>No tiene subproductos</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No hay complementos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
