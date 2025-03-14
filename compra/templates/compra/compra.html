@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Lista de Compras</h2>
+
+<table class="w-full border-collapse border border-gray-300">
+    <thead>
+        <tr class="bg-gray-800 text-white">
+            <th class="p-2 border">ID</th>
+            <th class="p-2 border">Fecha</th>
+            <th class="p-2 border">Total</th>
+            <th class="p-2 border">Medio de Pago</th>
+            <th class="p-2 border">Insumos</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for compra in compras %}
+        <tr class="border border-gray-300">
+            <td class="p-2 border">{{ compra.id }}</td>
+            <td class="p-2 border">{{ compra.fecha }}</td>
+            <td class="p-2 border">${{ compra.total }}</td>
+            <td class="p-2 border">{{ compra.medio_pago }}</td>
+            <td class="p-2 border">
+                <ul>
+                    {% for compra_insumo in compra.compra_insumos.all %}
+                    <li>
+                        {{ compra_insumo.insumo.nombre }} - 
+                        {{ compra_insumo.cantidad }} unidades - 
+                        ${{ compra_insumo.valor }}
+                    </li>
+                    {% empty %}
+                    <li>No hay insumos en esta compra</li>
+                    {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center p-4">No hay compras registradas</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'total_ventas' %}" class="bg-blue-500 text-white px-4 py-2 rounded">
+    Ver Total de Ventas por Medio de Pago
+</a>
+{% endblock %}

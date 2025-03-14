@@ -1,86 +1,101 @@
 {% extends "base.html" %}
 
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'orden/css/styles.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<div class="flex gap-4">
-    <div class="flex gap-4">
-        <!-- Sección de productos (70%) -->
-        <div class="flex-[7]">
-          <div class="grid grid-cols-3 gap-4">
-            {% for producto in productos %}
-  <div class="border p-4 rounded-lg shadow-md cursor-pointer" 
-       onclick="agregarProducto(this)" 
-       data-id="{{ producto.id }}" 
-       data-precio="{{ producto.precio }}">
-       
-    <h3 class="text-lg font-bold">{{ producto.nombre }}</h3>
 
-    {% if producto.foto %}
-      <img src="{{ producto.foto.url }}" alt="{{ producto.nombre }}" width="150" class="rounded-md">
-    {% else %}
-      <p>No hay imagen disponible</p>
-    {% endif %}
+<div class="flex gap-4 w-full mt-16 relative">
+  <!-- Sección de productos (70%) -->
+  <div class="w-[70%]">
+      <div class="grid grid-cols-3 gap-4">
+          {% for producto in productos %}
+          <div class="flip-card w-60 h-80">
+              <div class="flip-card-inner">
+                  <!-- Parte frontal -->
+                  <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
+                       onclick="agregarProducto(this)"
+                       data-id="{{ producto.id }}"
+                       data-precio="{{ producto.precio }}">
+                      <h3 class="text-lg font-bold text-center">{{ producto.nombre }}</h3>
 
-    <h3 class="text-green-600 font-semibold">${{ producto.precio }}</h3>
+                      {% if producto.foto %}
+                      <img src="{{ producto.foto.url }}" alt="{{ producto.nombre }}" class="w-40 h-40 object-cover rounded-md">
+                      {% else %}
+                      <p class="text-center">No hay imagen disponible</p>
+                      {% endif %}
 
-      {% for subproducto in producto.subproductos.all %}
-        <li class="border-b py-1 cursor-pointer"
-            onclick="agregarSubproducto('{{ producto.id }}', '{{ subproducto.id }}', '{{ producto.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
-            data-id="{{ subproducto.id }}"
-            data-precio="{{ subproducto.precio }}">
-          {{ subproducto.nombre }} - ${{ subproducto.precio }}
-        </li>
-          {% endfor %}
-            </div>
-          {% endfor %}
+                      <h3 class="text-green-600 font-semibold">${{ producto.precio }}</h3>
+                  </div>
+
+                  <!-- Parte trasera (subproductos) -->
+                  <div class="flip-card-back flex flex-col justify-center items-center">
+                      <h3 class="text-lg font-bold text-center">{{ producto.nombre }}</h3>
+                      <ul class="list-none p-2 w-full">
+                          {% for subproducto in producto.subproductos.all %}
+                          <li class="border-b py-1 cursor-pointer text-sm text-center"
+                              onclick="agregarSubproducto('{{ producto.id }}', '{{ subproducto.id }}', '{{ producto.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
+                              data-id="{{ subproducto.id }}"
+                              data-precio="{{ subproducto.precio }}">
+                              {{ subproducto.nombre }} - ${{ subproducto.precio }}
+                          </li>
+                          {% endfor %}
+                      </ul>
+                  </div>
+              </div>
           </div>
-        </div>
+          {% endfor %}
       </div>
+  </div>
 
   <!-- Sección del formulario (30%) -->
-  <div class="flex-[3]">
-    <form method="post" class="text-sm">
-      {% csrf_token %}
-      {{ form.as_p }}
-      {{ formset.management_form }}
+  <div class="w-[30%] bg-white p-4 rounded-lg shadow-md">
+      <form method="post" class="text-sm">
+          {% csrf_token %}
+          {{ form.as_p }}
+          {{ formset.management_form }}
 
-      <table class="w-full max-w-xs border-collapse text-xs">
-          <thead>
-              <tr class="border-b text-left">
-                  <th class="p-1">Producto</th>
-                  <th class="p-1">Subproducto</th>
-                  <th class="p-1">Valor</th>
-                  <th class="p-1">Cant.</th>
-                  <th class="p-1">Total</th>
-              </tr>
-          </thead>
-          <tbody id="tabla-productos">
-              {% for form in formset %}
-              <tr class="border-b">
-                  <td class="p-1">
-                      <input type="hidden" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="producto-input">
-                      <span class="producto-nombre text-xs"></span> <!-- Nombre visible -->
-                  </td>
-                  <td class="p-1">
-                      <input type="hidden" name="{{ form.subproducto.html_name }}" value="{{ form.subproducto.value|default_if_none:'' }}" class="subproducto-input">
-                      <span class="subproducto-nombre text-xs"></span> <!-- Nombre visible -->
-                  </td>
-                  <td class="p-1">
-                      <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
-                  </td>
-                  <td class="p-1">
-                      <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:1 }}" class="border p-1 text-xs w-12 cantidad-input">
-                  </td>
-                  <td class="p-1 total-cell">
-                      {{ form.total }}
-                  </td>
-              </tr>
-              {% endfor %}
-          </tbody>
-      </table>
+          <table class="w-full border-collapse text-xs">
+              <thead>
+                  <tr class="border-b text-left">
+                      <th class="p-1">Producto</th>
+                      <th class="p-1">Subproducto</th>
+                      <th class="p-1">Valor</th>
+                      <th class="p-1">Cant.</th>
+                      <th class="p-1">Total</th>
+                  </tr>
+              </thead>
+              <tbody id="tabla-productos">
+                  {% for form in formset %}
+                  <tr class="border-b">
+                      <td class="p-1">
+                          <input type="hidden" name="{{ form.producto.html_name }}" value="{{ form.producto.value|default_if_none:'' }}" class="producto-input">
+                          <span class="producto-nombre text-xs"></span>
+                      </td>
+                      <td class="p-1">
+                          <input type="hidden" name="{{ form.subproducto.html_name }}" value="{{ form.subproducto.value|default_if_none:'' }}" class="subproducto-input">
+                          <span class="subproducto-nombre text-xs"></span>
+                      </td>
+                      <td class="p-1">
+                          <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
+                      </td>
+                      <td class="p-1">
+                          <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:1 }}" class="border p-1 text-xs w-12 cantidad-input">
+                      </td>
+                      <td class="p-1 total-cell">
+                          {{ form.total }}
+                      </td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+          </table>
 
-      <button type="submit" class="mt-2 bg-blue-500 text-white text-xs p-1 w-full rounded">Guardar Orden</button>
-    </form>
+          <button type="submit" class="mt-2 bg-blue-500 text-white text-xs p-1 w-full rounded">Guardar Orden</button>
+      </form>
   </div>
 </div>
 

@@ -1,6 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import User
-
 from producto.models import Producto, Subproducto
 from medio.models import Medio
 from cliente.models import Cliente

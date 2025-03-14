@@ -16,20 +16,21 @@
                 </tr>
             </thead>
             <tbody class="text-gray-700">
-                {% for orden in ordenes %}
-                <tr class="border-b hover:bg-gray-100 transition">
-                    <td class="px-6 py-4">{{ orden.id }}</td>
-                    <td class="px-6 py-4">{{ orden.cliente.nombre }}</td>
-                    <td class="px-6 py-4 font-semibold text-green-600">${{ orden.sub_total }}</td>
-                    <td class="px-6 py-4">{{ orden.order_date|date:"d/m/Y H:i" }}</td>
-                    <td class="px-6 py-4">
-                        
-                    </td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="5" class="text-center px-6 py-4 text-gray-500">No hay órdenes registradas.</td>
-                </tr>
+                {% for orden in lista_ordenes %}
+
+                        <tr class="border-b hover:bg-gray-100 transition">
+                            <td class="px-6 py-4">{{ orden.id }}</td>
+                            <td class="px-6 py-4">{{ orden.cliente.nombre }}</td>
+                            <td class="px-6 py-4 font-semibold text-green-600">${{ orden.sub_total }}</td>
+                            <td class="px-6 py-4">{{ orden.order_date|date:"d/m/Y H:i" }}</td>
+                            <td class="px-6 py-4">
+                                
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center px-6 py-4 text-gray-500">No hay órdenes registradas.</td>
+                        </tr>
                 {% endfor %}
             </tbody>
         </table>

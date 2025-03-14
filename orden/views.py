@@ -2,11 +2,11 @@ from django.views.generic import DetailView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView
 from django.urls import reverse_lazy
+from django.db.models import Sum
 from django.views.generic import View
 from django.contrib import messages
 from django.forms import inlineformset_factory
 from django.shortcuts import render, redirect
-
 from .models import Orden,  OrdenProducto, Producto
 from .forms import OrdenProductoForm, OrdenForm, OrdenProductoFormSet
 
@@ -14,11 +14,8 @@ from .forms import OrdenProductoForm, OrdenForm, OrdenProductoFormSet
 class OrdenListView(ListView):
     model = Orden
     template_name = 'orden_list.html'
-    context_object_name = 'ordenes'  # Nombre de la variable en el template
-    ordering = ['-order_date']  # Ordenar por fecha descendente
-
-
-
+    context_object_name = 'lista_ordenes'  # Cambiar 'lista_ordenes' a 'ordenes'
+    ordering = ['-order_date']
 
 class CreateOrdenProductoView(LoginRequiredMixin, CreateView):
     template_name = "orden/crear_orden.html"
@@ -41,7 +38,7 @@ OrdenProductoFormSet = inlineformset_factory(
 )
 class CreateOrdenView(LoginRequiredMixin, CreateView):
     template_name = "orden/crear_orden.html"
-    success_url = reverse_lazy("orden")
+    success_url = reverse_lazy("lista_ordenes")
 
     def get(self, request, *args, **kwargs):
         form = OrdenForm(initial={"user": request.user})
@@ -79,3 +76,16 @@ class CreateOrdenView(LoginRequiredMixin, CreateView):
         
         messages.error(request, "Hubo un error en el formulario.")
         return render(request, self.template_name, {"form": form, "formset": formset, "productos": productos})
+    
+
+
+class TotalPorMedioPagoView(ListView):
+    template_name = "orden/total_por_medio_pago.html"
+    context_object_name = "totales"
+
+    def get_queryset(self):
+        return (
+            Orden.objects.values("medio_pago__nombre")
+            .annotate(total=Sum("sub_total"))
+            .order_by("medio_pago__nombre")
+        )
