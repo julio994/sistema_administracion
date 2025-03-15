@@ -1,0 +1,10 @@
+# pedido/templates/pedido/detalle_pedido.html
+{% extends 'base.html' %}
+{% block content %}
+<h2>Detalle del Pedido</h2>
+<p>Cliente: {{ pedido.cliente }}</p>
+<p>Fecha: {{ pedido.order_date }}</p>
+<p>Medio de pago: {{ pedido.medio_pago }}</p>
+<p>Subtotal: {{ pedido.sub_total }}</p>
+<a href="{% url 'lista_pedidos' %}">Volver a la lista</a>
+{% endblock %}

@@ -32,6 +32,7 @@ urlpatterns = [
     path("insumo/", include("insumo.urls")),
     path("complemento/", include("complemento.urls")),
     path("articulo/", include("articulo.urls")),
+    path("pedido/", include("pedido.urls")),
 
 ] 
 if settings.DEBUG:
