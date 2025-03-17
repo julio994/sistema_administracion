@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mx-auto p-6">
+    <h2 class="text-2xl font-bold mb-4 text-gray-800">Total por Medio de Pago</h2>
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
+            <thead class="bg-gray-800 text-white">
+                <tr>
+                    <th class="px-6 py-3 text-left">Medio de Pago</th>
+                    <th class="px-6 py-3 text-left">Total</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                {% for item in totales %}
+                    <tr class="border-b hover:bg-gray-100 transition">
+                        <td class="px-6 py-4">{{ item.medio_pago__nombre }}</td>
+                        <td class="px-6 py-4 font-semibold text-green-600">${{ item.total }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-center px-6 py-4 text-gray-500">No hay datos disponibles.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+

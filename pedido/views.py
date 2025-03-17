@@ -29,6 +29,7 @@ PedidoArticuloFormSet = inlineformset_factory(
     PedidoArticulo, 
     form=PedidoArticuloForm,
     extra=3,  # Número de filas vacías adicionales
+    max_num=None,  # No hay límite de artículos en un pedido
     can_delete=True  # Permitir eliminar artículos del pedido
 )
 
@@ -52,17 +53,21 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
 
         print("Datos enviados en request.POST:", request.POST)  # Debugging
 
+        if not form.is_valid():
+            print("Errores en el formulario de pedido:", form.errors)
+
         if not formset.is_valid():
             print("Errores en el formset:", formset.errors)
 
         if form.is_valid() and formset.is_valid():
-            pedido = form.save(commit=False)
+            pedido = form.save(commit=False)  # Crear instancia sin guardar
             pedido.user = request.user  
-            pedido.save()
+            pedido.save()  # 🔥 Guardar el pedido antes de usarlo en el formset
 
+            # Asignar el pedido a los detalles
             pedido_articulos = formset.save(commit=False)
             for pedido_articulo in pedido_articulos:
-                pedido_articulo.pedido = pedido
+                pedido_articulo.pedido = pedido  # Ahora el pedido ya tiene un ID
                 if pedido_articulo.valor and pedido_articulo.cantidad:
                     pedido_articulo.total = pedido_articulo.valor * pedido_articulo.cantidad
                 pedido_articulo.save()
@@ -72,3 +77,15 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
         
         messages.error(request, "Hubo un error en el formulario.")
         return render(request, self.template_name, {"form": form, "formset": formset, "articulos": articulos})
+
+
+class TotalPorMedioPagoView(ListView):
+    template_name = "orden/total_por_medio_pago.html"
+    context_object_name = "totales"
+
+    def get_queryset(self):
+        return (
+            Pedido.objects.values("medio_pago__nombre")
+            .annotate(total=Sum("sub_total"))
+            .order_by("medio_pago__nombre")
+        )
