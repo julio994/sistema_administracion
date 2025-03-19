@@ -13,18 +13,13 @@ class Pedido(models.Model):
     medio_pago = models.ForeignKey(Medio, on_delete=models.CASCADE)
     sub_total = models.IntegerField(null=True, blank=True, default=0)
 
-    def calcular_subtotal(self):
-        """Suma los subtotales de cada artículo del pedido."""
-        subtotal = sum(detalle.total for detalle in self.articulos.all())
-        self.sub_total = subtotal
-        return subtotal
 
-    def save(self, *args, **kwargs):
-        """Guarda el pedido con el subtotal actualizado."""
-        if not self.pk:  # Si el pedido aún no existe en la BD, primero se guarda
-            super().save(*args, **kwargs)
-        self.sub_total = self.calcular_subtotal()  # Calcula y asigna el subtotal
-        super().save(*args, **kwargs)  # Guarda con el subtotal actualizado
+    def calcular_subtotal(self):
+        """
+        Suma los valores de total de todos los PedidoArticulo relacionados con este Pedido.
+        """
+        self.sub_total = self.articulos.aggregate(models.Sum('total'))['total__sum'] or 0
+        self.save()
 
     def __str__(self):
         return f"Pedido {self.id} by {self.user}"
@@ -37,17 +32,16 @@ class PedidoArticulo(models.Model):
     cantidad = models.IntegerField(null=True, blank=True)
     total = models.IntegerField(null=True, blank=True)
 
-    def calcular_subtotal(self):
-        """Calcula el subtotal basado en la cantidad y el precio del artículo."""
-        if self.valor and self.cantidad:
-            self.total = self.valor * self.cantidad
-        return self.total
-
     def save(self, *args, **kwargs):
-        """Calcula el subtotal y actualiza el pedido al guardar."""
-        self.total = self.calcular_subtotal()
-        super().save(*args, **kwargs)
-        self.pedido.calcular_subtotal()  # Recalcula el subtotal del pedido después de guardar
+        """
+        Calcula el total antes de guardar y actualiza el subtotal del pedido.
+        """
+        if self.valor and self.cantidad:
+            self.total = self.valor * self.cantidad  # Calcula el total si no está definido
+        super().save(*args, **kwargs)  # Guarda el PedidoArticulo en la base de datos
+        self.pedido.calcular_subtotal()  # Recalcula el subtotal del Pedido
+
+   
 
     def __str__(self):
         return f"{self.pedido} - {self.articulo}"

@@ -1,0 +1,11 @@
+<form method="post">
+    {% csrf_token %}
+
+    <h2>Datos de la Caja</h2>
+    {{ caja_form.as_p }}
+
+    <h2>Base por Medio de Pago</h2>
+    {{ base_form.as_p }}
+
+    <button type="submit">Abrir Caja</button>
+</form>

@@ -93,8 +93,16 @@
         </div>
         <div class="mb-2">
             <label class="block text-xs font-semibold">Subtotal</label>
-            <input type="text" name="{{ form.sub_total.html_name }}" value="{{ form.sub_total.value|default_if_none:'0.00' }}" class="border p-1 text-xs w-full text-right subtotal-input" readonly>
+            <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
+                   value="{{ form.sub_total.value|default_if_none:'0.00' }}" 
+                   class="border p-1 text-xs w-full text-right subtotal-input" readonly>
         </div>
+        <div class="mb-2">
+            <label class="font-bold">Subtotal:</label>
+            <input type="text" id="subtotal" class="border p-1 text-xs w-32 text-right" value="0.00" readonly>
+        </div>
+
+        
         <!-- Formset de PedidoArticulo -->
         {{ formset.management_form }}
         <table class="w-full border-collapse text-xs">
@@ -131,6 +139,12 @@
                 {% endfor %}
             </tbody>
         </table>
+        <div class="mb-2">
+            <label class="block text-xs font-semibold">Subtotal</label>
+            <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
+                   value="{{ form.sub_total.value|default_if_none:'0.00' }}" 
+                   class="border p-1 text-xs w-full text-right subtotal-input" readonly>
+        </div>
     
         <button type="submit" class="mt-2 bg-blue-500 text-white text-xs p-1 w-full rounded">Guardar Pedido</button>
     </form>
@@ -138,6 +152,45 @@
 </div>
 
 <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        function calcularTotal(row) {
+            let valorInput = row.querySelector('.valor-input');
+            let cantidadInput = row.querySelector('.cantidad-input');
+            let totalInput = row.querySelector('.total-input');
+
+            let valor = parseFloat(valorInput.value) || 0;
+            let cantidad = parseInt(cantidadInput.value) || 0;
+            let total = valor * cantidad;
+            
+            totalInput.value = total.toFixed(2);
+            calcularSubtotal();
+        }
+
+        function calcularSubtotal() {
+            let subtotal = 0;
+            document.querySelectorAll('.total-input').forEach(input => {
+                subtotal += parseFloat(input.value) || 0;
+            });
+
+            let subtotalInput = document.getElementById('subtotal');
+            if (subtotalInput) {
+                subtotalInput.value = subtotal.toFixed(2);
+            } else {
+                console.error("❌ ERROR: No se encontró el campo subtotal.");
+            }
+        }
+
+        // Evento para calcular total cuando cambia el valor o cantidad
+        document.querySelectorAll('.valor-input, .cantidad-input').forEach(input => {
+            input.addEventListener('input', function() {
+                let row = this.closest('tr');
+                calcularTotal(row);
+            });
+        });
+
+        // Asegurar que el subtotal se calcule cuando la página carga
+        calcularSubtotal();
+    });
 
     function agregarArticuloDirecto(articuloId, articuloNombre, precioArticulo) {
         let filas = document.querySelectorAll("#tabla-articulos tr");
@@ -246,27 +299,8 @@
         }
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
-        function actualizarSubtotal() {
-            let subtotal = 0;
-            
-            document.querySelectorAll(".total-cell input").forEach(input => {
-                let valor = parseFloat(input.value) || 0;
-                subtotal += valor;
-            });
     
-            // Actualizar el campo subtotal
-            document.querySelector(".subtotal-input").value = subtotal.toFixed(2);
-        }
     
-        // Escuchar cambios en los inputs de total
-        document.querySelectorAll(".total-cell input").forEach(input => {
-            input.addEventListener("input", actualizarSubtotal);
-        });
-    
-        // Llamar a la función al cargar la página (por si hay valores iniciales)
-        actualizarSubtotal();
-    });
 
 
     
