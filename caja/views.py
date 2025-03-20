@@ -80,8 +80,36 @@ def cerrar_caja(request, caja_id):
     caja = get_object_or_404(Caja, id=caja_id)
     detalles = CajaDetalle.objects.filter(caja=caja)
 
-    # Definir el FormSet
+    # Obtener el total de compras y pedidos por medio de pago
+    compras_por_medio = Compra.objects.values('medio_pago__nombre').annotate(total=Sum('total'))
+    pedidos_por_medio = Pedido.objects.values("medio_pago__nombre").annotate(total=Sum("sub_total"))
+
+    resumen_medios_pago = {}
+
+    # Agregar compras al resumen
+    for compra in compras_por_medio:
+        medio = compra["medio_pago__nombre"]
+        resumen_medios_pago[medio] = {
+            "compras": compra["total"] or 0,
+            "pedidos": 0,
+            "total": -(compra["total"] or 0)
+        }
+
+    # Agregar pedidos al resumen
+    for pedido in pedidos_por_medio:
+        medio = pedido["medio_pago__nombre"]
+        if medio not in resumen_medios_pago:
+            resumen_medios_pago[medio] = {"compras": 0, "pedidos": 0, "total": 0}
+
+        resumen_medios_pago[medio]["pedidos"] = pedido["total"] or 0
+        resumen_medios_pago[medio]["total"] = resumen_medios_pago[medio]["pedidos"] - resumen_medios_pago[medio]["compras"]
+
+    # Formulario de caja
+    caja_form = CajaForm(instance=caja)
+
+    # Formset para los detalles de caja
     DetalleCajaFormSet = modelformset_factory(CajaDetalle, form=CajaDetalleForm, extra=0)
+    formset = DetalleCajaFormSet(queryset=detalles)
 
     if request.method == "POST":
         caja_form = CajaForm(request.POST, instance=caja)
@@ -90,15 +118,12 @@ def cerrar_caja(request, caja_id):
         if caja_form.is_valid() and formset.is_valid():
             caja_form.save()
             formset.save()
-            return redirect('abrir_caja')
+            return redirect('caja_list')  # Ajusta la redirección según tu flujo
 
-    else:
-        caja_form = CajaForm(instance=caja)
-        formset = DetalleCajaFormSet(queryset=detalles)
-
-    return render(request, 'caja/cerrar_caja.html', {
-        'caja': caja,
-        'caja_form': caja_form,
-        'formset': formset,
-        'detalles': detalles,
+    return render(request, "caja/cerrar_caja.html", {
+        "caja": caja,
+        "detalles": detalles,
+        "resumen_medios_pago": resumen_medios_pago,
+        "caja_form": caja_form,
+        "formset": formset,
     })

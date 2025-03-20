@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
+{% load custom_filters %}
 
 {% block content %}
 <h2 class="text-xl font-bold mb-4">Cierre de Caja</h2>
 
-<p><strong>Fecha de Apertura:</strong> {{ caja.fecha_apertura|date:"d/m/Y" }}</p>
+<p><strong>Fecha de Apertura:</strong> {{ caja.fecha|date:"d/m/Y" }}</p>
 
 <!-- Tabla con detalles de la caja -->
 <table class="w-full border-collapse border border-gray-300 mb-6">
@@ -19,21 +20,24 @@
     </thead>
     <tbody>
         {% for detalle in detalles %}
-        <tr class="border border-gray-300">
-            <td class="p-2 border">{{ caja.fecha_apertura|date:"d/m/Y" }}</td>
+        {% with resumen_medios_pago|get_item:detalle.medio_pago.nombre as resumen %}
+        <tr class="border border-gray-300 cursor-pointer"
+            onclick="llenarFormulario('{{ detalle.medio_pago.nombre }}', '{{ detalle.base }}', '{{ resumen|get_item:'compras'|default:0 }}', '{{ resumen|get_item:'pedidos'|default:0 }}', '{{ resumen|get_item:'total'|default:0 }}')">
+            <td class="p-2 border">{{ caja.fecha|date:"d/m/Y" }}</td>
             <td class="p-2 border">{{ detalle.medio_pago.nombre }}</td>
             <td class="p-2 border text-gray-600 font-semibold">${{ detalle.base }}</td>
-            <td class="p-2 border text-green-600 font-semibold">${{ detalle.compra|default:0|floatformat:2 }}</td>
-            <td class="p-2 border text-blue-600 font-semibold">${{ detalle.venta|default:0|floatformat:2 }}</td>
+            <td class="p-2 border text-green-600 font-semibold">${{ resumen|get_item:"compras"|default:0|floatformat:2 }}</td>
+            <td class="p-2 border text-blue-600 font-semibold">${{ resumen|get_item:"pedidos"|default:0|floatformat:2 }}</td>
             <td class="p-2 border font-semibold 
-                {% if detalle.total >= 0 %}
+                {% if resumen|get_item:"total"|default:0 >= 0 %}
                     text-green-600
                 {% else %}
                     text-red-600
                 {% endif %}">
-                ${{ detalle.total|default:0|floatformat:2 }}
+                ${{ resumen|get_item:"total"|default:0|floatformat:2 }}
             </td>
         </tr>
+        {% endwith %}
         {% empty %}
         <tr>
             <td colspan="7" class="text-center p-4 text-gray-500">No hay registros disponibles</td>
@@ -43,7 +47,7 @@
 </table>
 
 <!-- Formulario de cierre de caja -->
-<form method="post">
+<form method="post" id="formCaja">
     {% csrf_token %}
 
     <h3 class="text-lg font-semibold">Datos Generales</h3>
@@ -94,4 +98,17 @@
 
     <button type="submit" class="btn btn-danger">Cerrar Caja</button>
 </form>
+
+<a href="{% url 'cerrar_caja' caja.id %}">Cerrar Caja</a>
+
+<script>
+    function llenarFormulario(medioPago, base, compra, venta, total) {
+        document.getElementById("{{ formset.0.medio_pago.id_for_label }}").value = medioPago;
+        document.getElementById("{{ formset.0.base.id_for_label }}").value = base;
+        document.getElementById("{{ formset.0.compra.id_for_label }}").value = compra;
+        document.getElementById("{{ formset.0.venta.id_for_label }}").value = venta;
+        document.getElementById("{{ formset.0.total.id_for_label }}").value = total;
+    }
+</script>
+
 {% endblock %}
