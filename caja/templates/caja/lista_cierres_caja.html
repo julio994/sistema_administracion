@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Historial de Cierres de Caja</h2>
+
+<table class="w-full border-collapse border border-gray-300">
+    <thead>
+        <tr class="bg-gray-800 text-white">
+            <th class="p-2 border">ID Caja</th>
+            <th class="p-2 border">Fecha</th>
+            <th class="p-2 border">Estado</th>
+            <th class="p-2 border">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for caja in cajas %}
+        <tr class="border border-gray-300">
+            <td class="p-2 border">{{ caja.id }}</td>
+            <td class="p-2 border">{{ caja.fecha }}</td>
+            <td class="p-2 border">
+                {% if caja.is_active %}
+                    <span class="text-green-600">Abierta</span>
+                {% else %}
+                    <span class="text-red-600">Cerrada</span>
+                {% endif %}
+            </td>
+            <td class="p-2 border">
+                <a href="{% url 'detalle_caja' caja.id %}" class="text-blue-600">Ver Detalles</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="p-4 text-center text-gray-500">No hay cierres de caja registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

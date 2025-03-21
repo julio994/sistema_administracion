@@ -29,7 +29,7 @@ class CajaDetalleForm(forms.ModelForm):
         widgets = {
             "medio_pago": forms.Select(attrs={"class": "form-control"}),
             "base": forms.NumberInput(attrs={"class": "form-control"}),
-            "compra": forms.Select(attrs={"class": "form-control"}),
-            "venta": forms.Select(attrs={"class": "form-control"}),
+            "compra": forms.NumberInput(attrs={"class": "form-control"}),
+            "venta": forms.NumberInput(attrs={"class": "form-control"}),
             "total": forms.NumberInput(attrs={"class": "form-control", "readonly": "readonly"}),
         }

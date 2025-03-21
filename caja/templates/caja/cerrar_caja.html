@@ -1,114 +1,45 @@
-{% extends 'base.html' %}
-{% load custom_filters %}
+{% extends "base.html" %}
 
 {% block content %}
-<h2 class="text-xl font-bold mb-4">Cierre de Caja</h2>
-
-<p><strong>Fecha de Apertura:</strong> {{ caja.fecha|date:"d/m/Y" }}</p>
-
-<!-- Tabla con detalles de la caja -->
-<table class="w-full border-collapse border border-gray-300 mb-6">
-    <thead>
-        <tr class="bg-gray-800 text-white">
-            <th class="p-2 border">Fecha</th>
-            <th class="p-2 border">Medio de Pago</th>
-            <th class="p-2 border">Base Inicial</th>
-            <th class="p-2 border">Total Compras</th>
-            <th class="p-2 border">Total Pedidos</th>
-            <th class="p-2 border">Total (Pedidos - Compras)</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for detalle in detalles %}
-        {% with resumen_medios_pago|get_item:detalle.medio_pago.nombre as resumen %}
-        <tr class="border border-gray-300 cursor-pointer"
-            onclick="llenarFormulario('{{ detalle.medio_pago.nombre }}', '{{ detalle.base }}', '{{ resumen|get_item:'compras'|default:0 }}', '{{ resumen|get_item:'pedidos'|default:0 }}', '{{ resumen|get_item:'total'|default:0 }}')">
-            <td class="p-2 border">{{ caja.fecha|date:"d/m/Y" }}</td>
-            <td class="p-2 border">{{ detalle.medio_pago.nombre }}</td>
-            <td class="p-2 border text-gray-600 font-semibold">${{ detalle.base }}</td>
-            <td class="p-2 border text-green-600 font-semibold">${{ resumen|get_item:"compras"|default:0|floatformat:2 }}</td>
-            <td class="p-2 border text-blue-600 font-semibold">${{ resumen|get_item:"pedidos"|default:0|floatformat:2 }}</td>
-            <td class="p-2 border font-semibold 
-                {% if resumen|get_item:"total"|default:0 >= 0 %}
-                    text-green-600
-                {% else %}
-                    text-red-600
-                {% endif %}">
-                ${{ resumen|get_item:"total"|default:0|floatformat:2 }}
-            </td>
-        </tr>
-        {% endwith %}
-        {% empty %}
-        <tr>
-            <td colspan="7" class="text-center p-4 text-gray-500">No hay registros disponibles</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-
-<!-- Formulario de cierre de caja -->
-<form method="post" id="formCaja">
+<form method="post">
     {% csrf_token %}
+    {{ caja_form.as_p }}
 
-    <h3 class="text-lg font-semibold">Datos Generales</h3>
-    <div class="form-group">
-        <label for="{{ caja_form.is_active.id_for_label }}">Estado de la Caja</label>
-        {{ caja_form.is_active }}
-    </div>
-
-    <h3 class="text-lg font-semibold">Detalle de la Caja</h3>
-    {{ formset.management_form }}
-
-    <div class="detalle-caja-container">
-        {% for form in formset %}
-            <div class="detalle-caja-item border p-3 mb-3">
-                <h4>Detalle {{ forloop.counter }}</h4>
-
-                <div class="form-group">
-                    <label for="{{ form.medio_pago.id_for_label }}">Medio de Pago</label>
-                    {{ form.medio_pago }}
-                </div>
-
-                <div class="form-group">
-                    <label for="{{ form.base.id_for_label }}">Base</label>
-                    {{ form.base }}
-                </div>
-
-                <div class="form-group">
-                    <label for="{{ form.compra.id_for_label }}">Compra</label>
+    <table class="w-full border-collapse border border-gray-300">
+        <thead>
+            <tr class="bg-gray-800 text-white">
+                <th class="p-2 border">Medio de Pago</th>
+                <th class="p-2 border">Base</th>
+                <th class="p-2 border">Total Comprado</th>
+                <th class="p-2 border">Total Vendido</th>
+                <th class="p-2 border">Total Final</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ formset.management_form }}
+            {% for form in formset %}
+            <tr class="border border-gray-300">
+                <td class="p-2 border">{{ form.medio_pago }}</td>
+                <td class="p-2 border">{{ form.base }}</td>
+                <td class="p-2 border text-red-600">
                     {{ form.compra }}
-                </div>
-
-                <div class="form-group">
-                    <label for="{{ form.venta.id_for_label }}">Venta</label>
+                    
+                </td>
+                <td class="p-2 border text-green-600">
                     {{ form.venta }}
-                </div>
-
-                <div class="form-group">
-                    <label for="{{ form.total.id_for_label }}">Total</label>
+                    
+                </td>
+                <td class="p-2 border font-bold">
                     {{ form.total }}
-                </div>
+                   
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
-                {{ form.id }}
-            </div>
-        {% empty %}
-            <p>No hay detalles de caja disponibles.</p>
-        {% endfor %}
-    </div>
-
-    <button type="submit" class="btn btn-danger">Cerrar Caja</button>
+    <button type="submit" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded">
+        Cerrar Caja
+    </button>
 </form>
-
-<a href="{% url 'cerrar_caja' caja.id %}">Cerrar Caja</a>
-
-<script>
-    function llenarFormulario(medioPago, base, compra, venta, total) {
-        document.getElementById("{{ formset.0.medio_pago.id_for_label }}").value = medioPago;
-        document.getElementById("{{ formset.0.base.id_for_label }}").value = base;
-        document.getElementById("{{ formset.0.compra.id_for_label }}").value = compra;
-        document.getElementById("{{ formset.0.venta.id_for_label }}").value = venta;
-        document.getElementById("{{ formset.0.total.id_for_label }}").value = total;
-    }
-</script>
-
 {% endblock %}

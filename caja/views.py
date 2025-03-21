@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import render, get_object_or_404
+from django.forms import formset_factory
 from django.db.models import Sum
+from django.views import View
 from django.http import HttpResponse
 from .models import Caja, CajaDetalle
 from .forms import CajaBaseForm, CajaForm, CajaDetalleForm
@@ -73,57 +75,73 @@ def detalle_caja(request, caja_id):
         "fecha": caja.fecha,  # Pasar la fecha al template
         "is_active": caja.is_active,  # Pasar el estado de la caja al template
     })
-
-
 DetalleCajaFormSet = modelformset_factory(CajaDetalle, form=CajaDetalleForm, extra=0)
+
+
 def cerrar_caja(request, caja_id):
     caja = get_object_or_404(Caja, id=caja_id)
     detalles = CajaDetalle.objects.filter(caja=caja)
 
-    # Obtener el total de compras y pedidos por medio de pago
-    compras_por_medio = Compra.objects.values('medio_pago__nombre').annotate(total=Sum('total'))
-    pedidos_por_medio = Pedido.objects.values("medio_pago__nombre").annotate(total=Sum("sub_total"))
+    # Obtener compras y pedidos por medio de pago
+    compras_por_medio = Compra.objects.values("medio_pago__id").annotate(total=Sum("total"))
+    pedidos_por_medio = Pedido.objects.values("medio_pago__id").annotate(total=Sum("sub_total"))
 
-    resumen_medios_pago = {}
+    # Crear un diccionario con los valores iniciales
+    initial_data = []
+    medios_existentes = set()
 
-    # Agregar compras al resumen
     for compra in compras_por_medio:
-        medio = compra["medio_pago__nombre"]
-        resumen_medios_pago[medio] = {
-            "compras": compra["total"] or 0,
-            "pedidos": 0,
+        medio_id = compra["medio_pago__id"]
+        initial_data.append({
+            "medio_pago": medio_id,
+            "base": 300,  # Base fija de ejemplo
+            "compra": compra["total"] or 0,
+            "venta": 0,
             "total": -(compra["total"] or 0)
-        }
+        })
+        medios_existentes.add(medio_id)
 
-    # Agregar pedidos al resumen
     for pedido in pedidos_por_medio:
-        medio = pedido["medio_pago__nombre"]
-        if medio not in resumen_medios_pago:
-            resumen_medios_pago[medio] = {"compras": 0, "pedidos": 0, "total": 0}
+        medio_id = pedido["medio_pago__id"]
+        if medio_id in medios_existentes:
+            for data in initial_data:
+                if data["medio_pago"] == medio_id:
+                    data["venta"] = pedido["total"] or 0
+                    data["total"] = data["venta"] - data["compra"]
+        else:
+            initial_data.append({
+                "medio_pago": medio_id,
+                "base": 300,
+                "compra": 0,
+                "venta": pedido["total"] or 0,
+                "total": pedido["total"] or 0
+            })
 
-        resumen_medios_pago[medio]["pedidos"] = pedido["total"] or 0
-        resumen_medios_pago[medio]["total"] = resumen_medios_pago[medio]["pedidos"] - resumen_medios_pago[medio]["compras"]
-
-    # Formulario de caja
-    caja_form = CajaForm(instance=caja)
-
-    # Formset para los detalles de caja
-    DetalleCajaFormSet = modelformset_factory(CajaDetalle, form=CajaDetalleForm, extra=0)
-    formset = DetalleCajaFormSet(queryset=detalles)
+    CajaDetalleFormSet = formset_factory(CajaDetalleForm, extra=0)
+    formset = CajaDetalleFormSet(initial=initial_data)
 
     if request.method == "POST":
         caja_form = CajaForm(request.POST, instance=caja)
-        formset = DetalleCajaFormSet(request.POST, queryset=detalles)
+        formset = CajaDetalleFormSet(request.POST)
 
         if caja_form.is_valid() and formset.is_valid():
-            caja_form.save()
-            formset.save()
-            return redirect('caja_list')  # Ajusta la redirección según tu flujo
+            caja = caja_form.save()
+            for form in formset:
+                if form.cleaned_data:
+                    detalle = form.save(commit=False)  # No guardamos aún
+                    detalle.caja = caja  # Asignamos la caja manualmente
+                    detalle.save()  # Ahora sí guardamos
+            return redirect("detalle_caja", caja_id=caja.id)
+    else:
+        caja_form = CajaForm(instance=caja)
 
     return render(request, "caja/cerrar_caja.html", {
-        "caja": caja,
-        "detalles": detalles,
-        "resumen_medios_pago": resumen_medios_pago,
         "caja_form": caja_form,
         "formset": formset,
     })
+
+
+def lista_cierres_caja(request):
+    cajas = Caja.objects.all().order_by("-fecha")  # Ordenar por fecha descendente
+    return render(request, "caja/lista_cierres_caja.html", {"cajas": cajas})
+
