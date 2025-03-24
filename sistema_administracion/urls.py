@@ -35,6 +35,7 @@ urlpatterns = [
     path("pedido/", include("pedido.urls")),
     path("caja/", include("caja.urls")),
 
+
 ] 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

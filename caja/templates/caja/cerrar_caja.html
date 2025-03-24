@@ -1,45 +1,90 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
 
 {% block content %}
-<form method="post">
-    {% csrf_token %}
-    {{ caja_form.as_p }}
+<div class="container mt-4">
+    <h2>Cerrar Caja</h2>
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="card p-3 mb-4">
+            <h4>Información General</h4>
+            <label><strong>Fecha de Apertura:</strong></label>
+            <input type="text" name="fecha_apertura" class="form-control" value="{{ caja.fecha_apertura }}" readonly>
+            
+            <label><strong>Estado:</strong></label>
+            <input type="text" name="estado" class="form-control" value="{% if caja.abierta %}Activa{% else %}Cerrada{% endif %}" readonly>
+            
+            <label><strong>Total General:</strong></label>
+            <input type="text" name="total_general" class="form-control" value="${{ caja.total_general }}" readonly>
+        </div>
+        
+        <h3 class="mt-4">Bases de la Caja</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Medio de Pago</th>
+                    <th>Base</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for base in bases %}
+                <tr>
+                    <td>{{ base.medio_pago.nombre }}</td>
+                    <td><input type="text" name="bases_{{ forloop.counter }}" class="form-control" value="${{ base.base }}" readonly></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No hay bases registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-    <table class="w-full border-collapse border border-gray-300">
-        <thead>
-            <tr class="bg-gray-800 text-white">
-                <th class="p-2 border">Medio de Pago</th>
-                <th class="p-2 border">Base</th>
-                <th class="p-2 border">Total Comprado</th>
-                <th class="p-2 border">Total Vendido</th>
-                <th class="p-2 border">Total Final</th>
-            </tr>
-        </thead>
-        <tbody>
-            {{ formset.management_form }}
-            {% for form in formset %}
-            <tr class="border border-gray-300">
-                <td class="p-2 border">{{ form.medio_pago }}</td>
-                <td class="p-2 border">{{ form.base }}</td>
-                <td class="p-2 border text-red-600">
-                    {{ form.compra }}
-                    
-                </td>
-                <td class="p-2 border text-green-600">
-                    {{ form.venta }}
-                    
-                </td>
-                <td class="p-2 border font-bold">
-                    {{ form.total }}
-                   
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+        <h3 class="mt-4">Compras por Medio de Pago</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Medio de Pago</th>
+                    <th>Total Compras</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for compra in compras_por_medio %}
+                <tr>
+                    <td>{{ compra.medio_pago__nombre }}</td>
+                    <td><input type="text" name="compras_{{ forloop.counter }}" class="form-control" value="${{ compra.total }}" readonly></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No hay compras registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-    <button type="submit" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded">
-        Cerrar Caja
-    </button>
-</form>
+        <h3 class="mt-4">Pedidos por Medio de Pago</h3>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Medio de Pago</th>
+                    <th>Total Pedidos</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pedido in pedidos_por_medio %}
+                <tr>
+                    <td>{{ pedido.medio_pago__nombre }}</td>
+                    <td><input type="text" name="pedidos_{{ forloop.counter }}" class="form-control" value="${{ pedido.total }}" readonly></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No hay pedidos registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary mt-3">Cerrar Caja</button>
+    </form>
+</div>
 {% endblock %}

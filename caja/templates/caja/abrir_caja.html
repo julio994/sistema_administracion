@@ -1,11 +1,25 @@
-<form method="post">
-    {% csrf_token %}
+{% extends 'base.html' %}
 
-    <h2>Datos de la Caja</h2>
-    {{ caja_form.as_p }}
+{% block content %}
+<div class="container mt-4">
+    <h2>Abrir Caja</h2>
+    <p>Ingrese la base de cada medio de pago para abrir la caja.</p>
+    <form method="post" class="mt-3">
+        {% csrf_token %}
+        
+        <!-- Formulario de apertura de caja -->
+        {{ form.as_p }}
 
-    <h2>Base por Medio de Pago</h2>
-    {{ base_form.as_p }}
-
-    <button type="submit">Abrir Caja</button>
-</form>
+        <!-- Formulario para ingresar bases de medios de pago -->
+        <h3>Bases de Medios de Pago</h3>
+        {{ formset.management_form }}
+        {% for form in formset %}
+            <div class="mb-3">
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-primary">Abrir Caja</button>
+    </form>
+</div>
+{% endblock %}

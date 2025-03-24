@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Lista de Cajas</h2>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha de Apertura</th>
+                <th>Fecha de Cierre</th>
+                <th>Total Compras</th>
+                <th>Total Pedidos</th>
+                <th>Total General</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for caja in cajas %}
+            <tr>
+                <td>{{ caja.id }}</td>
+                <td>{{ caja.fecha_apertura }}</td>
+                <td>{{ caja.fecha_cierre|default:"-" }}</td>
+                <td>${{ caja.total_compras }}</td>
+                <td>${{ caja.total_pedidos }}</td>
+                <td>${{ caja.total_general }}</td>
+                <td>
+                    {% if caja.abierta %}
+                        <span class="badge bg-success">Abierta</span>
+                    {% else %}
+                        <span class="badge bg-danger">Cerrada</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'detalle_caja' caja.id %}" class="btn btn-info btn-sm">Ver</a>
+                    {% if caja.abierta %}
+                        <a href="{% url 'cerrar_caja' caja.id %}" class="btn btn-warning btn-sm">Cerrar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No hay cajas registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'abrir_caja' %}" class="btn btn-primary">Abrir Nueva Caja</a>
+</div>
+{% endblock %}

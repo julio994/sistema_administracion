@@ -1,69 +1,92 @@
-{% extends "base.html" %}
-{% load custom_filters %}  {# Cargar filtros personalizados #}
+{% extends 'base.html' %}
 
 {% block content %}
-<h2 class="text-xl font-bold mb-4">Detalles de Caja</h2>
+<div class="container mt-4">
+    <h2>Detalle de la Caja</h2>
 
-<!-- Mostrar la fecha de la caja y si está activa -->
-<div class="mb-4">
-    <p class="text-lg"><strong>Fecha de Apertura:</strong> {{ fecha|date:"d/m/Y" }}</p>
+    <div class="card p-3 mb-4">
+        <h4>Información General</h4>
+        <p><strong>Fecha de Apertura:</strong> {{ caja.fecha_apertura }}</p>
+        <p><strong>Estado:</strong> 
+            {% if caja.abierta %}
+                <span class="badge bg-success">Activa</span>
+            {% else %}
+                <span class="badge bg-danger">Cerrada</span>
+            {% endif %}
+        </p>
+        <p><strong>Total General:</strong> ${{ caja.total_general }}</p>
+    </div>
 
-<p class="text-lg"><strong>Estado:</strong> 
-    {% if is_active %}
-        <span class="text-green-600 font-semibold">Abierta</span>
-    {% else %}
-        <span class="text-red-600 font-semibold">Cerrada</span>
-    {% endif %}
-</p>
+    <h3 class="mt-4">Bases de la Caja</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Medio de Pago</th>
+                <th>Base</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for base in bases %}
+            <tr>
+                <td>{{ base.medio_pago.nombre }}</td>
+                <td>${{ base.base }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No hay bases registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-4">Compras por Medio de Pago</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Medio de Pago</th>
+                <th>Total Compras</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for compra in compras_por_medio %}
+            <tr>
+                <td>{{ compra.medio_pago__nombre }}</td>
+                <td>${{ compra.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No hay compras registradas.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="mt-4">Pedidos por Medio de Pago</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Medio de Pago</th>
+                <th>Total Pedidos</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pedido in pedidos_por_medio %}
+            <tr>
+                <td>{{ pedido.medio_pago__nombre }}</td>
+                <td>${{ pedido.total }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No hay pedidos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 
-<table class="w-full border-collapse border border-gray-300 mb-6">
-    <thead>
-        <tr class="bg-gray-800 text-white">
-            <th class="p-2 border">Fecha</th>
-            <th class="p-2 border">Medio de Pago</th>
-            <th class="p-2 border">Base Inicial</th>
-            <th class="p-2 border">Total Compras</th>
-            <th class="p-2 border">Total Pedidos</th>
-            <th class="p-2 border">Total (Pedidos - Compras)</th>
-            
-        </tr>
-    </thead>
-    <tbody>
-        {% for detalle in detalles %}
-        {% with resumen_medios_pago|get_item:detalle.medio_pago.nombre as resumen %}
-        <tr class="border border-gray-300">
-            <td class="p-2 border">{{ caja.fecha_apertura|date:"d/m/Y" }}</td>
-            <td class="p-2 border">{{ detalle.medio_pago.nombre }}</td>
-            <td class="p-2 border text-gray-600 font-semibold">${{ detalle.base }}</td>
-
-            <td class="p-2 border text-green-600 font-semibold">
-                ${{ resumen|get_item:"compras"|default:0|floatformat:2 }}
-            </td>
-            <td class="p-2 border text-blue-600 font-semibold">
-                ${{ resumen|get_item:"pedidos"|default:0|floatformat:2 }}
-            </td>
-            <td class="p-2 border font-semibold 
-                {% if resumen|get_item:"total"|default:0 >= 0 %}
-                    text-green-600
-                {% else %}
-                    text-red-600
-                {% endif %}">
-                ${{ resumen|get_item:"total"|default:0|floatformat:2 }}
-            </td>
-            
-        </tr>
-        {% endwith %}
-        {% empty %}
-        <tr>
-            <td colspan="7" class="text-center p-4 text-gray-500">No hay registros disponibles</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-<a href="{% url 'cerrar_caja' caja.id %}">Cerrar Caja</a>
-<a href="{% url 'lista_cierres_caja' %}" class="px-4 py-2 bg-gray-800 text-white rounded">Ver Cierres de Caja</a>
-
-
-
+<div class="text-center mt-4">
+    <a href="{% url 'cerrar_caja' caja.id %}" class="btn btn-danger">
+        Cerrar Caja
+    </a>
+</div>
 {% endblock %}
