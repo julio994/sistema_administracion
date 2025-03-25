@@ -27,6 +27,7 @@ def abrir_caja(request):
 
 
 
+
 def detalle_caja(request, caja_id):
     """Vista para ver los datos de la caja antes de cerrarla."""
     caja = get_object_or_404(Caja, id=caja_id)
@@ -37,26 +38,39 @@ def detalle_caja(request, caja_id):
 
     # Obtener la suma de compras por cada medio de pago
     compras_por_medio = Compra.objects.filter(fecha__gte=caja.fecha_apertura).values('medio_pago__nombre').annotate(total=Sum('total'))
-    total_compras = sum(item.get('total', 0) for item in compras_por_medio)
+    suma_total_compras_por_medio = sum(item.get('total', 0) for item in compras_por_medio)
 
-    # Obtener la suma de pedidos por cada medio de pago (Corrección aquí)
+    # Obtener la suma de pedidos por cada medio de pago
     pedidos_por_medio = Pedido.objects.filter(order_date__gte=caja.fecha_apertura).values('medio_pago__nombre').annotate(total=Sum('sub_total'))
-    total_pedidos = sum(item.get('total', 0) for item in pedidos_por_medio)
+    suma_total_pedidos_por_medio = sum(item.get('total', 0) for item in pedidos_por_medio)
 
-    # Calcular total general
+    # Calcular totales
+    total_compras = suma_total_compras_por_medio
+    total_pedidos = suma_total_pedidos_por_medio
     total_general = total_bases + total_pedidos - total_compras
 
-    # Guardar solo si cambia
-    if caja.total_general != total_general:
+    # Actualizar los valores en la base de datos si han cambiado
+    if (
+        caja.total_compras != total_compras or 
+        caja.total_pedidos != total_pedidos or 
+        caja.total_general != total_general or 
+        caja.suma_total_compras_por_medio != suma_total_compras_por_medio or 
+        caja.suma_total_pedidos_por_medio != suma_total_pedidos_por_medio
+    ):
+        caja.total_compras = total_compras
+        caja.total_pedidos = total_pedidos
         caja.total_general = total_general
+        caja.suma_total_compras_por_medio = suma_total_compras_por_medio
+        caja.suma_total_pedidos_por_medio = suma_total_pedidos_por_medio
         caja.save()
 
     return render(request, 'caja/detalle_caja.html', {
         'caja': caja,
         'bases': bases,
         'compras_por_medio': compras_por_medio,
-        'pedidos_por_medio': pedidos_por_medio
-    })  
+        'pedidos_por_medio': pedidos_por_medio,
+    })
+
 def cerrar_caja(request, caja_id):
     """ Vista para cerrar la caja y guardar los datos definitivos. """
     caja = get_object_or_404(Caja, id=caja_id)

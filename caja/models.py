@@ -1,5 +1,4 @@
 from datetime import datetime, timezone
-
 from django.db import models
 from medio.models import Medio
 from compra.models import Compra
@@ -12,6 +11,8 @@ class Caja(models.Model):
     total_compras = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_pedidos = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_general = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    suma_total_compras_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    suma_total_pedidos_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     def abrir_caja(self, bases):
         """
@@ -43,10 +44,15 @@ class Caja(models.Model):
         
         total_compras = sum(item['total'] for item in compras if item['total'])
         total_pedidos = sum(item['total'] for item in pedidos if item['total'])
+
+        suma_total_compras_por_medio = sum(compra['total'] for compra in compras if compra['total'])
+        suma_total_pedidos_por_medio = sum(pedido['total'] for pedido in pedidos if pedido['total'])
         
         self.total_compras = total_compras
         self.total_pedidos = total_pedidos
         self.total_general = total_pedidos - total_compras
+        self.suma_total_compras_por_medio = suma_total_compras_por_medio
+        self.suma_total_pedidos_por_medio = suma_total_pedidos_por_medio
         self.save()
 
     def __str__(self):
