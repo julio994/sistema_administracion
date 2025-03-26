@@ -13,14 +13,13 @@ class Pedido(models.Model):
     medio_pago = models.ForeignKey(Medio, on_delete=models.CASCADE)
     sub_total = models.IntegerField(null=True, blank=True, default=0)
 
-
     def calcular_subtotal(self):
-        """
-        Suma los valores de total de todos los PedidoArticulo relacionados con este Pedido.
-        """
-        self.sub_total = self.articulos.aggregate(models.Sum('total'))['total__sum'] or 0
+        """Suma los valores de total de todos los PedidoArticulo relacionados con este Pedido."""
+        total_sum = self.articulos.aggregate(models.Sum('total'))['total__sum'] or 0
+        self.sub_total = total_sum
         self.save()
 
+    
     def __str__(self):
         return f"Pedido {self.id} by {self.user}"
 
@@ -33,15 +32,13 @@ class PedidoArticulo(models.Model):
     total = models.IntegerField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
-        """
-        Calcula el total antes de guardar y actualiza el subtotal del pedido.
-        """
+        """Calcula el total antes de guardar y actualiza el subtotal del pedido."""
         if self.valor and self.cantidad:
-            self.total = self.valor * self.cantidad  # Calcula el total si no está definido
-        super().save(*args, **kwargs)  # Guarda el PedidoArticulo en la base de datos
-        self.pedido.calcular_subtotal()  # Recalcula el subtotal del Pedido
+            self.total = self.valor * self.cantidad
+        super().save(*args, **kwargs)
+        self.pedido.calcular_subtotal()
 
-   
+    
 
     def __str__(self):
         return f"{self.pedido} - {self.articulo}"
