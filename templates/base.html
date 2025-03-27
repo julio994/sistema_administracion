@@ -6,45 +6,37 @@
     <title>{% block title %}SABADO{% endblock %}</title>
 
     {% load static %}  {% block css_extra %}
-        <link rel="stylesheet" href="{% static 'css/global.css' %}"> {% endblock %}
-
+         {% endblock %}
+         <link rel="stylesheet" href="{% static 'css/global.css' %}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
     <header>
-        <nav class="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
-            <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
-                <div class="flex items-center lg:order-2">
+      
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-links">
+                    <a href="{% url 'lista_pedidos' %}" class="nav-link">MIS PEDIDOS</a>
+                    <a href="{% url 'crear_pedido' %}" class="nav-link">PEDIDO</a>
+                    <a href="{% url 'lista_clientes' %}" class="nav-link">Cliente</a>
+                    <a href="{% url 'crear_compra' %}" class="nav-link">Compra</a>
+                </div>
+        
+                <div class="">
                     {% if user.is_authenticated %}
-                    <form action="{% url "logout" %}" method="post">
+                    <form action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
-                        <button type="submit" class="text-gray-800 dark:text-white hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800">
-                            Cerrar sesión
-                        </button>
+                        <button type="submit" class="nav-button">Cerrar sesión</button>
                     </form>
                     {% else %}
-                        <a href="{% url "login" %}" class="text-gray-800 dark:text-white hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800">
-                            Login
-                        </a>
+                    <a href="{% url 'login' %}" class="nav-button">Login</a>
                     {% endif %}
-
-                    <a href="{% url "lista_pedidos" %}" class="text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:bg-indigo-600 dark:hover:bg-indigo-700 focus:outline-none dark:focus:ring-indigo-800">
-                        MIS PEDIDOS
-                    </a>
-                    <a href="{% url "crear_pedido" %}" class="text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:bg-indigo-600 dark:hover:bg-indigo-700 focus:outline-none dark:focus:ring-indigo-800">
-                        PEDIDO
-                    </a>
-                    <a href="{% url "lista_clientes" %}" class="text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:bg-indigo-600 dark:hover:bg-indigo-700 focus:outline-none dark:focus:ring-indigo-800">
-                        Cliente
-                    </a>
-                    <a href="{% url "crear_compra" %}" class="text-white bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:bg-indigo-600 dark:hover:bg-indigo-700 focus:outline-none dark:focus:ring-indigo-800">
-                        Compra
-                    </a>
                 </div>
             </div>
         </nav>
+        
     </header>
-    <div class="container mx-auto px-4">
+    <div class="content">
         {% block content %}{% endblock content %}
     </div>
 </body>

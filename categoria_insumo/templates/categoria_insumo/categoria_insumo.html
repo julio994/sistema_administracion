@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<h1>CATEGORIA</h1>
+
+<table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Nombre</th>
+        <th scope="col">Descripcion</th>
+      </tr>
+    </thead>
+    <tbody>
+        {% for categoria in categoi %}
+        <tr> 
+            <td>{{ categoria.name }}</td>
+            <td>{{ categoria.description}}</td>
+            <td> 
+             
+            </td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{% url 'crear_categoria_insumo' %}" class="btn btn-primary mb-3">Crear Nueva Categoría</a>
+
+
+  {% endblock %}

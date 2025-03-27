@@ -1,0 +1,51 @@
+/* Barra de navegación */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #0a0a0a2a; /* Asegurar que la navbar no sea semitransparente */
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Contenedor de la navegación */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Enlaces de la barra */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* Formulario de cerrar sesión sin margen */
+form {
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+}
+
+/* Botón sin márgenes ni relleno extraño */
+.nav-button {
+    background: #d9534f;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 10px; /* Ajuste correcto del tamaño */
+    border-radius: 5px;
+    color: white;
+    display: inline-block; /* Asegurar que no se comporte como bloque */
+}
+
+/* Efecto al pasar el mouse */
+.nav-link:hover, .nav-button:hover {
+    background: rgba(189, 42, 42, 0.986);
+}
