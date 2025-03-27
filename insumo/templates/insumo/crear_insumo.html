@@ -1,31 +1,77 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'insumo/css/styles.css' %}">
+{% endblock %}
 
 {% block content %}
 
-<form action="{% url 'crear_insumo' %}" method="post" class="max-w-lg mx-auto bg-white p-6 shadow-md rounded-lg">
-    {% csrf_token %}
+<div class="form-container">
+    <h1 class="titulo">AGREGAR INSUMO</h1>
     
-    <h2 class="text-2xl font-bold text-gray-700 mb-4">Agregar Insumo</h2>
-
-    {% for field in form %}
-        <div class="mb-4">
-            <label for="{{ field.id_for_label }}" class="block text-gray-700 font-semibold mb-1">
-                {{ field.label }}
-            </label>
-            {{ field }}
-            {% if field.errors %}
-                <p class="text-red-500 text-sm mt-1">{{ field.errors.0 }}</p>
-            {% endif %}
+    <form action="{% url 'crear_insumo' %}" method="post" class="categoria-form">
+        {% csrf_token %}
+        
+        <!-- Nombre -->
+        <div class="form-group">
+            <label for="{{ form.nombre.id_for_label }}">Nombre:</label>
+            {{ form.nombre }}
+            <div class="input-border"></div>  
         </div>
-    {% endfor %}
 
-    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
-        Agregar
-    </button>
-</form>
+        <!-- Categoría -->
+        <div class="form-group">
+            <label for="{{ form.categoria_insumo.id_for_label }}">Categoría:</label>
+            {{ form.categoria_insumo }}
+            <div class="input-border"></div>  
+        </div>
 
+        <!-- Estación -->
+        <div class="form-group">
+            <label for="{{ form.estacion.id_for_label }}">Estación:</label>
+            {{ form.estacion }}
+            <div class="input-border"></div>  
+        </div>
+
+        <!-- Medida -->
+        <div class="form-group">
+            <label for="{{ form.medida.id_for_label }}">Medida:</label>
+            {{ form.medida }}
+            <div class="input-border"></div>  
+        </div>
+
+        <!-- Cantidad Inicial -->
+        <div class="form-group">
+            <label for="{{ form.cantidad_inicial.id_for_label }}">Cantidad Inicial:</label>
+            {{ form.cantidad_inicial }}
+            <div class="input-border"></div>  
+        </div>
+
+        <!-- Cantidad Compra -->
+        <div class="form-group">
+            <label for="{{ form.cantidad_compra.id_for_label }}">Cantidad Compra:</label>
+            {{ form.cantidad_compra }}
+            <div class="input-border"></div>  
+        </div>
+
+        <!-- Cantidad Venta -->
+        <div class="form-group">
+            <label for="{{ form.cantidad_venta.id_for_label }}">Cantidad Venta:</label>
+            {{ form.cantidad_venta }}
+            <div class="input-border"></div>  
+        </div>
+
+        <!-- Cantidad Total -->
+        <div class="form-group">
+            <label for="{{ form.cantidad_total.id_for_label }}">Cantidad Total:</label>
+            {{ form.cantidad_total }}
+            <div class="input-border"></div>  
+        </div>
+
+        <!-- Botón de enviar -->
+        <button type="submit" class="btn-submit">Agregar</button>
+    </form>
+</div>
 
 {% endblock %}
-
-
-

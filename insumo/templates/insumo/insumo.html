@@ -1,40 +1,50 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'insumo/css/styles.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container mx-auto p-6">
-    <h1 class="text-2xl font-bold text-gray-700 mb-4">Lista de Insumos</h1>
+<div class="container">
+    <h1 class="title">Lista de Insumos</h1>
     
-    <div class="overflow-x-auto">
-        <table class="min-w-full bg-white border border-gray-200 shadow-md rounded-lg">
-            <thead class="bg-gray-800 text-white">
+    <div class="table-responsive">
+        <table>
+            <thead>
                 <tr>
-                    <th class="py-3 px-4 text-left">Nombre</th>
-                    <th class="py-3 px-4 text-left">Estación</th>
-                    <th class="py-3 px-4 text-left">Medida</th>
-                    <th class="py-3 px-4 text-center">Cantidad Inicial</th>
-                    <th class="py-3 px-4 text-center">Cantidad Compra</th>
-                    <th class="py-3 px-4 text-center">Cantidad Venta</th>
-                    <th class="py-3 px-4 text-center">Cantidad Total</th>
+                    <th>Nombre</th>
+                    <th>Categoria</th>
+                    <th>Estación</th>
+                    <th>Medida</th>
+                    <th class="text-center">Cantidad Inicial</th>
+                    <th class="text-center">Cantidad Compra</th>
+                    <th class="text-center">Cantidad Venta</th>
+                    <th class="text-center">Cantidad Total</th>
                 </tr>
             </thead>
-            <tbody class="text-gray-700">
+            <tbody>
                 {% for insumo in insumos %}
-                <tr class="border-t border-gray-200 hover:bg-gray-100">
-                    <td class="py-3 px-4">{{ insumo.nombre }}</td>
-                    <td class="py-3 px-4">{{ insumo.estacion }}</td>
-                    <td class="py-3 px-4">{{ insumo.medida }}</td>
-                    <td class="py-3 px-4 text-center">{{ insumo.cantidad_inicial }}</td>
-                    <td class="py-3 px-4 text-center">{{ insumo.cantidad_compra }}</td>
-                    <td class="py-3 px-4 text-center">{{ insumo.cantidad_venta }}</td>
-                    <td class="py-3 px-4 text-center font-bold">{{ insumo.cantidad_total }}</td>
+                <tr>
+                    <td>{{ insumo.nombre }}</td>
+                    <td>{{ insumo.categoria_insumo }}</td>
+                    <td>{{ insumo.estacion }}</td>
+                    <td>{{ insumo.medida }}</td>
+                    <td class="text-center">{{ insumo.cantidad_inicial }}</td>
+                    <td class="text-center">{{ insumo.cantidad_compra }}</td>
+                    <td class="text-center">{{ insumo.cantidad_venta }}</td>
+                    <td class="text-center font-bold">{{ insumo.cantidad_total }}</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="7" class="py-4 text-center text-gray-500">No hay insumos registrados</td>
+                    <td colspan="8" class="text-center">No hay insumos registrados</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
+    </div>
+    <div class="text-center">
+        <a href="{% url 'crear_insumo' %}" class="btn btn-primary mt-3">Crear Nueva Categoría</a>
     </div>
 </div>
 {% endblock %}

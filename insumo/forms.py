@@ -1,9 +1,10 @@
 from django import forms
-from .models import Insumo, Estacion, Medida
+from .models import Insumo, Estacion, Medida, Categoria_insumo
 
 
 class InsumoForm(forms.Form):
     nombre = forms.CharField(max_length=100 ,label='Nombre')
+    categoria_insumo = forms.ModelChoiceField(queryset=Categoria_insumo.objects.all(), label="Categoria")
     estacion = forms.ModelChoiceField(queryset=Estacion.objects.all(), label="Estación")
     medida = forms.ModelChoiceField(queryset=Medida.objects.all(), label="Medida")
     cantidad_inicial = forms.IntegerField(initial=0, label='Cantidad inicial')
@@ -16,6 +17,7 @@ class InsumoForm(forms.Form):
         Insumo.objects.create(
 
             nombre = self.cleaned_data['nombre'],
+            categoria_insumo = self.cleaned_data['categoria_insumo'],
             estacion = self.cleaned_data['estacion'],
             medida =self.cleaned_data['medida'], 
             cantidad_inicial = self.cleaned_data['cantidad_inicial'],

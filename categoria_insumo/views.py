@@ -3,8 +3,8 @@ from .models import Categoria_insumo
 from .forms import CategoriaInsumoForm
 
 def categoria_insumo(request):
-    categoi= Categoria_insumo.objects.all()
-    return render(request,"categoria_insumo/categoria_insumo.html",{"categoi":categoi})
+    categorias= Categoria_insumo.objects.all()
+    return render(request,"categoria_insumo/categoria_insumo.html",{"categorias":categorias})
 
 def crear_categoria(request):
     if request.method == 'POST':

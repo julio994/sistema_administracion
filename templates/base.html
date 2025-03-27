@@ -12,7 +12,6 @@
 </head>
 <body>
     <header>
-      
         <nav class="navbar">
             <div class="nav-container">
                 <div class="nav-links">
@@ -34,10 +33,12 @@
                 </div>
             </div>
         </nav>
-        
     </header>
-    <div class="content">
-        {% block content %}{% endblock content %}
+
+    <!-- Se agregó la clase "main-content" para separar la barra del contenido -->
+    <div class="main-content">
+        {% block content %}  
+        {% endblock %}
     </div>
 </body>
 </html>

@@ -8,7 +8,7 @@ from .forms import InsumoForm
 class InsumoFormView(generic.FormView):
     template_name= "insumo/crear_insumo.html"
     form_class=  InsumoForm
-    success_url= reverse_lazy('crear_insumo')
+    success_url= reverse_lazy('lista_insumo')
 
 
     def form_valid(self, form):

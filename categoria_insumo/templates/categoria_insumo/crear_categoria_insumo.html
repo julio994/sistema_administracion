@@ -1,7 +1,32 @@
+{% extends "base.html" %}
 
-<h1>Crear Categoría</h1>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar</button>
-</form>
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'categoria_insumo/css/styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1 class="titulo">CREAR CATEGORIA</h1>
+            
+            <form method="post" class="categoria-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="{{ form.name.id_for_label }}">Nombre:</label>
+                    {{ form.name }}
+                    <div class="input-border"></div>  <!-- Borde animado -->
+                </div>
+                
+                <div class="form-group">
+                    <label for="{{ form.description.id_for_label }}">Descripción:</label>
+                    {{ form.description }}
+                    <div class="input-border"></div>  <!-- Borde animado -->
+                </div>
+               
+
+                <!-- Botón de enviar -->
+                <button type="submit" class="btn-submit">Guardar</button>
+            </form>
+</div>
+{% endblock content %}

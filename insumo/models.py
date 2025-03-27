@@ -2,9 +2,11 @@ from django.db import models
 from django.utils import timezone
 from estacion.models import Estacion
 from medida.models import Medida
+from categoria_insumo.models import Categoria_insumo
 
 class Insumo(models.Model):
     nombre = models.CharField(max_length=100)
+    categoria_insumo = models.ForeignKey(Categoria_insumo, verbose_name="categoria", on_delete=models.CASCADE) 
     estacion = models.ForeignKey(Estacion, verbose_name="estacion", on_delete=models.CASCADE) 
     medida = models.ForeignKey(Medida, verbose_name="medida", on_delete=models.CASCADE)
     cantidad_inicial = models.IntegerField(default=0 , null=True, blank=True)
