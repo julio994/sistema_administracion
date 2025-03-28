@@ -1,8 +1,14 @@
+
+
 .flip-card {
     perspective: 1000px;
-    width: 200px; /* Aumenté el tamaño */
-    height: 280px;
+    width: 180px;
+    height: 260px;
     position: relative;
+    border-radius: 18px; /* Bordes redondeados */
+    transition: box-shadow 0.3s ease-in-out;
+    overflow: visible;
+    
 }
 
 .flip-card-inner {
@@ -12,10 +18,12 @@
     transition: transform 0.6s;
     transform-origin: center;
     position: relative;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.904); /* Sombra más pronunciada en la cara visible */
 }
 
 .flip-card:hover .flip-card-inner {
     transform: rotateY(180deg);
+    box-shadow: none;
 }
 
 .flip-card-front,
@@ -24,13 +32,13 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgb(0, 0, 0); /* Sombra más pronunciada en la cara visible */
     display: flex;
     flex-direction: column;
     justify-content: flex-end; /* Posiciona el texto en la parte inferior */
     align-items: center;
-    overflow: hidden;
+    
 }
 
 /* Ajusta la parte frontal */
@@ -43,6 +51,10 @@
     width: 100%;
     height: 100%;
     z-index: 2;
+    border-radius: 12px;
+    overflow: hidden; /* Evita que la imagen sobresalga del borde */
+  
+    
 }
 
 /* Sección inferior para nombre y precio */
@@ -51,7 +63,7 @@
     padding: 5px;
     text-align: center;
     background: rgba(0, 0, 0, 0.6); /* Fondo semitransparente más oscuro */
-    color: white;
+    color: rgb(255, 255, 255);
     position: absolute;
     bottom: 0;
     left: 0;
@@ -65,19 +77,63 @@
     transform: rotateY(180deg);
     top: 0;
     left: 0;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-form {
-    background-color: #333; /* Fondo gris oscuro */
-    padding: 20px;
-    border-radius: 8px;
-    color: white; /* Letras blancas */
+.nombre-card{
+    font-size: 20px;
+    font-weight: 700; /* Negrita */
 }
+
+.precio-card{
+    font-size: 18px;
+    font-weight: 600; /* Negrita */
+}
+
+/* Ajuste adicional para suavizar la sombra */
+.flip-card:hover .flip-card-front,
+.flip-card:hover .flip-card-back {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.344); /* Sombra más pronunciada en la cara visible */
+}
+
+
+
+
+
+
+
+.w-30 {
+    width: 30%;
+    background-color: #444547;
+    border-radius: 14px;
+    padding: 20px;
+   
+}
+
+.w-70 {
+    width: 70%;
+   
+}
+
+
+
+form {
+    background-color: #444547;
+    padding: 50px; /* Espaciado interno */
+    border-radius: 14px;
+    color: white;
+    margin: 50px; /* Espaciado externo */
+}
+
+.mb-2 {
+    margin-bottom: 12px; /* Espaciado entre cada campo */
+    padding: 5px; /* Espaciado interno */
+}
+
 
 form label {
     color: #f5f5f5; /* Color blanco para las etiquetas */
@@ -85,9 +141,9 @@ form label {
 
 form select,
 form input {
-    background-color: transparent !important; /* Campos transparentes */
-    color: white !important; /* Texto blanco en los inputs */
-    border: 1px solid #666 !important; /* Bordes grises */
+    background-color: #444547;
+    color: rgb(249, 245, 245) !important; /* Texto blanco en los inputs */
+    border: 1px solid #fffbfb00 !important; /* Bordes grises */
     padding: 8px;
     margin-top: 4px;
     width: 100%;
@@ -97,18 +153,36 @@ form input {
 form input:focus,
 form select:focus {
     outline: none; 
-    border-color: #666; /* Cambio de color al enfocar */
+    background-color: #444547;
 }
 
 .boton_guardado {
     background-color: #16f98a; /* Azul para el botón */
     color: white !important;
     padding: 10px;
-    border-radius: 4px;
-    width: 100%;
+    border-radius: 14px;
+    width: 40%;
     margin-top: 10px;
+
 }
 
 button:hover {
     background-color: #0056b3; /* Azul más oscuro en hover */
 }
+
+table {
+    border-collapse: collapse; /* Asegura que no haya separación entre celdas */
+    width: 100%;
+    background-color: #444547;
+}
+
+table th, table td {
+    border: none !important; /* Elimina los bordes */
+    padding: 8px; /* Espaciado dentro de las celdas */
+}
+
+tr {
+    border-bottom: none !important; /* Elimina la línea inferior de cada fila */
+}
+
+

@@ -12,8 +12,8 @@
 
 
 
-<div class="flex gap-4 w-full mt-16 relative">
-  <div class="w-[70%]">
+<div class="flex gap-4 ">
+  <div class="w-70">
     <div class="grid grid-cols-3 gap-4">
         {% for articulo in articulos %}
         <div class="flip-card "
@@ -28,8 +28,8 @@
                     style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
                     
                     <div class="card-info">
-                        <h3 class="text-sm font-bold">{{ articulo.nombre }}</h3>
-                        <h3 class="text-green-400 font-semibold">${{ articulo.precio }}</h3>
+                        <h3 class="nombre-card">{{ articulo.nombre }}</h3>
+                        <h3 class="precio-card">${{ articulo.precio }}</h3>
                     </div>
                 </div>
 
@@ -56,7 +56,8 @@
       </div>
   </div>
 
-  <div class="w-[30%] bg-white p-4 rounded-lg shadow-md">
+  <div class="w-30 ">
+    <h1>  Pedido</h1>
     <form method="post" class="text-sm">
         {% csrf_token %}
     
@@ -90,10 +91,7 @@
             </select>
         </div>
     
-        <div class="mb-2">
-            <label class="block text-xs font-semibold">Activo</label>
-            <input type="checkbox" name="{{ form.is_active.html_name }}" {% if form.is_active.value %}checked{% endif %} class="border p-1 text-xs">
-        </div>
+       
         <div class="mb-2">
             <label class="block text-xs font-semibold">Subtotal</label>
             <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
