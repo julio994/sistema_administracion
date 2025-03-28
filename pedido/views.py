@@ -2,7 +2,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Pedido, PedidoArticulo
 from .forms import PedidoForm, PedidoArticuloForm
+from categoria_producto.models import Categoria_producto
+from cliente.models import Cliente
 from django.forms import inlineformset_factory
+from django.http import JsonResponse
 from articulo.models import Articulo
 from django.views.generic import DetailView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -32,6 +35,7 @@ PedidoArticuloFormSet = inlineformset_factory(
     can_delete=True
 )
 
+
 class CreatePedidoView(LoginRequiredMixin, CreateView):
     template_name = "pedido/crear_pedido.html"
     success_url = reverse_lazy("lista_pedidos")
@@ -39,47 +43,56 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
     def get(self, request, *args, **kwargs):
         form = PedidoForm(initial={"user": request.user})
         formset = PedidoArticuloFormSet()
-        articulos = Articulo.objects.all()
+        categorias = Categoria_producto.objects.all()
+        clientes = Cliente.objects.all()
+        
+        # Obtener la categoría seleccionada desde la URL
+        categoria_id = request.GET.get("categoria", None)
+        if categoria_id:
+            categoria = get_object_or_404(Categoria_producto, id=categoria_id)
+            articulos = Articulo.objects.filter(categoria_producto=categoria)
+        else:
+            articulos = Articulo.objects.all()  # Mostrar todos los artículos si no hay categoría seleccionada
+
         return render(
             request, self.template_name,
-            {"form": form, "formset": formset, "articulos": articulos}
+            {
+                "form": form,
+                "formset": formset,
+                "categorias": categorias,
+                "articulos": articulos,
+                "clientes": clientes,
+                "categoria_seleccionada": categoria_id,
+            }
         )
+    
 
-    def post(self, request, *args, **kwargs):
-        form = PedidoForm(request.POST)
-        formset = PedidoArticuloFormSet(request.POST)
-        articulos = Articulo.objects.all()
 
-        if form.is_valid():
-            pedido = form.save(commit=False)
-            pedido.user = request.user
-            pedido.save()
 
-            valid_formset = []
-            for form_articulo in formset:
-                if form_articulo.has_changed():
-                    if form_articulo.is_valid():
-                        pedido_articulo = form_articulo.save(commit=False)
-                        pedido_articulo.pedido = pedido
-                        if pedido_articulo.valor and pedido_articulo.cantidad:
-                            pedido_articulo.total = pedido_articulo.valor * pedido_articulo.cantidad
-                        pedido_articulo.save()
-                        valid_formset.append(pedido_articulo)
-                    else:
-                        print("Errores en un formulario de artículo:", form_articulo.errors)
-                else:
-                    print("Formulario de artículo vacío, omitiendo.")
 
-            if valid_formset:
-                pedido.calcular_subtotal() # Recalcular el subtotal antes de guardar el pedido
-                messages.success(request, "Pedido creado exitosamente.")
-                return redirect(self.success_url)
-            else:
-                messages.error(request, "No se agregaron artículos al pedido.")
-                return render(request, self.template_name, {"form": form, "formset": formset, "articulos": articulos})
-        else:
-            messages.error(request, "Hubo un error en el formulario del pedido.")
-            return render(request, self.template_name, {"form": form, "formset": formset, "articulos": articulos})
+def articulos_por_categoria(request, categoria_id):
+    articulos = Articulo.objects.filter(categoria_producto_id=categoria_id)
+    
+    articulos_data = [
+        {
+            "id": articulo.id,
+            "nombre": articulo.nombre,
+            "precio": articulo.precio,
+            "foto": articulo.foto.url if articulo.foto else "",
+            "complemento": articulo.complemento.id if articulo.complemento else None,
+            "subproductos": [
+                {"id": sub.id, "nombre": sub.nombre, "precio": sub.precio}
+                for sub in articulo.complemento.subproductos.all()
+            ] if articulo.complemento else []
+        }
+        for articulo in articulos
+    ]    
+
+    return JsonResponse({"articulos": articulos_data})
+
+
+
+
 
 class TotalPorMedioPagoView(ListView):
     template_name = "orden/total_por_medio_pago.html"

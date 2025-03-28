@@ -16,3 +16,9 @@ def crear_categoria(request):
         form = CategoriaProductoForm()
     
     return render(request, 'categoria_producto/crear_categoria_producto.html', {'form': form})
+
+
+
+def categorias_navbar(request):
+    categorias = Categoria_producto.objects.all()
+    return {"categorias": categorias}  

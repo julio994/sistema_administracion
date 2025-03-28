@@ -10,6 +10,29 @@
 
 {% block content %}
 
+<nav class="">
+    <div class="flex space-x-4">
+        {% for cliente in clientes %}
+            <a href="#" onclick="seleccionarCliente({{ cliente.id }})" class="hover:text-yellow-400">
+                {{ cliente.nombre }}
+            </a>
+        {% endfor %}
+    </div>
+</nav>
+
+
+ <!-- Barra de navegación -->
+ <nav class=" ">
+    <div class="flex space-x-4">
+        {% for categoria in categorias %}
+            <a href="#" onclick="filtrarProductos({{ categoria.id }})" class="hover:text-yellow-400">
+                {{ categoria.name }}
+            </a>
+        {% endfor %}
+    </div>
+</nav>
+
+
 
 
 <div class="flex gap-4 ">
@@ -35,8 +58,9 @@
 
 
                 {% if articulo.complemento and articulo.complemento.subproductos.all %}
-                <div class="flip-card-back flex flex-col justify-center items-center">
-                    <h3 class="text-lg font-bold text-center">{{ articulo.nombre }}</h3>
+                <div class="flip-card-back ">
+
+                    <h3 class="titulo-back">{{ articulo.nombre }}</h3>
                     <ul class="list-none p-2 w-full">
                         {% for subproducto in articulo.complemento.subproductos.all %}
                         <li class="border-b py-1 cursor-pointer text-sm text-center"
@@ -293,7 +317,46 @@
         }
     }
 
-    
+    function filtrarProductos(categoriaId) {
+        fetch(`/productos/categoria/${categoriaId}/`)
+            .then(response => response.json())
+            .then(data => {
+                let contenedor = document.querySelector(".grid");
+                contenedor.innerHTML = "";  
+
+                data.productos.forEach(producto => {
+                    let card = `
+                        <div class="flip-card" ${producto.subproductos.length === 0 ? 
+                            `onclick="agregarArticuloDirecto('${producto.id}', '${producto.nombre}', '${producto.precio}')"` : ""}>
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
+                                    style="background-image: url('${producto.foto}'); background-size: cover; background-position: center;">
+                                    <div class="card-info">
+                                        <h3 class="nombre-card">${producto.nombre}</h3>
+                                        <h3 class="precio-card">$${producto.precio}</h3>
+                                    </div>
+                                </div>
+
+                                ${producto.subproductos.length > 0 ? `
+                                <div class="flip-card-back flex flex-col justify-center items-center">
+                                    <h3 class="text-lg font-bold text-center">${producto.nombre}</h3>
+                                    <ul class="list-none p-2 w-full">
+                                        ${producto.subproductos.map(sub => `
+                                            <li class="border-b py-1 cursor-pointer text-sm text-center"
+                                                onclick="agregarSubproducto('${producto.id}', '${sub.id}', '${producto.nombre} - ${sub.nombre}', '${sub.precio}')">
+                                                ${sub.nombre} - $${sub.precio}
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>` : ""}
+                            </div>
+                        </div>
+                    `;
+                    contenedor.innerHTML += card;
+                });
+            })
+            .catch(error => console.error("Error al obtener productos:", error));
+    }
     
 
 
