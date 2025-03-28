@@ -1,11 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
 
-<!-- templates/articulos/crear_articulo.html -->
-{% extends "base.html" %}
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'articulo/css/styles.css' %}">
+{% endblock %}
+
 {% block content %}
-<h2>Crear Artículo</h2>
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar</button>
-</form>
+<div class="form-container">
+    <h2 class="titulo">Crear Artículo</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="id_nombre">Nombre:</label>
+            <input type="text" name="nombre" id="id_nombre" value="{{ form.nombre.value|default_if_none:'' }}" required>
+            <span class="input-border"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="id_categoria_producto">Categoría:</label>
+            <select name="categoria_producto" id="id_categoria_producto" required>
+                {% for categoria in form.fields.categoria_producto.queryset %}
+                    <option value="{{ categoria.pk }}" {% if form.categoria_producto.value == categoria.pk %}selected{% endif %}>
+                        {{ categoria }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="id_descripcion">Descripción:</label>
+            <textarea name="descripcion" id="id_descripcion" rows="4">{{ form.descripcion.value|default_if_none:'' }}</textarea>
+            <span class="input-border"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="id_precio">Precio:</label>
+            <input type="number" name="precio" id="id_precio" step="0.1" value="{{ form.precio.value|default_if_none:'' }}" required>
+            <span class="input-border"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="id_disponibilidad">Disponibilidad:</label>
+            <input type="checkbox" name="disponibilidad" id="id_disponibilidad" {% if form.disponibilidad.value %}checked{% endif %}>
+        </div>
+
+        <div class="form-group">
+            <label for="id_foto">Foto:</label>
+            <input type="file" name="foto" id="id_foto">
+            {% if form.instance.foto %}
+                <p>Imagen actual:</p>
+                <img src="{{ form.instance.foto.url }}" alt="Imagen actual" style="max-width: 200px; border-radius: 5px;">
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="id_complemento">Complemento:</label>
+            <select name="complemento" id="id_complemento">
+                <option value="">-- Selecciona un complemento --</option>
+                {% for complemento in form.fields.complemento.queryset %}
+                    <option value="{{ complemento.pk }}" {% if form.complemento.value == complemento.pk %}selected{% endif %}>
+                        {{ complemento }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn-submit">Guardar</button>
+    </form>
+</div>
 {% endblock %}

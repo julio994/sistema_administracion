@@ -16,7 +16,7 @@
   <div class="w-[70%]">
     <div class="grid grid-cols-3 gap-4">
         {% for articulo in articulos %}
-        <div class="flip-card w-60 h-80"
+        <div class="flip-card "
             {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
                 onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
             {% endif %}>
@@ -25,20 +25,12 @@
                 <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
                     data-id="{{ articulo.id }}"
                     data-precio="{{ articulo.precio }}"
-                    {% if articulo.foto %}
-                        style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;"
-                    {% else %}
-                        style="background-color: #f3f4f6;" <!-- Color de fondo predeterminado si no hay imagen -->
-                    {% endif %}>
-                    <h3 class="text-lg font-bold text-center text-white bg-black bg-opacity-50 p-1 rounded">
-                        {{ articulo.nombre }}
-                    </h3>
-                    {% if not articulo.foto %}
-                    <p class="text-center text-gray-500">No hay imagen disponible</p>
-                    {% endif %}
-                    <h3 class="text-green-600 font-semibold bg-black bg-opacity-50 p-1 rounded">
-                        ${{ articulo.precio }}
-                    </h3>
+                    style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
+                    
+                    <div class="card-info">
+                        <h3 class="text-sm font-bold">{{ articulo.nombre }}</h3>
+                        <h3 class="text-green-400 font-semibold">${{ articulo.precio }}</h3>
+                    </div>
                 </div>
 
 

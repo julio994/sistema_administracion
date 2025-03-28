@@ -1,0 +1,113 @@
+/* Estilo general del contenedor */
+.form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: #191e1e;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Título del formulario */
+.titulo {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de cada campo */
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* Estilos de los labels */
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #ddd;
+}
+
+/* Estilos de los inputs, textarea y select con animación */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    color: white;
+    font-size: 1rem;
+    background-color: transparent;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid rgba(221, 221, 221, 0.39);
+    box-sizing: border-box;
+    transition: background 0.3s ease-in-out;
+}
+
+/* Hover en inputs y select */
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Quitar outline por defecto */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-bottom: 2px solid #134338b8;
+}
+
+/* Estilo del borde animado */
+.input-border {
+    position: absolute;
+    background: #134338b8;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease-in-out;
+}
+
+/* Animación cuando el input está en focus */
+.form-group input:focus ~ .input-border,
+.form-group textarea:focus ~ .input-border,
+.form-group select:focus ~ .input-border {
+    width: 100%;
+}
+
+/* Botón de enviar */
+.btn-submit {
+    width: 100%;
+    background-color: #134338b8;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease-in-out;
+}
+
+/* Efecto hover en el botón */
+.btn-submit:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-container {
+        width: 90%;
+    }
+}
+
+/* Ajustar el tamaño del textarea */
+.form-group textarea {
+    resize: none; /* Evita que el usuario cambie el tamaño */
+    height: 40px; /* Misma altura que un input normal */
+    overflow: hidden; /* Oculta el scrollbar si no es necesario */
+}
