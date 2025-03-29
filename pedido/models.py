@@ -14,10 +14,7 @@ class Pedido(models.Model):
     sub_total = models.IntegerField(null=True, blank=True, default=0)
 
     def calcular_subtotal(self):
-        """Suma los valores de total de todos los PedidoArticulo relacionados con este Pedido."""
-        total_sum = self.articulos.aggregate(models.Sum('total'))['total__sum'] or 0
-        self.sub_total = total_sum
-        self.save()
+        return sum(detalle.total for detalle in self.articulos.all())  # Usa "articulos" que es el related_name
 
     
     def __str__(self):

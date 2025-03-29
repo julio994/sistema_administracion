@@ -27,16 +27,18 @@ def detalle_pedido(request, pk):
     return render(request, 'pedido/detalle_pedido.html', {'pedido': pedido})
 
 PedidoArticuloFormSet = inlineformset_factory(
-    Pedido,
-    PedidoArticulo,
+    Pedido, 
+    PedidoArticulo, 
     form=PedidoArticuloForm,
-    extra=3,
+    extra=8,
     max_num=None,
-    can_delete=True
+    can_delete=True,
+    validate_min=0  # Cambiar validate_min a 0
 )
 
-
 class CreatePedidoView(LoginRequiredMixin, CreateView):
+    model = Pedido  # Se debe definir el modelo
+    form_class = PedidoForm  # Se debe definir el formulario
     template_name = "pedido/crear_pedido.html"
     success_url = reverse_lazy("lista_pedidos")
 
@@ -65,9 +67,31 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
                 "categoria_seleccionada": categoria_id,
             }
         )
-    
 
+    def post(self, request, *args, **kwargs):
+        form = PedidoForm(request.POST)
+        formset = PedidoArticuloFormSet(request.POST)
 
+        if form.is_valid() and formset.is_valid():
+            pedido = form.save()
+            formset.instance = pedido
+            formset.save()
+            return redirect(self.success_url)
+
+        categorias = Categoria_producto.objects.all()
+        clientes = Cliente.objects.all()
+        articulos = Articulo.objects.all()
+
+        return render(
+            request, self.template_name,
+            {
+                "form": form,
+                "formset": formset,
+                "categorias": categorias,
+                "articulos": articulos,
+                "clientes": clientes,
+            }
+        )
 
 
 def articulos_por_categoria(request, categoria_id):

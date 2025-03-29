@@ -31,7 +31,8 @@ PedidoArticuloFormSet = inlineformset_factory(
     Pedido, 
     PedidoArticulo, 
     form=PedidoArticuloForm,
-    extra=3,  # Número de filas vacías adicionales
-    max_num=None,  # No hay límite de artículos en un pedido
-    can_delete=True  # Permitir eliminar artículos del pedido
+    extra=3,
+    max_num=None,
+    can_delete=True,
+    validate_min=0  # Cambiar validate_min a 0
 )

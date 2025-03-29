@@ -1,9 +1,7 @@
-from django.db.models.signals import post_save, post_delete
+from django.db.models.signals import post_save
 from django.dispatch import receiver
-from .models import PedidoArticulo
+from .models import PedidoArticulo  # Importa directamente tu modelo
 
 @receiver(post_save, sender=PedidoArticulo)
-@receiver(post_delete, sender=PedidoArticulo)
-def actualizar_sub_total(sender, instance, **kwargs):
-    """Actualiza el sub_total del pedido cuando se agregue, modifique o elimine un PedidoArticulo."""
+def actualizar_pedido(sender, instance, **kwargs):
     instance.pedido.calcular_subtotal()

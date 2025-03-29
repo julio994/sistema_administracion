@@ -37,30 +37,32 @@
 
 <div class="flex gap-4 ">
   <div class="w-70">
-    <div class="grid grid-cols-3 gap-4">
+    <div class="grid grid-cols-4 gap-4">
         {% for articulo in articulos %}
-        <div class="flip-card "
-            {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
-                onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
-            {% endif %}>
-            <div class="flip-card-inner">
+    <div class="flip-card"
+        {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
+            onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
+        {% endif %}>
+        
+        <div class="flip-card-inner">
+            
+            <!-- Parte delantera -->
+            <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
+                data-id="{{ articulo.id }}"
+                data-precio="{{ articulo.precio }}"
+                style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
                 
-                <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
-                    data-id="{{ articulo.id }}"
-                    data-precio="{{ articulo.precio }}"
-                    style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
-                    
-                    <div class="card-info">
-                        <h3 class="nombre-card">{{ articulo.nombre }}</h3>
-                        <h3 class="precio-card">${{ articulo.precio }}</h3>
-                    </div>
+                <div class="card-info">
+                    <h3 class="nombre-card">{{ articulo.nombre }}</h3>
+                    <h3 class="precio-card">${{ articulo.precio }}</h3>
                 </div>
+            </div>
 
-
+            <!-- Parte trasera -->
+            <div class="flip-card-back">
+                <h3 class="titulo-back">{{ articulo.nombre }}</h3>
+                
                 {% if articulo.complemento and articulo.complemento.subproductos.all %}
-                <div class="flip-card-back ">
-
-                    <h3 class="titulo-back">{{ articulo.nombre }}</h3>
                     <ul class="list-none p-2 w-full">
                         {% for subproducto in articulo.complemento.subproductos.all %}
                         <li class="border-b py-1 cursor-pointer text-sm text-center"
@@ -71,11 +73,15 @@
                         </li>
                         {% endfor %}
                     </ul>
-                </div>
+                {% else %}
+                    <p class="text-center text-sm">Precio: ${{ articulo.precio }}</p>
                 {% endif %}
             </div>
+
         </div>
-        {% endfor %}
+    </div>
+{% endfor %}
+
 
       </div>
   </div>
@@ -86,9 +92,9 @@
         {% csrf_token %}
     
         <!-- Campos de Pedido -->
-        <div class="mb-2">
-            <label class="block text-xs font-semibold">Usuario</label>
-            <select name="{{ form.user.html_name }}" class="border p-1 text-xs w-full">
+        <div class="mb-2 flex-field">
+            <label class="text-xs font-semibold">Usuario</label>
+            <select name="{{ form.user.html_name }}" class="border p-1 text-xs">
                 {% for option in form.user.field.choices %}
                     <option value="{{ option.0 }}" {% if option.0 == form.user.value %}selected{% endif %}>
                         {{ option.1 }}
@@ -96,26 +102,28 @@
                 {% endfor %}
             </select>
         </div>
-    
-        <div class="mb-2">
-            <label class="block text-xs font-semibold">Cliente</label>
-            <select name="{{ form.cliente.html_name }}" class="border p-1 text-xs w-full">
+        
+        <div class="mb-2 flex-field">
+            <label class="text-xs font-semibold">Cliente</label>
+            <select name="{{ form.cliente.html_name }}" class="border p-1 text-xs">
                 {% for option in form.cliente.field.choices %}
-                    <option value="{{ option.0 }}" {% if option.0 == form.cliente.value %}selected{% endif %}>{{ option.1 }}</option>
+                    <option value="{{ option.0 }}" {% if option.0 == form.cliente.value %}selected{% endif %}>
+                        {{ option.1 }}
+                    </option>
                 {% endfor %}
             </select>
         </div>
-    
-        <div class="mb-2">
-            <label class="block text-xs font-semibold">Medio de Pago</label>
-            <select name="{{ form.medio_pago.html_name }}" class="border p-1 text-xs w-full">
+        
+        <div class="mb-2 flex-field">
+            <label class="text-xs font-semibold">Medio de Pago</label>
+            <select name="{{ form.medio_pago.html_name }}" class="border p-1 text-xs">
                 {% for option in form.medio_pago.field.choices %}
-                    <option value="{{ option.0 }}" {% if option.0 == form.medio_pago.value %}selected{% endif %}>{{ option.1 }}</option>
+                    <option value="{{ option.0 }}" {% if option.0 == form.medio_pago.value %}selected{% endif %}>
+                        {{ option.1 }}
+                    </option>
                 {% endfor %}
             </select>
         </div>
-    
-       
         <div class="mb-2">
             <label class="block text-xs font-semibold">Subtotal</label>
             <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
@@ -150,10 +158,10 @@
                         <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
                     </td>
                     <td class="p-1">
-                        <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:1 }}" class="border p-1 text-xs w-12 cantidad-input">
+                        <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:'' }}" class="border p-1 text-xs w-12 cantidad-input">
                     </td>
                     <td class="p-1 total-cell">
-                        <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'0.00' }}" class="border p-1 text-xs w-full text-right" readonly>
+                        <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
                     </td>
                 </tr>
                 {% endfor %}
@@ -181,19 +189,7 @@
             calcularSubtotal();
         }
 
-        function calcularSubtotal() {
-            let subtotal = 0;
-            document.querySelectorAll('.total-input').forEach(input => {
-                subtotal += parseFloat(input.value) || 0;
-            });
-
-            let subtotalInput = document.getElementById('subtotal');
-            if (subtotalInput) {
-                subtotalInput.value = subtotal.toFixed(2);
-            } else {
-                console.error("❌ ERROR: No se encontró el campo subtotal.");
-            }
-        }
+       
 
         // Evento para calcular total cuando cambia el valor o cantidad
         document.querySelectorAll('.valor-input, .cantidad-input').forEach(input => {
@@ -357,7 +353,7 @@
             })
             .catch(error => console.error("Error al obtener productos:", error));
     }
-    
+
 
 
     
