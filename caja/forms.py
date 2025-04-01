@@ -14,12 +14,13 @@ class CerrarCajaForm(forms.ModelForm):
         fields = []  # Solo se usa para cerrar la caja
 
 class CajaBaseForm(forms.ModelForm):
-    medio_pago = forms.ModelChoiceField(queryset=Medio.objects.all(), label="Medio de Pago")
-    base = forms.DecimalField(max_digits=10, decimal_places=2, label="Base de dinero")
-    
     class Meta:
         model = CajaBase
         fields = ['medio_pago', 'base']
 
-# FormSet para manejar múltiples bases de medios de pago
-CajaBaseFormSet = inlineformset_factory(Caja, CajaBase, form=CajaBaseForm, extra=Medio.objects.count())
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Filtra los medios de pago para mostrar solo "efectivo"
+        self.fields['medio_pago'].queryset = Medio.objects.filter(nombre='efectivo')
+
+CajaBaseFormSet = inlineformset_factory(Caja, CajaBase, form=CajaBaseForm, extra=1, can_delete=False)

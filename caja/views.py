@@ -4,11 +4,12 @@ from django.db.models import Sum
 from .models import Caja, CajaBase
 from compra.models import Compra
 from pedido.models import Pedido
+from medio.models import Medio
 
 from .forms import AbrirCajaForm, CerrarCajaForm, CajaBaseFormSet
 
 def abrir_caja(request):
-    """ Vista para abrir una caja ingresando las bases de los medios de pago. """
+    """ Vista para abrir una caja ingresando la base del medio de pago efectivo. """
     if request.method == 'POST':
         form = AbrirCajaForm(request.POST)
         formset = CajaBaseFormSet(request.POST)
@@ -18,15 +19,18 @@ def abrir_caja(request):
             for base in bases:
                 base.caja = caja
                 base.save()
+            
+            # Asigna base cero a los demás medios de pago
+            otros_medios = Medio.objects.exclude(nombre='efectivo')
+            for medio in otros_medios:
+                CajaBase.objects.create(caja=caja, medio_pago=medio, base=0)
+            
             return redirect('detalle_caja', caja_id=caja.id)
     else:
         form = AbrirCajaForm()
         formset = CajaBaseFormSet()
 
     return render(request, 'caja/abrir_caja.html', {'form': form, 'formset': formset})
-
-
-
 
 def detalle_caja(request, caja_id):
     """Vista para ver los datos de la caja antes de cerrarla."""
