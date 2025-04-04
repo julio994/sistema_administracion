@@ -36,9 +36,12 @@ PedidoArticuloFormSet = inlineformset_factory(
     validate_min=0  # Cambiar validate_min a 0
 )
 
+
+
+
 class CreatePedidoView(LoginRequiredMixin, CreateView):
-    model = Pedido  # Se debe definir el modelo
-    form_class = PedidoForm  # Se debe definir el formulario
+    model = Pedido
+    form_class = PedidoForm
     template_name = "pedido/crear_pedido.html"
     success_url = reverse_lazy("lista_pedidos")
 
@@ -47,14 +50,13 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
         formset = PedidoArticuloFormSet()
         categorias = Categoria_producto.objects.all()
         clientes = Cliente.objects.all()
-        
-        # Obtener la categoría seleccionada desde la URL
+
         categoria_id = request.GET.get("categoria", None)
         if categoria_id:
             categoria = get_object_or_404(Categoria_producto, id=categoria_id)
             articulos = Articulo.objects.filter(categoria_producto=categoria)
         else:
-            articulos = Articulo.objects.all()  # Mostrar todos los artículos si no hay categoría seleccionada
+            articulos = Articulo.objects.all()
 
         return render(
             request, self.template_name,
@@ -72,10 +74,15 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
         form = PedidoForm(request.POST)
         formset = PedidoArticuloFormSet(request.POST)
 
+        print("Form is valid:", form.is_valid())
+        print("Formset is valid:", formset.is_valid())
+
         if form.is_valid() and formset.is_valid():
             pedido = form.save()
             formset.instance = pedido
             formset.save()
+            pedido.update_subtotal()
+            print("Pedido sub_total after update:", pedido.sub_total)
             return redirect(self.success_url)
 
         categorias = Categoria_producto.objects.all()
@@ -92,7 +99,6 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
                 "clientes": clientes,
             }
         )
-
 
 def articulos_por_categoria(request, categoria_id):
     articulos = Articulo.objects.filter(categoria_producto_id=categoria_id)
@@ -112,10 +118,7 @@ def articulos_por_categoria(request, categoria_id):
         for articulo in articulos
     ]    
 
-    return JsonResponse({"articulos": articulos_data})
-
-
-
+    return JsonResponse({"productos": articulos_data})
 
 
 class TotalPorMedioPagoView(ListView):

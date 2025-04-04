@@ -186,10 +186,27 @@
             let total = valor * cantidad;
             
             totalInput.value = total.toFixed(2);
-            calcularSubtotal();
+            calcularSubtotal(); // Recalcular el subtotal después de cada cambio
         }
 
-       
+        function calcularSubtotal() {
+            let totalInputs = document.querySelectorAll('.total-input');
+            let subtotal = 0;
+
+            totalInputs.forEach(input => {
+                let inputValue = parseFloat(input.value);
+                if (!isNaN(inputValue)) { // Verificar si es un número válido
+                    subtotal += inputValue;
+                }
+            });
+
+            let subtotalInput = document.getElementById('subtotal');
+            if (subtotalInput) {
+                subtotalInput.value = subtotal.toFixed(2);
+            } else {
+                console.error("Element with id 'subtotal' not found.");
+            }
+        }
 
         // Evento para calcular total cuando cambia el valor o cantidad
         document.querySelectorAll('.valor-input, .cantidad-input').forEach(input => {
@@ -202,6 +219,7 @@
         // Asegurar que el subtotal se calcule cuando la página carga
         calcularSubtotal();
     });
+
 
     function agregarArticuloDirecto(articuloId, articuloNombre, precioArticulo) {
         let filas = document.querySelectorAll("#tabla-articulos tr");
@@ -355,6 +373,9 @@
     }
 
 
+    function filtrarProductos(categoriaId) {
+        window.location.href = `?categoria=${categoriaId}`;
+    }
 
     
     

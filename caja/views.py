@@ -75,6 +75,7 @@ def detalle_caja(request, caja_id):
         'pedidos_por_medio': pedidos_por_medio,
     })
 
+
 def cerrar_caja(request, caja_id):
     """ Vista para cerrar la caja y guardar los datos definitivos. """
     caja = get_object_or_404(Caja, id=caja_id)

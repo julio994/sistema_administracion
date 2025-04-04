@@ -1,59 +1,52 @@
 {% extends 'base.html' %}
 
 {% block content %}
+
 <h2>Detalle de Caja</h2>
 
 <p><strong>Estado:</strong> {{ caja.abierta|yesno:"Abierta,Cerrada" }}</p>
 <p><strong>Fecha de Apertura:</strong> {{ caja.fecha_apertura }}</p>
 <p><strong>Fecha de Cierre:</strong> {{ caja.fecha_cierre|default:"-" }}</p>
 
-<h3>Bases de la Caja</h3>
+<h3>Resumen de Caja</h3>
 <table border="1">
     <tr>
         <th>Medio de Pago</th>
-        <th>Base</th>
+        {% for base in bases %}
+            <th>{{ base.medio_pago.nombre }}</th>
+        {% endfor %}
     </tr>
-    {% for base in bases %}
     <tr>
-        <td>{{ base.medio_pago.nombre }}</td>
-        <td>${{ base.base }}</td>
+        <td><strong>Base</strong></td>
+        {% for base in bases %}
+            <td>${{ base.base }}</td>
+        {% endfor %}
     </tr>
-    {% endfor %}
-</table>
-
-<h3>Totales por Medio de Pago</h3>
-<table border="1">
     <tr>
-        <th>Medio de Pago</th>
-        <th>Total Compras</th>
-        <th>Total Pedidos</th>
+        <td><strong>Total Compras</strong></td>
+        {% for base in bases %}
+            {% with compra=compras_por_medio|dictsort:"medio_pago__nombre"|first %}
+                <td>${{ compra.total|default:0 }}</td>
+            {% endwith %}
+        {% endfor %}
     </tr>
-    {% for compra in compras_por_medio %}
     <tr>
-        <td>{{ compra.medio_pago__nombre }}</td>
-        <td>${{ compra.total|default:0 }}</td>
-        <td>-</td>
+        <td><strong>Total Pedidos</strong></td>
+        {% for base in bases %}
+            {% with pedido=pedidos_por_medio|dictsort:"medio_pago__nombre"|first %}
+                <td>${{ pedido.total|default:0 }}</td>
+            {% endwith %}
+        {% endfor %}
     </tr>
-    {% endfor %}
-    {% for pedido in pedidos_por_medio %}
-    <tr>
-        <td>{{ pedido.medio_pago__nombre }}</td>
-        <td>-</td>
-        <td>${{ pedido.total|default:0 }}</td>
-    </tr>
-    {% endfor %}
 </table>
 
 <h3>Totales Generales</h3>
 <p><strong>Total Compras:</strong> ${{ caja.total_compras }}</p>
 <p><strong>Total Pedidos:</strong> ${{ caja.total_pedidos }}</p>
-
 <p><strong>Total General:</strong> ${{ caja.total_general }}</p>
 
 <div class="text-center mt-4">
-    <a href="{% url 'cerrar_caja' caja.id %}" class="btn btn-danger">
-        Cerrar Caja
-    </a>
+    <a href="{% url 'cerrar_caja' caja.id %}" class="btn btn-danger">Cerrar Caja</a>
 </div>
 
 {% endblock %}

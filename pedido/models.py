@@ -14,9 +14,12 @@ class Pedido(models.Model):
     sub_total = models.IntegerField(null=True, blank=True, default=0)
 
     def calcular_subtotal(self):
-        return sum(detalle.total for detalle in self.articulos.all())  # Usa "articulos" que es el related_name
+        return sum(detalle.total for detalle in self.articulos.all() if detalle.total is not None)
 
-    
+    def update_subtotal(self):
+        self.sub_total = self.calcular_subtotal()
+        self.save()
+
     def __str__(self):
         return f"Pedido {self.id} by {self.user}"
 
@@ -29,13 +32,10 @@ class PedidoArticulo(models.Model):
     total = models.IntegerField(null=True, blank=True)
 
     def save(self, *args, **kwargs):
-        """Calcula el total antes de guardar y actualiza el subtotal del pedido."""
         if self.valor and self.cantidad:
             self.total = self.valor * self.cantidad
         super().save(*args, **kwargs)
-        self.pedido.calcular_subtotal()
-
-    
+        self.pedido.update_subtotal() # Usar update_subtotal
 
     def __str__(self):
         return f"{self.pedido} - {self.articulo}"
