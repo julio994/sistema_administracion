@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'crispy_forms',
     'rest_framework',
     'crispy_tailwind',
+    'widget_tweaks',
     'producto',
     'users',
     'orden',

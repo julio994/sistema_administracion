@@ -1,55 +1,170 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'compra/css/styles.css' %}">
+{% endblock %}
+
 
 {% block content %}
-<div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
-    <h2 class="text-xl font-semibold mb-4">Registrar Compra</h2>
-    
-    <form method="post" class="space-y-4">
-        {% csrf_token %}
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-                <label class="block text-sm font-medium">Total:</label>
-                {{ form.total }}
-            </div>
-            <div>
-                <label class="block text-sm font-medium">Medio de Pago:</label>
-                {{ form.medio_pago }}
-            </div>
-        </div>
-        
-        <h3 class="text-lg font-semibold mt-6">Insumos</h3>
-        {{ formset.management_form }}
 
+<form method="post">
+    {% csrf_token %}
+    <fieldset>
+        <legend>Detalles de la Compra</legend>
+        <div>
+            <label for="id_total">Subtotal:</label>
+            <span id="total-dinamico">0.00</span> {{ compra_form.total }} </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Detalles de Insumos</legend>
+        {{ formset.management_form }}
+        <table id="table" class="table">
+            <thead>
+                <tr>
+                    <th class="titulo">Insumo</th>
+                    <th>Medida</th>
+                    <th>Cantidad</th>
+                    <th>Valor</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for form in formset %}
+                <tr class="detalle-form-row" data-form-index="{{ forloop.counter0 }}">
+                    <td class="campo_tabla">{{ form.insumo }}</td>
+                    <td class="campo_tabla">{{ form.medida }}</td>
+                    <td class="campo_tabla">{{ form.cantidad }}</td>
+                    <td class="campo_tabla">{{ form.valor }}</td>
+                    <td>
+                        <button type="button" class="delete-row">Eliminar</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <label for="medio_pago">Medio de Pago:</label>
+        {{ compra_form.medio_pago }}
         
-        <div class="overflow-x-auto">
-            <table class="w-full border border-gray-300 rounded-lg text-sm">
-                <thead class="bg-gray-800 text-white">
-                    <tr>
-                        <th class="p-2">Insumo</th>
-                        <th class="p-2">Medida</th>
-                        <th class="p-2">Cantidad</th>
-                        <th class="p-2">Valor</th>
-                        <th class="p-2">Eliminar</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200">
-                    {% for form in formset %}
-                    <tr class="hover:bg-gray-100 transition">
-                        <td class="p-2">{{ form.insumo }}</td>
-                        <td class="p-2">{{ form.medida }}</td>
-                        <td class="p-2">{{ form.cantidad }}</td>
-                        <td class="p-2">{{ form.valor }}</td>
-                        <td class="p-2 text-center">{{ form.DELETE }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+        <button type="button" id="add-row" class="boton">Agregar Producto</button>
+    </fieldset>
+
+    <button type="submit" class="boton">Guardar Compra</button>
+</form>
+
+<script>
+    let medidasData = {};
+
+    // Obtener datos de medidas de forma global al cargar la página
+    fetch('/insumo/obtener_medidas/')
+        .then(response => response.json())
+        .then(data => {
+            medidasData = data;
+        })
+        .catch(error => console.error('Error al obtener medidas globales:', error));
+    
+    document.addEventListener('DOMContentLoaded', function () {
+        const totalSpan = document.getElementById('total-dinamico'); // Elemento dinámico
+        const totalField = document.getElementById('id_total'); // Campo real del formulario
+    
+        // Función para calcular el total
+        function actualizarTotal() {
+            let total = 0;
+            const valorFields = document.querySelectorAll('input[name$="-valor"]'); // Campos 'valor'
+    
+            valorFields.forEach(field => {
+                const valor = parseFloat(field.value) || 0;
+                total += valor;
+            });
+    
+            // Mostrar el total dinámico y actualizar el campo oculto
+            totalSpan.textContent = total.toFixed(2);
+            totalField.value = total.toFixed(2);
+        }
+    
+        // Función para actualizar la medida cuando cambia el insumo
+        function actualizarMedida(row) {
+            const insumoSelect = row.querySelector('select[name*="insumo"]');
+            const medidaField = row.querySelector('input[name$="-medida"]');
         
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-lg transition">
-            Guardar Compra
-        </button>
-    </form>
-</div>
+            if (insumoSelect && medidaField) {
+                insumoSelect.addEventListener('change', function () {
+                    const insumoId = insumoSelect.value;
+        
+                    if (insumoId) {
+                        // Usar medidas locales si están disponibles
+                        if (medidasData[insumoId]) {
+                            medidaField.value = medidasData[insumoId];
+                        } else {
+                            // Fallback: obtener medida desde el servidor
+                            fetch(`/insumo/obtener_medida/${insumoId}/`) // Corregido aquí
+                                .then(response => response.json())
+                                .then(data => {
+                                    medidaField.value = data.medida || '';
+                                })
+                                .catch(error => console.error('Error al obtener medida:', error));
+                        }
+                    } else {
+                        medidaField.value = '';
+                    }
+                });
+            
+                // Simula un evento para inicializar la medida al cargar la fila
+                insumoSelect.dispatchEvent(new Event('change'));
+            }
+        }
+    
+        // Aplicar la función a todas las filas existentes
+        document.querySelectorAll('#detalles-table tbody tr').forEach(row => {
+            actualizarMedida(row);
+        });
+    
+        // Detectar cambios en los campos 'valor' iniciales
+        document.querySelectorAll('input[name$="-valor"]').forEach(field => {
+            field.addEventListener('input', actualizarTotal);
+        });
+    
+        // Lógica para agregar nuevas filas dinámicamente
+        document.getElementById('add-row').addEventListener('click', function () {
+            const formset = document.querySelector('#detalles-table tbody');
+            const newRow = formset.firstElementChild.cloneNode(true);
+            const totalForms = document.querySelector('input[name$="TOTAL_FORMS"]');
+            const newIndex = parseInt(totalForms.value);
+    
+            // Actualizar índices y limpiar valores en la nueva fila
+            newRow.querySelectorAll('input, select').forEach(function (field) {
+                field.name = field.name.replace(/-\d+-/, `-${newIndex}-`);
+                field.id = field.id.replace(/-\d+-/, `-${newIndex}-`);
+                field.value = ''; // Limpiar valores
+            });
+    
+            formset.appendChild(newRow);
+            totalForms.value = newIndex + 1;
+    
+            // Inicializa la medida y asigna eventos
+            actualizarMedida(newRow);
+    
+            // Asignar evento al nuevo campo 'valor'
+            newRow.querySelector('input[name$="-valor"]').addEventListener('input', actualizarTotal);
+    
+            // Recalcular el total después de agregar
+            actualizarTotal();
+        });
+    
+        // Eliminar filas y actualizar el total
+        document.getElementById('detalles-table').addEventListener('click', function (e) {
+            if (e.target && e.target.classList.contains('delete-row')) {
+                const row = e.target.closest('tr');
+                row.remove();
+                actualizarTotal(); // Recalcular total después de eliminar
+            }
+        });
+    
+        // Inicializar el total
+        actualizarTotal();
+    });
+    
+</script>
 {% endblock %}

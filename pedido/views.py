@@ -38,7 +38,6 @@ PedidoArticuloFormSet = inlineformset_factory(
 
 
 
-
 class CreatePedidoView(LoginRequiredMixin, CreateView):
     model = Pedido
     form_class = PedidoForm

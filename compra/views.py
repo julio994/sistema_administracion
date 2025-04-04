@@ -13,7 +13,7 @@ from django.shortcuts import render, redirect
 from django.views.generic import View
 from django.forms import inlineformset_factory
 from .models import Compra, CompraInsumo
-from .forms import CompraForm, CompraInsumoForm, CompraInsumoFormSet
+from .forms import CompraForm, CompraInsumoForm,CompraInsumoFormSet
 
 
 class CompraView(ListView):
@@ -22,45 +22,42 @@ class CompraView(ListView):
     context_object_name = "compras"
     ordering = ['-fecha']  # Ordenar por fecha descendente
 
-    
-class CreateCompraView(TemplateView):
-    template_name = 'compra/crear_compra.html'
-
-    def get(self, request, *args, **kwargs):
-        form = CompraForm()
-        formset = CompraInsumoFormSet(queryset=CompraInsumo.objects.none())  # Evitar formset con datos previos incorrectos
-        return self.render_to_response({'form': form, 'formset': formset})
-
-    def post(self, request, *args, **kwargs):
-        form = CompraForm(request.POST)
+ 
+def crear_compra(request):
+    if request.method == 'POST':
+        compra_form = CompraForm(request.POST)
         formset = CompraInsumoFormSet(request.POST)
 
-        if form.is_valid():
-            compra = form.save()
-            formset.instance = compra  # Asigna la compra al formset
+        if compra_form.is_valid() and formset.is_valid():
+            compra = compra_form.save()
+            detalles = formset.save(commit=False)
 
-            if formset.is_valid():
-                compra_insumos = formset.save(commit=False)
-                for compra_insumo in compra_insumos:
-                    if not compra_insumo.insumo:  # Si no tiene insumo, no lo guardamos
-                        continue
-                    compra_insumo.compra = compra  # Asignamos la compra antes de guardar
-                    compra_insumo.save()
-                formset.save_m2m()
-                return redirect('compra')
+            for detalle in detalles:
+                detalle.compra = compra
+                detalle.medida = detalle.insumo.medida.medida
+                detalle.save()
 
-        return self.render_to_response({'form': form, 'formset': formset})
+    # Actualizar la cantidad_compra del insumo
+                insumo = detalle.insumo
+                insumo.cantidad_compra += detalle.cantidad
+                insumo.save()
 
+            return redirect('compra')
+    else:
+        compra_form = CompraForm()
+        formset = CompraInsumoFormSet()
 
+    return render(request, 'compra/crear_compra.html', {
+        'compra_form': compra_form,
+        'formset': formset,
+    })
 
-class GetMedidaInsumoView(View):
-    def get(self, request, insumo_id, *args, **kwargs):
-        try:
-            insumo = Insumo.objects.get(id=insumo_id)
-            return JsonResponse({"medida": insumo.medida.nombre})
-        except Insumo.DoesNotExist:
-            return JsonResponse({"error": "Insumo no encontrado"}, status=404)
-        
+def obtener_medida(request, insumo_id):
+    try:
+        insumo = Insumo.objects.get(id=insumo_id)
+        return JsonResponse({'medida': insumo.medida.medida})
+    except Insumo.DoesNotExist:
+        return JsonResponse({'error': 'Insumo no encontrado'}, status=404)
 
 class TotalComprasPorMedioView(TemplateView):
     template_name = "compra/total_compras_por_medio.html"

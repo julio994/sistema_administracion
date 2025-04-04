@@ -13,6 +13,7 @@ class Compra(models.Model):
 class CompraInsumo(models.Model):
     compra = models.ForeignKey(Compra, on_delete=models.CASCADE, related_name="compra_insumos")
     insumo = models.ForeignKey(Insumo, on_delete=models.CASCADE, related_name="insumo_compras")
+    medida = models.CharField(max_length=50)  
     cantidad = models.PositiveIntegerField()
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     

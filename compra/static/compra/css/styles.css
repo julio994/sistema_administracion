@@ -1,0 +1,103 @@
+
+table#table.table tbody tr td.campo_tabla {
+    background-color: #444547;
+}
+
+
+
+
+
+
+form {
+    background-color: #444547;
+    padding: 50px;
+    border-radius: 14px;
+    color: white;
+    margin: 50px;
+}
+
+.mb-2 {
+    margin-bottom: 12px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: center;
+}
+
+.form-input,
+select {
+    background-color: #444547;
+    color: rgb(249, 245, 245) !important;
+    border: 1px solid transparent !important;
+    padding: 8px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    background-color: #444547;
+    border: 1px solid #777777 !important;
+}
+
+.titulo{
+    background-color: #444547;
+}
+
+.boton {
+    background-color: #16f98a;
+    color: white !important;
+    padding: 10px;
+    border-radius: 14px;
+    width: 40%;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #444547;
+}
+
+table th,
+table td {
+    border: none !important;
+    padding: 8px;
+    background-color: #444547;
+    color: white;
+}
+
+tr {
+    border-bottom: none !important;
+}
+
+.flex-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.flex-field label {
+    white-space: nowrap;
+    min-width: 120px;
+}
+
+.flex-field select {
+    flex: 1;
+    max-width: 300px;
+    background-color: #444547;
+    border: 1px solid transparent !important;
+}
+
+.valor-input,
+.cantidad-input,
+.total-input,
+.subtotal-input {
+    background-color: #444547;
+    border: none;
+}
