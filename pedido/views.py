@@ -37,7 +37,6 @@ PedidoArticuloFormSet = inlineformset_factory(
 )
 
 
-
 class CreatePedidoView(LoginRequiredMixin, CreateView):
     model = Pedido
     form_class = PedidoForm
@@ -73,15 +72,21 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
         form = PedidoForm(request.POST)
         formset = PedidoArticuloFormSet(request.POST)
 
-        print("Form is valid:", form.is_valid())
-        print("Formset is valid:", formset.is_valid())
-
         if form.is_valid() and formset.is_valid():
-            pedido = form.save()
+            pedido = form.save(commit=False)
+
+            if "pagar" in request.POST:
+                pedido.is_active = False  # Marcar como pagado/finalizado
+            else:
+                pedido.is_active = True  # Mantener activo (crear)
+
+            pedido.save()
             formset.instance = pedido
             formset.save()
             pedido.update_subtotal()
-            print("Pedido sub_total after update:", pedido.sub_total)
+
+            if "crear" in request.POST:
+                return redirect("pedidos_activos")  # Reemplaza con tu URL
             return redirect(self.success_url)
 
         categorias = Categoria_producto.objects.all()
@@ -98,6 +103,12 @@ class CreatePedidoView(LoginRequiredMixin, CreateView):
                 "clientes": clientes,
             }
         )
+    
+def pedidos_activos(request):
+    pedidos = Pedido.objects.filter(is_active=True)
+    return render(request, 'pedido/pedidos_activos.html', {'pedidos': pedidos})
+
+
 
 def articulos_por_categoria(request, categoria_id):
     articulos = Articulo.objects.filter(categoria_producto_id=categoria_id)

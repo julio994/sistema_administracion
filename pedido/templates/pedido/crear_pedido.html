@@ -13,12 +13,13 @@
 <nav class="">
     <div class="flex space-x-4">
         {% for cliente in clientes %}
-            <a href="#" onclick="seleccionarCliente({{ cliente.id }})" class="hover:text-yellow-400">
+            <a href="#" onclick="seleccionarCliente({{ cliente.id }}, '{{ cliente.nombre }}')" class="hover:text-yellow-400">
                 {{ cliente.nombre }}
             </a>
         {% endfor %}
     </div>
 </nav>
+
 
 
  <!-- Barra de navegación -->
@@ -105,9 +106,10 @@
         
         <div class="mb-2 flex-field">
             <label class="text-xs font-semibold">Cliente</label>
-            <select name="{{ form.cliente.html_name }}" class="border p-1 text-xs">
+            <select id="cliente-select" name="{{ form.cliente.html_name }}" class="border p-1 text-xs">
                 {% for option in form.cliente.field.choices %}
-                    <option value="{{ option.0 }}" {% if option.0 == form.cliente.value %}selected{% endif %}>
+                    <option value="{{ option.0 }}" {% if form.cliente.value == option.0 %}selected{% endif %}
+                            data-nombre="{{ option.1 }}">
                         {{ option.1 }}
                     </option>
                 {% endfor %}
@@ -169,7 +171,8 @@
         </table>
         
     
-        <button type="submit" class="boton_guardado">Guardar Pedido</button>
+        <button type="submit" name="crear" class="boton_crear">Crear</button>
+    <button type="submit" name="pagar" class="boton_guardado">Pagar</button>
     </form>
   </div>
 </div>
@@ -219,6 +222,16 @@
         // Asegurar que el subtotal se calcule cuando la página carga
         calcularSubtotal();
     });
+
+    function seleccionarCliente(clienteId, clienteNombre) {
+        const clienteSelect = document.getElementById('cliente-select');
+        for (let i = 0; i < clienteSelect.options.length; i++) {
+            if (clienteSelect.options[i].value == clienteId) {
+                clienteSelect.selectedIndex = i;
+                break;
+            }
+        }
+    }
 
 
     function agregarArticuloDirecto(articuloId, articuloNombre, precioArticulo) {
