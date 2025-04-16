@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load dict_filters %}
 
 {% block content %}
 <h1>Pedidos Activos</h1>
@@ -49,20 +50,27 @@
     .card a:hover {
         background-color: #2980b9;
     }
-</style>
 
+    .inactive-pedido {
+        opacity: 0.6; /* Reduce la opacidad para indicar inactividad */
+    }
+</style>
 <div class="card-container">
-    {% for pedido in pedidos %}
-        <div class="card">
-            <h3>Pedido #{{ pedido.id }}</h3>
-            <p><strong>Cliente:</strong> {{ pedido.cliente }}</p>
-            <p><strong>Mesero:</strong> {{ pedido.user }}</p>
-            <p><strong>Fecha:</strong> {{ pedido.order_date }}</p>
-            <p><strong>Subtotal:</strong> ${{ pedido.sub_total }}</p>
-            <a href="{% url 'editar_pedido' pedido.id %}">Editar Pedido</a>
+    {% for cliente in clientes %}
+    {% with pedido_activo=pedidos_activos_por_cliente|get_item:cliente.id %}
+        <div class="card {% if not pedido_activo %}inactive-pedido{% endif %}">
+            <h3>Cliente: {{ cliente.nombre }}</h3>
+            {% if pedido_activo %}
+                <p><strong>Pedido #{{ pedido_activo.id }}</strong></p>
+                <p><strong>Mesero:</strong> {{ pedido_activo.user }}</p>
+                <p><strong>Fecha:</strong> {{ pedido_activo.order_date }}</p>
+                <p><strong>Subtotal:</strong> ${{ pedido_activo.sub_total }}</p>
+                <a href="{% url 'editar_pedido' pedido_activo.id %}">Editar Pedido</a>
+            {% else %}
+                <p><strong>Pedido:</strong> Sin pedido activo</p>
+            {% endif %}
         </div>
-    {% empty %}
-        <p>No hay pedidos activos.</p>
-    {% endfor %}
+    {% endwith %}
+{% endfor %}
 </div>
 {% endblock %}

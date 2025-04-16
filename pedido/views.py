@@ -34,24 +34,37 @@ PedidoArticuloFormSet = inlineformset_factory(
     can_delete=True,
     validate_min=0
 )
-
 class CrearPedidoView(LoginRequiredMixin, CreateView):
     model = Pedido
     form_class = PedidoForm
     template_name = "pedido/crear_pedido.html"
-    success_url = reverse_lazy("lista_pedidos")
+    success_url = reverse_lazy("pedidos_activos")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        pedidos_activos_info = Pedido.objects.filter(is_active=True).values('cliente_id', 'id')
+        clientes_con_pedido_activo = {item['cliente_id']: item['id'] for item in pedidos_activos_info}
+
         context['formset'] = PedidoArticuloFormSet()
         context['categorias'] = Categoria_producto.objects.all()
         context['clientes'] = Cliente.objects.all()
         context['articulos'] = Articulo.objects.all()
         context['categoria_seleccionada'] = self.request.GET.get("categoria", None)
+
+        context['clientes_con_pedido_activo'] = clientes_con_pedido_activo
+
         return context
 
     def get_initial(self):
-        return {'user': self.request.user}
+        cliente_id = self.request.GET.get('cliente')
+        initial_data = {'user': self.request.user}
+        if cliente_id:
+            try:
+                cliente = Cliente.objects.get(pk=cliente_id)
+                initial_data['cliente'] = cliente
+            except Cliente.DoesNotExist:
+                pass
+        return initial_data
 
     def post(self, request, *args, **kwargs):
         form = PedidoForm(request.POST)
@@ -71,15 +84,13 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
             pedido.update_subtotal()
 
             if "crear" in request.POST:
-                return redirect("pedidos_activos")  # Reemplaza con tu URL
+                return redirect("pedidos_activos")
             return redirect(self.success_url)
 
         context = self.get_context_data()
         context['form'] = form
         context['formset'] = formset
         return render(request, self.template_name, context)
-
-
 
 def editar_pedido(request, pk):
     pedido = get_object_or_404(Pedido, pk=pk)
@@ -91,17 +102,25 @@ def editar_pedido(request, pk):
         can_delete=True,
         validate_min=0
     )
+
     if request.method == 'POST':
         form = PedidoForm(request.POST, instance=pedido)
         formset = PedidoArticuloFormSet(request.POST, instance=pedido)
         if form.is_valid() and formset.is_valid():
-            pedido = form.save()
+            pedido = form.save(commit=False)
+            if "pagar" in request.POST:
+                pedido.is_active = False
+            pedido.save()
             formset.save()
             pedido.update_subtotal()
             return redirect('lista_pedidos')
     else:
         form = PedidoForm(instance=pedido)
         formset = PedidoArticuloFormSet(instance=pedido)
+
+    # Agregamos lógica para detectar clientes con pedidos activos
+    pedidos_activos_info = Pedido.objects.filter(is_active=True).values('cliente_id', 'id')
+    clientes_con_pedido_activo = {item['cliente_id']: item['id'] for item in pedidos_activos_info}
 
     categorias = Categoria_producto.objects.all()
     clientes = Cliente.objects.all()
@@ -114,27 +133,26 @@ def editar_pedido(request, pk):
         'categorias': categorias,
         'articulos': articulos,
         'clientes': clientes,
+        'clientes_con_pedido_activo': clientes_con_pedido_activo,  # 👈 clave
     }
     return render(request, 'pedido/crear_pedido.html', context)
 
-
-
-
-
-
-
-    
 def pedidos_activos(request):
+    clientes = Cliente.objects.all()
     pedidos = Pedido.objects.filter(is_active=True)
-    return render(request, 'pedido/pedidos_activos.html', {'pedidos': pedidos})
 
+    pedidos_activos_por_cliente = {}
+    for pedido in pedidos:
+        pedidos_activos_por_cliente[pedido.cliente_id] = pedido
 
-
-
+    return render(request, 'pedido/pedidos_activos.html', {
+        'clientes': clientes,
+        'pedidos_activos_por_cliente': pedidos_activos_por_cliente
+    })
 
 def articulos_por_categoria(request, categoria_id):
     articulos = Articulo.objects.filter(categoria_producto_id=categoria_id)
-    
+
     articulos_data = [
         {
             "id": articulo.id,
@@ -148,7 +166,7 @@ def articulos_por_categoria(request, categoria_id):
             ] if articulo.complemento else []
         }
         for articulo in articulos
-    ]    
+    ]
 
     return JsonResponse({"productos": articulos_data})
 
@@ -163,7 +181,6 @@ class TotalPorMedioPagoView(ListView):
             .annotate(total=Sum("sub_total"))
             .order_by("medio_pago__nombre")
         )
-    
 """
     
 PedidoArticuloFormSet = inlineformset_factory(

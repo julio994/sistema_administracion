@@ -1,6 +1,8 @@
+
 {% extends "base.html" %}
 
 {% load static %}
+{% load dict_filters %}
 
 {% block css_extra %}
 <link rel="stylesheet" href="{% static 'pedido/css/styles.css' %}">
@@ -11,14 +13,20 @@
 {% block content %}
 
 <nav class="">
-    <div class="flex space-x-4">
-        {% for cliente in clientes %}
-            <a href="#" onclick="seleccionarCliente({{ cliente.id }}, '{{ cliente.nombre }}')" class="hover:text-yellow-400">
+    <nav class="">
+        <div class="flex space-x-4">
+            {% for cliente in clientes %}
+            <a href="{% if cliente.id in clientes_con_pedido_activo %}
+                            {% url 'editar_pedido' pk=clientes_con_pedido_activo|get_item:cliente.id %}
+                        {% else %}
+                            {% url 'crear_pedido' %}?cliente={{ cliente.id }}
+                        {% endif %}"
+                class="{% if cliente.id in clientes_con_pedido_activo %}cliente-activo{% else %}hover:text-yellow-400{% endif %}">
                 {{ cliente.nombre }}
             </a>
-        {% endfor %}
-    </div>
-</nav>
+            {% endfor %}
+        </div>
+    </nav>
 
 
 
@@ -143,20 +151,22 @@
                     <th class="p-1">Valor</th>
                     <th class="p-1">Cant.</th>
                     <th class="p-1">Total</th>
-                </tr>
+                    <th></th> </tr>
             </thead>
             <tbody id="tabla-articulos">
                 {% for form in formset %}
                 <tr class="border-b">
                     <td class="p-1">
-                        {{ form.articulo }} <span class="articulo-nombre text-xs">
+                        {{ form.articulo }}
+                        <span class="articulo-nombre text-xs">
                             {% if form.instance.articulo %}
                                 {{ form.instance.articulo.nombre }}
                             {% endif %}
                         </span>
-                    </td>
+                        {{ form.id }}  </td>
                     <td class="p-1">
-                        {{ form.subproducto }} <span class="subproducto-nombre text-xs">
+                        {{ form.subproducto }}
+                        <span class="subproducto-nombre text-xs">
                             {% if form.instance.subproducto %}
                                 {{ form.instance.subproducto.nombre }}
                             {% endif %}
@@ -171,14 +181,17 @@
                     <td class="p-1 total-cell">
                         <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
                     </td>
+                    <td>
+                        {{ form.DELETE }}
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
         
     
-        <button type="submit" name="crear" class="boton_crear">Crear</button>
-    <button type="submit" name="pagar" class="boton_guardado">Pagar</button>
+        <button type="submit" name="guardar" class="boton_guardar">Guardar Cambios</button>
+        <button type="submit" name="pagar" class="boton_pagar">Pagar Pedido</button>
     </form>
   </div>
 </div>

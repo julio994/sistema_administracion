@@ -1,4 +1,10 @@
 
+.cliente-activo {
+    color: green; /* Cambia el color a verde */
+    font-weight: bold; /* Opcional: hacer el texto en negrita */
+}
+
+
 
 .flip-card {
     perspective: 1000px;

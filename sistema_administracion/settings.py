@@ -155,8 +155,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 CRISPY_ALLOWED_TEMPLATE_PACKS = "tailwind"
 CRISPY_TEMPLATE_PACK= "tailwind"
 
-LOGIN_REDIRECT_URL= "lista_productos"
-LOGOUT_REDIRECT_URL= "lista_productos"
+LOGIN_REDIRECT_URL= "crear_pedido"
+LOGOUT_REDIRECT_URL= "crear_pedido"
 LOGIN_URL='login'
 
 REST_FRAMEWORK = {
