@@ -25,75 +25,77 @@
                 {{ cliente.nombre }}
             </a>
             {% endfor %}
+            <a href="{% url 'pedidos_activos' %}" class="hover:text-blue-400">Todas las mesas</a>
         </div>
     </nav>
 
 
 
  <!-- Barra de navegación -->
- <nav class=" ">
+ <!-- Barra de navegación -->
+<nav class=" ">
     <div class="flex space-x-4">
         {% for categoria in categorias %}
-            <a href="#" onclick="filtrarProductos({{ categoria.id }})" class="hover:text-yellow-400">
+            <a href="javascript:void(0);" onclick="filtrarProductos({{ categoria.id }})" class="hover:text-yellow-400">
                 {{ categoria.name }}
             </a>
         {% endfor %}
     </div>
 </nav>
 
+<!-- Contenedor de tarjetas de productos -->
+<div class="flex gap-4">
+    <div class="w-70">
+        <div class="grid grid-cols-4 gap-4">
+            {% for articulo in articulos %}
+                <div class="flip-card"
+                     data-categoria="{{ articulo.categoria_producto.id }}"
+                     {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
+                         onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
+                     {% endif %}>
+                    
+                    <div class="flip-card-inner">
+                        <!-- Parte delantera -->
+                        <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
+                             data-id="{{ articulo.id }}"
+                             data-precio="{{ articulo.precio }}"
+                             style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
+                            
+                            <div class="card-info">
+                                <h3 class="nombre-card">{{ articulo.nombre }}</h3>
+                                <h3 class="precio-card">${{ articulo.precio }}</h3>
+                            </div>
+                        </div>
 
+                        <!-- Parte trasera -->
+                        <div class="flip-card-back">
+                            <h3 class="titulo-back">{{ articulo.nombre }}</h3>
 
+                            {% if articulo.complemento and articulo.complemento.subproductos.all %}
+                                <ul class="list-none p-2 w-full">
+                                    {% for subproducto in articulo.complemento.subproductos.all %}
+                                        <li class="border-b py-1 cursor-pointer text-sm text-center"
+                                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
+                                            data-id="{{ subproducto.id }}"
+                                            data-precio="{{ subproducto.precio }}">
+                                            {{ subproducto.nombre }} - ${{ subproducto.precio }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-center text-sm">Precio: ${{ articulo.precio }}</p>
+                            {% endif %}
+                        </div>
 
-<div class="flex gap-4 ">
-  <div class="w-70">
-    <div class="grid grid-cols-4 gap-4">
-        {% for articulo in articulos %}
-    <div class="flip-card"
-        {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
-            onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
-        {% endif %}>
-        
-        <div class="flip-card-inner">
-            
-            <!-- Parte delantera -->
-            <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
-                data-id="{{ articulo.id }}"
-                data-precio="{{ articulo.precio }}"
-                style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
-                
-                <div class="card-info">
-                    <h3 class="nombre-card">{{ articulo.nombre }}</h3>
-                    <h3 class="precio-card">${{ articulo.precio }}</h3>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Parte trasera -->
-            <div class="flip-card-back">
-                <h3 class="titulo-back">{{ articulo.nombre }}</h3>
-                
-                {% if articulo.complemento and articulo.complemento.subproductos.all %}
-                    <ul class="list-none p-2 w-full">
-                        {% for subproducto in articulo.complemento.subproductos.all %}
-                        <li class="border-b py-1 cursor-pointer text-sm text-center"
-                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
-                            data-id="{{ subproducto.id }}"
-                            data-precio="{{ subproducto.precio }}">
-                            {{ subproducto.nombre }} - ${{ subproducto.precio }}
-                        </li>
-                        {% endfor %}
-                    </ul>
-                {% else %}
-                    <p class="text-center text-sm">Precio: ${{ articulo.precio }}</p>
-                {% endif %}
-            </div>
-
+            {% endfor %}
         </div>
     </div>
-{% endfor %}
 
 
-      </div>
-  </div>
+
+
 
   <div class="w-30 ">
     <h1>  Pedido</h1>
@@ -374,8 +376,20 @@
     }
 
     function filtrarProductos(categoriaId) {
-        window.location.href = `?categoria=${categoriaId}`;
-    }
+    // Obtener todas las tarjetas
+    const tarjetas = document.querySelectorAll('.flip-card');
+
+    tarjetas.forEach(tarjeta => {
+        // Verificar si la tarjeta tiene la categoría seleccionada
+        const tarjetaCategoria = tarjeta.getAttribute('data-categoria');
+
+        if (tarjetaCategoria == categoriaId) {
+            tarjeta.style.display = 'block';  // Mostrar
+        } else {
+            tarjeta.style.display = 'none';   // Ocultar
+        }
+    });
+}
     
 </script>
 
