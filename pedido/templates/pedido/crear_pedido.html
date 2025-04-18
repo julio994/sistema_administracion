@@ -72,9 +72,9 @@
                             <h3 class="titulo-back">{{ articulo.nombre }}</h3>
 
                             {% if articulo.complemento and articulo.complemento.subproductos.all %}
-                                <ul class="list-none p-2 w-full">
+                                <ul class="lista_subproductos">
                                     {% for subproducto in articulo.complemento.subproductos.all %}
-                                        <li class="border-b py-1 cursor-pointer text-sm text-center"
+                                        <li class="lista"
                                             onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
                                             data-id="{{ subproducto.id }}"
                                             data-precio="{{ subproducto.precio }}">
@@ -92,9 +92,6 @@
             {% endfor %}
         </div>
     </div>
-
-
-
 
 
   <div class="w-30 ">
