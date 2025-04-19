@@ -270,7 +270,7 @@
 
 .w-30 {
     width: 32%;
-    background-color: #ced4da;
+    background-color:#abafb5;
     border-radius: 14px;
     padding: 20px;
    
@@ -286,7 +286,7 @@
 
 /* Estilos generales del formulario */
 form {
-    background-color: #ced4da;
+    background-color: #abafb5;
     padding: 50px;
     border-radius: 14px;
     color: white;
@@ -300,18 +300,18 @@ form {
     display: grid;
     grid-template-columns: 120px 1fr;
     align-items: center;
-    background-color: #ced4da;
+    background-color: #b5b9c1;
 }
 
 .label-tabla{
-    background:#ced4da ;
+    background: #abafb5;
     color: black;
 }
 
 /* Ajustes generales para inputs y selects */
 .form-input,
 select {
-    background-color: #ced4da; /* Mismo color del fondo */
+    background-color: #abafb5; /* Mismo color del fondo */
     color: rgb(2, 2, 2) !important;
     border: 1px solid transparent !important; /* Hace que el borde sea transparente */
     padding: 8px;
@@ -323,14 +323,14 @@ select {
 form input:focus,
 form select:focus {
     outline: none;
-    background-color: #ced4da;
-    border: 1px solid #ced4da !important; /* Bordes sutiles al enfocar */
+    background-color: #abafb5;
+    border: 1px solid #abafb5 !important; /* Bordes sutiles al enfocar */
 }
 
 /* Botón de guardado */
-.boton_guardado {
-    background-color: #16f98a;
-    color: rgb(0, 0, 0) !important;
+.boton_guardar, .boton_pagar{
+    background-color:  #283b48 ;
+    color: rgb(255, 255, 255) !important;
     padding: 10px;
     border-radius: 14px;
     width: 40%;
@@ -338,7 +338,7 @@ form select:focus {
 }
 
 button:hover {
-    background-color: #0056b3;
+    background-color:   #242740;
 }
 
 /* Estilos para la tabla */
@@ -353,7 +353,7 @@ table th,
 table td {
     border: none !important;
     padding: 8px;
-    background-color: #ced4da; /* Mismo color del fondo de la tabla */
+    background-color: #abafb5; /* Mismo color del fondo de la tabla */
     color: rgb(0, 0, 0); /* Asegurar que el texto sea visible */
     font-weight: 700;
 }
@@ -379,11 +379,11 @@ tr {
 .flex-field select {
     flex: 1;
     max-width: 300px;
-    background-color: #ced4da;
+    background-color: #abafb5;
     border: 1px solid transparent !important; /* Bordes transparentes */
 }
 
 .valor-input,.cantidad-input, .total-input, .subtotal-input{
-    background-color: #ced4da;
+    background-color: #abafb5;
     border: none; /* Elimina los bordes */
 }
