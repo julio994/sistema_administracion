@@ -12,96 +12,113 @@
 
 {% block content %}
 
-<nav class="">
-    <nav class="">
-        <div class="flex space-x-4">
-            {% for cliente in clientes %}
-            <a href="{% if cliente.id in clientes_con_pedido_activo %}
-                            {% url 'editar_pedido' pk=clientes_con_pedido_activo|get_item:cliente.id %}
-                        {% else %}
-                            {% url 'crear_pedido' %}?cliente={{ cliente.id }}
-                        {% endif %}"
-                class="{% if cliente.id in clientes_con_pedido_activo %}cliente-activo{% else %}hover:text-yellow-400{% endif %}">
-                {{ cliente.nombre }}
-            </a>
-            {% endfor %}
-            <a href="{% url 'pedidos_activos' %}" class="hover:text-blue-400">Todas las mesas</a>
-        </div>
-    </nav>
 
-
-
- <!-- Barra de navegación -->
- <!-- Barra de navegación -->
-<nav class=" ">
-    <div class="flex space-x-4">
-        {% for categoria in categorias %}
-            <a href="javascript:void(0);" onclick="filtrarProductos({{ categoria.id }})" class="hover:text-yellow-400">
-                {{ categoria.name }}
-            </a>
-        {% endfor %}
-    </div>
-</nav>
 
 <!-- Contenedor de tarjetas de productos -->
 <div class="flex gap-4">
     <div class="w-70">
-        <div class="grid grid-cols-4 gap-4">
-            {% for articulo in articulos %}
-                <div class="flip-card"
-                     data-categoria="{{ articulo.categoria_producto.id }}"
-                     {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
-                         onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
-                     {% endif %}>
-                    
-                    <div class="flip-card-inner">
-                        <!-- Parte delantera -->
-                        <div class="flip-card-front border p-4 rounded-lg shadow-md cursor-pointer flex flex-col justify-between items-center"
-                             data-id="{{ articulo.id }}"
-                             data-precio="{{ articulo.precio }}"
-                             style="background-image: url('{{ articulo.foto.url }}'); background-size: cover; background-position: center;">
-                            
-                            <div class="card-info">
-                                <h3 class="nombre-card">{{ articulo.nombre }}</h3>
-                                <h3 class="precio-card">${{ articulo.precio }}</h3>
-                            </div>
-                        </div>
 
-                        <!-- Parte trasera -->
-                        <div class="flip-card-back">
-                            <h3 class="titulo-back">{{ articulo.nombre }}</h3>
 
-                            {% if articulo.complemento and articulo.complemento.subproductos.all %}
-                                <ul class="lista_subproductos">
-                                    {% for subproducto in articulo.complemento.subproductos.all %}
-                                        <li class="lista"
-                                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
-                                            data-id="{{ subproducto.id }}"
-                                            data-precio="{{ subproducto.precio }}">
-                                            {{ subproducto.nombre }} - ${{ subproducto.precio }}
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            {% else %}
-                                <p class="text-center text-sm">Precio: ${{ articulo.precio }}</p>
-                            {% endif %}
-                        </div>
-
+        <nav class="barra-clientes">
+            <nav class="navegacion-clientes">
+                <div class="contenedor-clientes">
+                    <div class="lista-clientes">
+                        {% for cliente in clientes %}
+                        <a href="{% if cliente.id in clientes_con_pedido_activo %}
+                                        {% url 'editar_pedido' pk=clientes_con_pedido_activo|get_item:cliente.id %}
+                                    {% else %}
+                                        {% url 'crear_pedido' %}?cliente={{ cliente.id }}
+                                    {% endif %}"
+                           class="cliente-link {% if cliente.id in clientes_con_pedido_activo %}cliente-activo{% endif %}">
+                            {{ cliente.nombre }}
+                        </a>
+                        {% endfor %}
+                    </div>
+        
+                    <div class="todas-mesas-boton">
+                        <a href="{% url 'pedidos_activos' %}" class="todas-mesas-link">Todas las mesas</a>
                     </div>
                 </div>
-            {% endfor %}
-        </div>
-    </div>
+            </nav>
+        </nav>
+
+         <!-- Barra de navegación -->      
+         <nav class="barra-categorias">
+            <div class="contenedor-categorias">
+                {% for categoria in categorias %}
+                    <button onclick="filtrarProductos({{ categoria.id }})" class="categoria-link">
+                        {{ categoria.name }}
+                    </button>
+                {% endfor %}
+            </div>
+        </nav>
+        
 
 
-  <div class="w-30 ">
+
+
+
+
+
+     
+
+            <div class="tarjeta-contenedor">
+                {% for articulo in articulos %}
+                    <div class="flip-card"
+                         data-categoria="{{ articulo.categoria_producto.id }}"
+                         {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
+                             onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
+                         {% endif %}>
+                        
+                        <div class="flip-card-inner">
+                            <!-- Parte delantera -->
+                            <div class="flip-card-front"
+                                 data-id="{{ articulo.id }}"
+                                 data-precio="{{ articulo.precio }}"
+                                 style="background-image: url('{{ articulo.foto.url }}');">
+                                
+                                <div class="card-info">
+                                    <h3 class="nombre-card">{{ articulo.nombre }}</h3>
+                                    <h3 class="precio-card">${{ articulo.precio }}</h3>
+                                </div>
+                            </div>
+            
+                            <!-- Parte trasera -->
+                            <div class="flip-card-back">
+                                <h3 class="titulo-back">{{ articulo.nombre }}</h3>
+            
+                                {% if articulo.complemento and articulo.complemento.subproductos.all %}
+                                    <ul class="lista-subproductos">
+                                        {% for subproducto in articulo.complemento.subproductos.all %}
+                                            <li class="lista"
+                                                onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
+                                                data-id="{{ subproducto.id }}"
+                                                data-precio="{{ subproducto.precio }}">
+                                                {{ subproducto.nombre }} - ${{ subproducto.precio }}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <p class="precio-unico">Precio: ${{ articulo.precio }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            </div>
+            
+   
+
+
+  <div class=" w-30 ">
     <h1>  Pedido</h1>
     <form method="post" class="text-sm">
         {% csrf_token %}
     
         <!-- Campos de Pedido -->
         <div class="mb-2 flex-field">
-            <label class="text-xs font-semibold">Usuario</label>
+            <label class="label-tabla">Usuario</label>
             <select name="{{ form.user.html_name }}" class="border p-1 text-xs">
                 {% for option in form.user.field.choices %}
                     <option value="{{ option.0 }}" {% if option.0 == form.user.value %}selected{% endif %}>
@@ -112,7 +129,7 @@
         </div>
         
         <div class="mb-2 flex-field">
-            <label class="text-xs font-semibold">Cliente</label>
+            <label class="label-tabla">Cliente</label>
             <select id="cliente-select" name="{{ form.cliente.html_name }}" class="border p-1 text-xs">
                 {% for option in form.cliente.field.choices %}
                     <option value="{{ option.0 }}" {% if form.cliente.value == option.0 %}selected{% endif %}
@@ -124,7 +141,7 @@
         </div>
         
         <div class="mb-2 flex-field">
-            <label class="text-xs font-semibold">Medio de Pago</label>
+            <label class="label-tabla">Medio de Pago</label>
             <select name="{{ form.medio_pago.html_name }}" class="border p-1 text-xs">
                 {% for option in form.medio_pago.field.choices %}
                     <option value="{{ option.0 }}" {% if option.0 == form.medio_pago.value %}selected{% endif %}>
@@ -134,7 +151,7 @@
             </select>
         </div>
         <div class="mb-2">
-            <label class="block text-xs font-semibold">Subtotal</label>
+            <label class="label-tabla">Subtotal</label>
             <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
                    value="{{ form.sub_total.value|default_if_none:'0.00' }}" 
                    class="border p-1 text-xs w-full text-right subtotal-input" readonly>

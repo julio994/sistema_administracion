@@ -1,6 +1,114 @@
 *{
-    background: #333;
+    background: #a9d6e563;
 }
+
+
+/* BARRA DE CLIENTES ------------------------------------------------------------------------ */
+
+.barra-clientes {
+    background-color: #fcf8f8;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.navegacion-clientes {
+    max-width: 100%;
+}
+
+.contenedor-clientes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cliente-link {
+    text-decoration: none;
+    color: #000000;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: color 0.3s;
+}
+
+.cliente-link:hover {
+    color: #000000; /* amarillo */
+}
+
+.cliente-activo {
+    background-color: #ced4da ;
+    color: #020202;
+    font-weight: bold;
+}
+
+.todas-mesas-boton {
+    text-decoration: none;
+    color: #333;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: color 0.3s;
+    margin-left: auto;
+}
+
+.todas-mesas-link:hover {
+    color: #60a5fa; /* azul */
+}
+.lista-clientes {
+    display: flex;
+    gap: 10px; /* espaciado entre clientes */
+    flex-wrap: wrap;
+  }
+
+
+
+
+
+/* BARRA DE NAVEGACION DE CATEGORIAS ------------------------------------------------------------------------------ */
+
+
+  .barra-categorias {
+    background-color: #fcf8f8;
+    padding: 10px 0;
+    width: 100%;
+  }
+  
+  .contenedor-categorias {
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
+    flex-wrap: wrap;         /* Permite que bajen si no caben */
+    gap: 12px;               /* Espacio entre elementos */
+  }
+  
+  .categoria-link {
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    border-radius: 20px; /* Bordes redondeados */
+    border: 1px solid #ffffff; /* Borde blanco visible */
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    display: inline-block;
+  }
+  
+  .categoria-link:hover {
+    background-color: #ced4da;
+    color: #000000; /* Amarillo dorado al pasar el mouse */
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -8,37 +116,47 @@
 
 
 .cliente-activo {
-    color: green; /* Cambia el color a verde */
+    color: rgb(0, 0, 0); /* Cambia el color a verde */
     font-weight: bold; /* Opcional: hacer el texto en negrita */
 }
 
+/* TARJETAS DE PRODUCTOS ------------------------------------------------------------------------------ */
 
+.tarjeta-contenedor {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+
+}
 
 .flip-card {
     perspective: 1000px;
-    width: 160px;
-    height: 240px;
+    width: 140px;
+    height: 220px;
     position: relative;
-    border-radius: 20px; /* Bordes redondeados */
-    transition: box-shadow 0.3s ease-in-out;
-    overflow: visible;
-    
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
 }
 
 .flip-card-inner {
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    transition: transform 0.6s;
+    transition: transform 0.6s ease-in-out;
     transform-origin: center;
     position: relative;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.904); /* Sombra más pronunciada en la cara visible */
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
 }
+
 
 .flip-card:hover .flip-card-inner {
     transform: rotateY(180deg);
     box-shadow: none;
 }
+
+
 
 .flip-card-front,
 .flip-card-back {
@@ -47,39 +165,30 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    border-radius: 16px;
-    box-shadow: 0 8px 28px rgb(0, 0, 0); /* Sombra más pronunciada en la cara visible */
+    border: 4px double #070707; /* borde doble dorado */
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgb(0, 0, 9);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* Posiciona el texto en la parte inferior */
+    justify-content: flex-end;
     align-items: center;
-    border: none; /* Elimina los bordes */
-    
+    border: none;
 }
 
-/* Ajusta la parte frontal */
 .flip-card-front {
     background-size: cover;
     background-position: center;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
     border-radius: 12px;
-    overflow: hidden; /* Evita que la imagen sobresalga del borde */
-  
-    
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgb(0, 0, 9);
 }
 
-/* Sección inferior para nombre y precio */
 .card-info {
     width: 100%;
     padding: 5px;
     text-align: center;
-    background: rgba(8, 8, 8, 0.6); /* Fondo semitransparente más oscuro */
-    color: rgb(255, 255, 255);
+    background: rgba(8, 8, 8, 0.6);
+    color: white;
     position: absolute;
     bottom: 0;
     left: 0;
@@ -87,7 +196,6 @@
     border-bottom-right-radius: 12px;
 }
 
-/* Ajusta la parte trasera */
 .flip-card-back {
     background-color: rgba(21, 15, 15, 0.8);
     transform: rotateY(180deg);
@@ -100,27 +208,59 @@
     align-items: center;
 }
 
-.nombre-card{
-    font-size: 20px;
-    font-weight: 700; /* Negrita */
+.nombre-card {
+    font-size: 18px;
+    font-weight: 700;
     background: #0057b317;
 }
 
-.precio-card{
-    font-size: 18px;
-    font-weight: 600; /* Negrita */
+.precio-card {
+    font-size: 16px;
+    font-weight: 600;
     background: #0057b30c;
 }
 
-/* Ajuste adicional para suavizar la sombra */
-.flip-card:hover .flip-card-front,
-.flip-card:hover .flip-card-back {
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.344); /* Sombra más pronunciada en la cara visible */
+.lista-subproductos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-.lista{
-    background-color: (21, 15, 15, 0.8);
+.lista {
+    background-color: rgba(21, 15, 15, 0.8);
+    color: white;
+    font-size: 14px;
+    padding: 6px 10px;
+    margin: 2px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.2s;
 }
+
+.lista:hover {
+    background-color: rgba(40, 40, 40, 0.9);
+}
+
+.precio-unico {
+    text-align: center;
+    font-size: 14px;
+    color: white;
+}
+
+.titulo-back {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.flip-card:hover .flip-card-front {
+    box-shadow: none;
+}
+
+/* Sombra al hacer hover */
+
+
 
 
 
@@ -129,8 +269,8 @@
 
 
 .w-30 {
-    width: 30%;
-    background-color: #444547;
+    width: 32%;
+    background-color: #ced4da;
     border-radius: 14px;
     padding: 20px;
    
@@ -138,13 +278,15 @@
 
 .w-70 {
     width: 70%;
+    
    
 }
 
 
+
 /* Estilos generales del formulario */
 form {
-    background-color: #444547;
+    background-color: #ced4da;
     padding: 50px;
     border-radius: 14px;
     color: white;
@@ -153,19 +295,24 @@ form {
 
 /* Ajuste para los campos en línea */
 .mb-2 {
-    margin-bottom: 12px;
-    padding: 5px;
+    margin-bottom: 1px;
+    padding: 0px;
     display: grid;
     grid-template-columns: 120px 1fr;
     align-items: center;
-    background-color: #444547;
+    background-color: #ced4da;
+}
+
+.label-tabla{
+    background:#ced4da ;
+    color: black;
 }
 
 /* Ajustes generales para inputs y selects */
 .form-input,
 select {
-    background-color: #444547; /* Mismo color del fondo */
-    color: rgb(249, 245, 245) !important;
+    background-color: #ced4da; /* Mismo color del fondo */
+    color: rgb(2, 2, 2) !important;
     border: 1px solid transparent !important; /* Hace que el borde sea transparente */
     padding: 8px;
     border-radius: 8px;
@@ -176,14 +323,14 @@ select {
 form input:focus,
 form select:focus {
     outline: none;
-    background-color: #444547;
-    border: 1px solid #777777 !important; /* Bordes sutiles al enfocar */
+    background-color: #ced4da;
+    border: 1px solid #ced4da !important; /* Bordes sutiles al enfocar */
 }
 
 /* Botón de guardado */
 .boton_guardado {
     background-color: #16f98a;
-    color: white !important;
+    color: rgb(0, 0, 0) !important;
     padding: 10px;
     border-radius: 14px;
     width: 40%;
@@ -206,9 +353,11 @@ table th,
 table td {
     border: none !important;
     padding: 8px;
-    background-color: #444547; /* Mismo color del fondo de la tabla */
-    color: white; /* Asegurar que el texto sea visible */
+    background-color: #ced4da; /* Mismo color del fondo de la tabla */
+    color: rgb(0, 0, 0); /* Asegurar que el texto sea visible */
+    font-weight: 700;
 }
+
 
 /* Evita líneas separadoras en las filas */
 tr {
@@ -230,11 +379,11 @@ tr {
 .flex-field select {
     flex: 1;
     max-width: 300px;
-    background-color: #444547;
+    background-color: #ced4da;
     border: 1px solid transparent !important; /* Bordes transparentes */
 }
 
 .valor-input,.cantidad-input, .total-input, .subtotal-input{
-    background-color: #444547;
+    background-color: #ced4da;
     border: none; /* Elimina los bordes */
 }
