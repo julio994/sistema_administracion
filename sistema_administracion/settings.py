@@ -57,7 +57,8 @@ INSTALLED_APPS = [
     'pedido',
     'caja',
     'categoria_insumo',
-    'categoria_producto'
+    'categoria_producto',
+    'receta'
 ]
 
 MIDDLEWARE = [

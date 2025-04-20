@@ -1,0 +1,28 @@
+<h2>RECETA #{{ receta.id }}</h2>
+
+
+
+<table>
+  <thead>
+    <tr>
+      <th>Insumo</th>
+      <th>Medida</th>
+      <th>Cantidad</th>
+      <th>Valor</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for receta in receta_detalles %}
+    <tr>
+      <td>{{ receta.insumo }}</td>
+      <td>{{ receta.medida }}</td>
+      <td>{{ receta.cantidad }}</td>
+      
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+  <a href="{% url 'receta_list' %}" class="btn btn-primary">Volver</a>
+</div>

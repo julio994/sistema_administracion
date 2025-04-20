@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<h2>Recetas</h2>
+<ul>
+  {% for receta in recetas %}
+    <li>{{ receta.id }} - {{ receta.producto }} - 
+    <button>
+      <a href="{% url 'detalle_receta'  %}">Ver Receta</a>
+    </button>
+    </li>
+  {% endfor %}
+</ul>
+
+<div style="margin-top: 20px;">
+  <a href="{% url 'crear_receta' %}" class="btn btn-primary">Crear</a>
+</div>
+
+{% endblock %}

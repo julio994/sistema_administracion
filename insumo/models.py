@@ -14,6 +14,10 @@ class Insumo(models.Model):
     cantidad_venta = models.IntegerField(default=0,  null=True, blank=True)
     cantidad_total = models.IntegerField(default=0,  null=True, blank=True)
    
+    def save(self, *args, **kwargs):
+        # Calculamos la cantidad total automáticamente
+        self.cantidad_total = (self.cantidad_inicial or 0) + (self.cantidad_compra or 0) - (self.cantidad_venta or 0)
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.nombre
-    

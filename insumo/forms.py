@@ -14,15 +14,19 @@ class InsumoForm(forms.Form):
     
 
     def save(self):
+        cantidad_inicial = self.cleaned_data['cantidad_inicial']
+        cantidad_compra = self.cleaned_data['cantidad_compra']
+        cantidad_venta = self.cleaned_data['cantidad_venta']
+        
+        cantidad_total = (cantidad_inicial or 0) + (cantidad_compra or 0) - (cantidad_venta or 0)
+
         Insumo.objects.create(
-
-            nombre = self.cleaned_data['nombre'],
-            categoria_insumo = self.cleaned_data['categoria_insumo'],
-            estacion = self.cleaned_data['estacion'],
-            medida =self.cleaned_data['medida'], 
-            cantidad_inicial = self.cleaned_data['cantidad_inicial'],
-            cantidad_compra =self.cleaned_data['cantidad_compra'],
-            cantidad_venta = self.cleaned_data['cantidad_venta'],
-            cantidad_total = self.cleaned_data['cantidad_total'],
-
+            nombre=self.cleaned_data['nombre'],
+            categoria_insumo=self.cleaned_data['categoria_insumo'],
+            estacion=self.cleaned_data['estacion'],
+            medida=self.cleaned_data['medida'],
+            cantidad_inicial=cantidad_inicial,
+            cantidad_compra=cantidad_compra,
+            cantidad_venta=cantidad_venta,
+            cantidad_total=cantidad_total,
         )

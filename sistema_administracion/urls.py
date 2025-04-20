@@ -36,6 +36,7 @@ urlpatterns = [
     path("caja/", include("caja.urls")),
     path("categoria_insumo/", include("categoria_insumo.urls")),
     path("categoria_producto/", include("categoria_producto.urls")),
+    path("receta/", include("receta.urls")),
 
 
 ] 

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<h2>Crear Receta</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- Mostrar el formulario para la Receta -->
+    <fieldset>
+        <legend>Información de la Receta</legend>
+        {{ receta_form.as_p }}
+    </fieldset>
+
+    <!-- Mostrar el formset para los detalles de la Receta -->
+    <fieldset>
+        <legend>Detalles de la Receta</legend>
+        <table>
+            <thead>
+                <tr>
+                    <th>Insumo</th>
+                    <th>Medida</th>
+                    <th>Cantidad</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ formset.management_form }}  <!-- Incluye el management form necesario para los formsets -->
+                {% for form in formset %}
+                    <tr>
+                        <td>{{ form.insumo }}</td>
+                        <td>{{ form.medida }}</td>
+                        <td>{{ form.cantidad }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </fieldset>
+
+    <!-- Botón para agregar más detalles (si lo deseas puedes agregar funcionalidad JS) -->
+    <button type="submit" class="btn btn-primary">Guardar Receta</button>
+</form>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'receta_list' %}" class="btn btn-secondary">Volver</a>
+</div>
+
+
+{% endblock %}

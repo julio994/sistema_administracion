@@ -37,5 +37,20 @@ class PedidoArticulo(models.Model):
         super().save(*args, **kwargs)
         self.pedido.update_subtotal() # Usar update_subtotal
 
-    def __str__(self):
-        return f"{self.pedido} - {self.articulo}"
+
+        if hasattr(self.articulo, 'receta'):
+            receta = self.articulo.receta
+            for detalle in receta.detalles.all():
+                insumo = detalle.insumo
+                # Incrementar cantidad_venta por la cantidad de insumo necesaria multiplicada por la cantidad de artículos vendidos
+                cantidad_total_vendida = detalle.cantidad * self.cantidad
+                insumo.cantidad_venta = (insumo.cantidad_venta or 0) + cantidad_total_vendida
+                insumo.save()
+
+
+
+
+
+
+ #   def __str__(self):
+ #       return f"{self.pedido} - {self.articulo}"
