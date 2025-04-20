@@ -1,5 +1,11 @@
 /* Contenedor principal */
 /* Centrar el contenedor */
+
+*{
+    background: #0056b3;
+}
+
+
 .form-container {
     max-width: 600px;
     margin: 40px auto;

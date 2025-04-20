@@ -27,4 +27,4 @@ class CompraInsumoForm(forms.ModelForm):
         if 'instance' in kwargs and kwargs['instance']:
             self.fields['medida'].initial = kwargs['instance'].insumo.medida.medida
 
-CompraInsumoFormSet = inlineformset_factory(Compra, CompraInsumo, form=CompraInsumoForm, extra=1)
+CompraInsumoFormSet = inlineformset_factory(Compra, CompraInsumo, form=CompraInsumoForm, extra=10)
