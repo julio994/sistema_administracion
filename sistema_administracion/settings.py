@@ -85,6 +85,8 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'categoria_producto.views.categorias_navbar', 
+                'caja.context_processors.caja_abierta_context',
+
             ],
         },
     },

@@ -1,7 +1,22 @@
-from django import forms
+from django import forms 
 from .models import Caja, CajaBase
 from medio.models import Medio
 from django.forms import inlineformset_factory
+from django.core.exceptions import ValidationError
+
+class CajaForm(forms.ModelForm):
+    class Meta:
+        model = Caja
+        fields = '__all__'
+
+    def clean(self):
+        cleaned_data = super().clean()
+        abierta = cleaned_data.get('abierta')
+
+        if abierta:
+            if Caja.objects.filter(abierta=True).exclude(pk=self.instance.pk).exists():
+                raise ValidationError("Ya hay una caja abierta. Cierra la caja anterior antes de abrir una nueva.")
+        return cleaned_data
 
 class AbrirCajaForm(forms.ModelForm):
     class Meta:

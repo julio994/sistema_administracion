@@ -1,12 +1,18 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.utils import timezone
+from django.contrib import messages
 from django.db.models import Sum
 from .models import Caja, CajaBase
 from compra.models import Compra
 from pedido.models import Pedido
 from medio.models import Medio
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 from .forms import AbrirCajaForm, CerrarCajaForm, CajaBaseFormSet
+
 
 def abrir_caja(request):
     """ Vista para abrir una caja ingresando la base del medio de pago efectivo. """
@@ -14,18 +20,26 @@ def abrir_caja(request):
         form = AbrirCajaForm(request.POST)
         formset = CajaBaseFormSet(request.POST)
         if form.is_valid() and formset.is_valid():
-            caja = form.save()
-            bases = formset.save(commit=False)
-            for base in bases:
-                base.caja = caja
-                base.save()
-            
-            # Asigna base cero a los demás medios de pago
-            otros_medios = Medio.objects.exclude(nombre='efectivo')
-            for medio in otros_medios:
-                CajaBase.objects.create(caja=caja, medio_pago=medio, base=0)
-            
-            return redirect('detalle_caja', caja_id=caja.id)
+            # Verificar si ya existe una caja abierta
+            caja_abierta_existente = Caja.objects.filter(abierta=True).first()
+            if caja_abierta_existente:
+                messages.warning(request, f"Ya existe una caja abierta con ID: {caja_abierta_existente.id}. Cierre la caja actual antes de abrir una nueva.")
+                return redirect('detalle_caja', caja_id=caja_abierta_existente.id)
+            else:
+                caja = form.save(commit=False)
+                caja.abierta = True  # ✅ Línea insertada para establecer abierta en True
+                caja.save()
+                bases = formset.save(commit=False)
+                for base in bases:
+                    base.caja = caja
+                    base.save()
+
+                # Asigna base cero a los demás medios de pago
+                otros_medios = Medio.objects.exclude(nombre='efectivo')
+                for medio in otros_medios:
+                    CajaBase.objects.create(caja=caja, medio_pago=medio, base=0)
+
+                return redirect('detalle_caja', caja_id=caja.id)
     else:
         form = AbrirCajaForm()
         formset = CajaBaseFormSet()
@@ -55,10 +69,10 @@ def detalle_caja(request, caja_id):
 
     # Actualizar los valores en la base de datos si han cambiado
     if (
-        caja.total_compras != total_compras or 
-        caja.total_pedidos != total_pedidos or 
-        caja.total_general != total_general or 
-        caja.suma_total_compras_por_medio != suma_total_compras_por_medio or 
+        caja.total_compras != total_compras or
+        caja.total_pedidos != total_pedidos or
+        caja.total_general != total_general or
+        caja.suma_total_compras_por_medio != suma_total_compras_por_medio or
         caja.suma_total_pedidos_por_medio != suma_total_pedidos_por_medio
     ):
         caja.total_compras = total_compras
@@ -104,3 +118,5 @@ def lista_cajas(request):
     """ Vista para listar todas las cajas creadas. """
     cajas = Caja.objects.all().order_by('-fecha_apertura')
     return render(request, 'caja/lista_cajas.html', {'cajas': cajas})
+
+

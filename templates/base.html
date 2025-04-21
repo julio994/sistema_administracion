@@ -1,3 +1,5 @@
+
+{% load custom_filters %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SABADO{% endblock %}</title>
 
-    {% load static %}  {% block css_extra %}
-         {% endblock %}
-         <link rel="stylesheet" href="{% static 'css/global.css' %}">
+    {% load static %}
+    {% block css_extra %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
@@ -15,13 +17,19 @@
         <nav class="navbar">
             <div class="nav-container">
                 <div class="nav-links">
-                    <a href="{% url 'lista_pedidos' %}" class="nav-link">MIS PEDIDOS</a>
-                    <a href="{% url 'crear_pedido' %}" class="nav-link">PEDIDO</a>
-                    <a href="{% url 'lista_clientes' %}" class="nav-link">Cliente</a>
+                    
+                    <a href="{% url 'crear_pedido' %}" class="nav-link">Venta</a>
+                    <a href="{% url 'pedidos_activos' %}" class="nav-link">Clientes</a>
                     <a href="{% url 'crear_compra' %}" class="nav-link">Compra</a>
+                    {% obtener_id_caja_abierta as caja_abierta_id %}
+                    {% if caja_abierta_id %}
+                        <a href="{% url 'detalle_caja' caja_abierta_id %}" class="nav-link">Caja</a>
+                    {% else %}
+                        <a href="{% url 'abrir_caja' %}" class="nav-link">Caja</a>
+                    {% endif %}
                 </div>
-        
-                <div class="">
+
+                <div>
                     {% if user.is_authenticated %}
                     <form action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
@@ -35,10 +43,20 @@
         </nav>
     </header>
 
-    <!-- Se agregó la clase "main-content" para separar la barra del contenido -->
     <div class="main-content">
-        {% block content %}  
+        {% block content %}
         {% endblock %}
+
+        {% if messages %}
+          <div class="messages p-4">
+            {% for message in messages %}
+              <div class="rounded bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-2">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
         <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>
     </div>

@@ -1,9 +1,9 @@
 from datetime import datetime, timezone
 from django.db import models
+from django.core.exceptions import ValidationError
 from medio.models import Medio
 from compra.models import Compra
 from pedido.models import Pedido
-
 class Caja(models.Model):
     abierta = models.BooleanField(default=False)  # Inicia desactivada
     fecha_apertura = models.DateTimeField(auto_now_add=True)
@@ -14,16 +14,23 @@ class Caja(models.Model):
     suma_total_compras_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     suma_total_pedidos_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    def save(self, *args, **kwargs):
+        if self.abierta:
+            # Verifica que no haya otra caja abierta distinta a esta
+            if Caja.objects.filter(abierta=True).exclude(pk=self.pk).exists():
+                raise ValidationError("Ya hay una caja abierta. Cierra la caja anterior antes de abrir una nueva.")
+        super().save(*args, **kwargs)
+
     def abrir_caja(self, bases):
         """
         Se abre la caja con las bases de cada medio de pago.
         """
         if self.abierta:
             raise ValueError("La caja ya está abierta")
-        
+
         self.abierta = True
         self.save()
-        
+
         for medio, monto in bases.items():
             CajaBase.objects.create(caja=self, medio_pago=medio, base=monto)
 
@@ -41,13 +48,13 @@ class Caja(models.Model):
         """
         compras = Compra.objects.filter(caja=self).values('medio_pago').annotate(total=models.Sum('total'))
         pedidos = Pedido.objects.filter(caja=self).values('medio_pago').annotate(total=models.Sum('sub_total'))
-        
+
         total_compras = sum(item['total'] for item in compras if item['total'])
         total_pedidos = sum(item['total'] for item in pedidos if item['total'])
 
         suma_total_compras_por_medio = sum(compra['total'] for compra in compras if compra['total'])
         suma_total_pedidos_por_medio = sum(pedido['total'] for pedido in pedidos if pedido['total'])
-        
+
         self.total_compras = total_compras
         self.total_pedidos = total_pedidos
         self.total_general = total_pedidos - total_compras
@@ -56,8 +63,8 @@ class Caja(models.Model):
         self.save()
 
     def __str__(self):
-        return f"Caja {'Abierta' if self.abierta else 'Cerrada'} - {self.fecha_apertura}"  
-
+        return f"Caja {'Abierta' if self.abierta else 'Cerrada'} - {self.fecha_apertura}"
+    
 class CajaBase(models.Model):
     caja = models.ForeignKey(Caja, on_delete=models.CASCADE, related_name="bases")
     medio_pago = models.ForeignKey(Medio, on_delete=models.CASCADE)
