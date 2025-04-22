@@ -6,7 +6,7 @@
     left: 0;
     width: 100%;
     height: 60px;
-    background-color: #283b48; /* Asegurar que la navbar no sea semitransparente */
+    background-color: #3d6f76; /* Asegurar que la navbar no sea semitransparente */
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -19,7 +19,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background-color: #283b48;;
+    background-color: #3d6f76;
 }
 .nav-link{
     background-color: #283b48;
@@ -32,7 +32,7 @@
     gap: 15px;
     font-size: 18px;
     padding: 4px 8px; /* Ajuste correcto del tamaño */
-    background: #283b48;
+    background: #3d6f76;
     color: aliceblue;
 }
 
@@ -45,7 +45,7 @@ form {
 
 /* Botón sin márgenes ni relleno extraño */
 .nav-button {
-    background: #0b7ecf;
+    background: #050505;
     border: none;
     cursor: pointer;
     font-size: 14px;

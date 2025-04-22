@@ -1,6 +1,3 @@
-*{
-    background: #a9d6e563;
-}
 
 
 /* BARRA DE CLIENTES ------------------------------------------------------------------------ */
@@ -184,20 +181,24 @@
 }
 
 .card-info {
-    width: 100%;
-    padding: 5px;
-    text-align: center;
-    background: rgba(8, 8, 8, 0.6);
-    color: white;
     position: absolute;
     bottom: 0;
     left: 0;
+    width: 100%;
+    height: 50%; /* Expande hasta la mitad de la tarjeta */
+    padding: 10px;
+    text-align: center;
+    background: linear-gradient(to top, #2f5651, rgba(0, 0, 0, 0)); /* Degradado suave */
+    color: white;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
 }
 
 .flip-card-back {
-    background-color: rgba(21, 15, 15, 0.8);
+    background-color: #1c2c30;
     transform: rotateY(180deg);
     top: 0;
     left: 0;
@@ -211,13 +212,13 @@
 .nombre-card {
     font-size: 18px;
     font-weight: 700;
-    background: #0057b317;
+    background: #0057b300;
 }
 
 .precio-card {
     font-size: 16px;
     font-weight: 600;
-    background: #0057b30c;
+    background: #0057b300;
 }
 
 .lista-subproductos {
@@ -262,20 +263,6 @@
 
 
 
-
-
-
-
-
-
-.w-30 {
-    width: 32%;
-    background-color:#abafb5;
-    border-radius: 14px;
-    padding: 20px;
-   
-}
-
 .w-70 {
     width: 70%;
     
@@ -284,13 +271,27 @@
 
 
 
+
+
+.w-30 {
+    width: 35%;
+    background-color:#f2f8f9;
+    border-radius: 14px;
+    border: 2px solid #385f66;
+}
+
+
+
+
+
 /* Estilos generales del formulario */
 form {
-    background-color: #abafb5;
+    background-color: #f2f8f9;
     padding: 50px;
     border-radius: 14px;
     color: white;
     margin: 50px;
+   
 }
 
 /* Ajuste para los campos en línea */
@@ -300,18 +301,21 @@ form {
     display: grid;
     grid-template-columns: 120px 1fr;
     align-items: center;
-    background-color: #b5b9c1;
+    background-color: #f2f8f9;
 }
 
 .label-tabla{
-    background: #abafb5;
+    background: #f2f8f9;
     color: black;
 }
 
 /* Ajustes generales para inputs y selects */
 .form-input,
 select {
-    background-color: #abafb5; /* Mismo color del fondo */
+    -webkit-appearance: none;  /* Safari / Chrome */
+    -moz-appearance: none;     /* Firefox */
+    appearance: none;          /* Estándar */
+    background-color: #ffffff; /* Mismo color del fondo */
     color: rgb(2, 2, 2) !important;
     border: 1px solid transparent !important; /* Hace que el borde sea transparente */
     padding: 8px;
@@ -323,29 +327,34 @@ select {
 form input:focus,
 form select:focus {
     outline: none;
-    background-color: #abafb5;
-    border: 1px solid #abafb5 !important; /* Bordes sutiles al enfocar */
+    background-color: #f2f8f9;
+    border: 1px solid #f2f8f9 !important; /* Bordes sutiles al enfocar */
 }
 
 /* Botón de guardado */
 .boton_guardar, .boton_pagar{
-    background-color:  #283b48 ;
+    background: linear-gradient(to right, #498b91, #3d6f76);
     color: rgb(255, 255, 255) !important;
     padding: 10px;
     border-radius: 14px;
+    border: 2px solid #385f66;
     width: 40%;
     margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(56, 95, 102, 0.4);
+
 }
 
 button:hover {
-    background-color:   #242740;
+    background-color:   #f2f8f9;
 }
 
 /* Estilos para la tabla */
 table {
     border-collapse: collapse;
     width: 100%;
-    background-color: #444547;
+    background-color: #f2f8f9;
 }
 
 /* Ajustar celdas de la tabla para que sean del mismo color del fondo */
@@ -353,7 +362,7 @@ table th,
 table td {
     border: none !important;
     padding: 8px;
-    background-color: #abafb5; /* Mismo color del fondo de la tabla */
+    background-color: #f2f8f9; /* Mismo color del fondo de la tabla */
     color: rgb(0, 0, 0); /* Asegurar que el texto sea visible */
     font-weight: 700;
 }
@@ -379,11 +388,11 @@ tr {
 .flex-field select {
     flex: 1;
     max-width: 300px;
-    background-color: #abafb5;
+    background-color: #f2f8f9;
     border: 1px solid transparent !important; /* Bordes transparentes */
 }
 
 .valor-input,.cantidad-input, .total-input, .subtotal-input{
-    background-color: #abafb5;
+    background-color: #f2f8f9;
     border: none; /* Elimina los bordes */
 }

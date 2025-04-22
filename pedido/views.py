@@ -30,10 +30,11 @@ PedidoArticuloFormSet = inlineformset_factory(
     Pedido,
     PedidoArticulo,
     form=PedidoArticuloForm,
-    extra=10,
+    extra=7,
     can_delete=True,
     validate_min=0
 )
+
 class CrearPedidoView(LoginRequiredMixin, CreateView):
     model = Pedido
     form_class = PedidoForm
@@ -71,22 +72,24 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
         formset = PedidoArticuloFormSet(request.POST)
 
         if form.is_valid() and formset.is_valid():
-            pedido = form.save(commit=False)
+            self.object = form.save(commit=False)
 
             if "pagar" in request.POST:
-                pedido.is_active = False  # Marcar como pagado/finalizado
+                self.object.is_active = False
             else:
-                pedido.is_active = True  # Mantener activo (crear)
+                self.object.is_active = True
 
-            pedido.save()
-            formset.instance = pedido
+            self.object.save()
+            formset.instance = self.object
             formset.save()
-            pedido.update_subtotal()
+            self.object.update_subtotal()
 
             if "crear" in request.POST:
                 return redirect("pedidos_activos")
             return redirect(self.success_url)
 
+        # 🔧 Corregimos aquí para evitar el error cuando hay errores de formulario
+        self.object = None
         context = self.get_context_data()
         context['form'] = form
         context['formset'] = formset
