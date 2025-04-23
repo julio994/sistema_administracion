@@ -25,6 +25,7 @@ def lista_pedidos(request):
 def detalle_pedido(request, pk):
     pedido = get_object_or_404(Pedido, pk=pk)
     return render(request, 'pedido/detalle_pedido.html', {'pedido': pedido})
+
 PedidoArticuloFormSet = inlineformset_factory(
     Pedido,
     PedidoArticulo,
@@ -42,20 +43,15 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Para el formset, si ya está en kwargs (cuando se reenvía con errores), úsalo; si no, crea uno nuevo
-        if 'formset' not in kwargs:
-            context['formset'] = PedidoArticuloFormSet()
-        else:
-            context['formset'] = kwargs['formset']
-
-        # Datos adicionales para contexto
         pedidos_activos_info = Pedido.objects.filter(is_active=True).values('cliente_id', 'id')
         clientes_con_pedido_activo = {item['cliente_id']: item['id'] for item in pedidos_activos_info}
 
+        context['formset'] = PedidoArticuloFormSet()
         context['categorias'] = Categoria_producto.objects.all()
         context['clientes'] = Cliente.objects.all()
         context['articulos'] = Articulo.objects.all()
         context['categoria_seleccionada'] = self.request.GET.get("categoria", None)
+
         context['clientes_con_pedido_activo'] = clientes_con_pedido_activo
 
         return context
@@ -86,18 +82,19 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
             self.object.save()
             formset.instance = self.object
             formset.save()
-
-            # Método para actualizar subtotal del pedido
             self.object.update_subtotal()
 
             if "crear" in request.POST:
                 return redirect("pedidos_activos")
             return redirect(self.success_url)
 
-        # Si hay errores en los formularios, los pasamos al contexto
-        context = self.get_context_data(form=form, formset=formset)
+        # 🔧 Corregimos aquí para evitar el error cuando hay errores de formulario
+        self.object = None
+        context = self.get_context_data()
+        context['form'] = form
+        context['formset'] = formset
         return render(request, self.template_name, context)
-    
+
 def editar_pedido(request, pk):
     pedido = get_object_or_404(Pedido, pk=pk)
     PedidoArticuloFormSet = inlineformset_factory(

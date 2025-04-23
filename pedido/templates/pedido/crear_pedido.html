@@ -165,13 +165,13 @@
 
             <table class="w-full border-collapse text-xs">
                 <thead>
-                    <tr class="border-b text-left">
+                    <tr class="titulos-tabla">
                         <th class="p-1">Artículo</th>
                         <th class="p-1">Subproducto</th>
                         <th class="p-1">Valor</th>
                         <th class="p-1">Cant.</th>
                         <th class="p-1">Total</th>
-                        <th class="p-1">Acción</th>
+                        
                     </tr>
                 </thead>
                 <tbody id="tabla-articulos">
@@ -200,10 +200,7 @@
                         <td class="p-1 campo_tabla">
                             <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
                         </td>
-                        <td class="p-1">
-                            <button type="button" class="delete-row text-red-600 text-xs">Eliminar</button>
-                            {{ form.DELETE }}
-                        </td>
+                        
                     </tr>
                     {% endfor %}
                 </tbody>
