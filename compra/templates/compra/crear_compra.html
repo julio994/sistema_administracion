@@ -32,15 +32,36 @@
                                 <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="detalles-table">
+                        <tbody id="tabla-articulos">
                             {% for form in formset %}
-                            <tr class="detalle-form-row {% if not forloop.first %}d-none{% endif %}" data-form-index="{{ forloop.counter0 }}">
-
-                                <td class="campo_tabla">{{ form.insumo }}</td>
-                                <td class="campo_tabla">{{ form.medida }}</td>
-                                <td class="campo_tabla">{{ form.cantidad }}</td>
-                                <td class="campo_tabla">{{ form.valor }}</td>
-                                <td><button type="button" class="delete-row">Eliminar</button></td>
+                            <tr class="border-b detalle-form-row {% if forloop.first and not form.has_bound_data %}visible{% else %}d-none{% endif %}" data-form-index="{{ forloop.counter0 }}">
+                                <td class="p-1 campo_tabla">
+                                    {% if form.instance.pk %}
+                                        <span class="articulo-nombre text-xs">
+                                            {{ form.instance.articulo.nombre }}
+                                        </span>
+                                        {{ form.articulo }}
+                                    {% else %}
+                                        {{ form.articulo }}
+                                    {% endif %}
+                                    {{ form.id }}
+                                </td>
+                                <td class="p-1 campo_tabla">
+                                    {{ form.subproducto }}
+                                </td>
+                                <td class="p-1 campo_tabla">
+                                    <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
+                                </td>
+                                <td class="p-1 campo_tabla">
+                                    <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:'' }}" class="border p-1 text-xs w-12 cantidad-input">
+                                </td>
+                                <td class="p-1 campo_tabla">
+                                    <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
+                                </td>
+                                <td class="p-1">
+                                    <button type="button" class="delete-row text-red-600 text-xs">Eliminar</button>
+                                    {{ form.DELETE }}
+                                </td>
                             </tr>
                             {% endfor %}
                         </tbody>

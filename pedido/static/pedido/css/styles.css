@@ -1,4 +1,11 @@
 
+.d-none {
+    display: none !important;
+}
+
+#tabla-articulos tr.visible {
+    display: table-row; /* Asegúrate de que las filas visibles se muestren como filas de tabla */
+}
 
 /* BARRA DE CLIENTES ------------------------------------------------------------------------ */
 
@@ -304,7 +311,7 @@ form {
 }
 
 .label-tabla {
-    background: #fdfdfd;
+    background: #fcfcfc;
     color: black;
     font-weight: bold; /* Esto hace que la letra sea negrita */
     font-size: 12px; /* Esto aumenta ligeramente el tamaño de la letra (puedes ajustar el valor) */
@@ -356,7 +363,7 @@ table {
     width: 100%;
     border-collapse: collapse;
     width: 100%;
-    background-color: #17aec9;
+    background-color: #fdfcfc;
     margin-top: 10px; /* Agrega un poco de espacio entre el subtotal y la tabla */
 }
 
@@ -365,7 +372,7 @@ table th,
 table td {
     border: none !important;
     padding: 10px; /* Aumenta el padding si es necesario */
-    background-color: #ffffff;
+    background-color: #ce2e2e;
     color: rgb(0, 0, 0);
     font-weight: 700;
        /* Oculta el texto que se desborda */
