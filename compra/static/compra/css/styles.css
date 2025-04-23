@@ -1,3 +1,5 @@
+
+
 /* Centrado general del modal y formulario */
 .d-none {
     display: none !important;
@@ -27,12 +29,15 @@
     overflow: hidden;
 }
 
-.table thead {
-    background-color: #004080;
-    color: #ffffff;
-    text-align: left;
+.table {
+    width: 80%; /* O el ancho que desees */
+    border-collapse: collapse;
+    margin: 1rem auto; /* 'auto' en los márgenes horizontales centra el elemento block */
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    overflow: hidden;
 }
-
 .table th,
 .table td {
     padding: 0.75rem 1rem;
@@ -79,15 +84,21 @@ label {
     margin-right: 0.5rem;
 }
 
+
 fieldset {
     border: 1px solid #ccc;
     padding: 1rem;
     border-radius: 10px;
     margin-top: 1rem;
+    /* Nuevos estilos para centrar horizontalmente */
+    display: flex;
+    flex-direction: column; /* Para que los elementos internos se apilen verticalmente */
+    align-items: center; /* Centra los elementos hijos horizontalmente */
 }
 
 legend {
     font-size: 1.2rem;
     font-weight: bold;
     color: #004080;
+    align-self: flex-start; /* Alinea la leyenda al inicio del fieldset */
 }

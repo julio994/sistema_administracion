@@ -1,15 +1,14 @@
-
-
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 60px;
-    background-color: #3d6f76; /* Asegurar que la navbar no sea semitransparente */
+    background-color: #1c2c30; /* Asegurar que la navbar no sea semitransparente */
     z-index: 1000;
     display: flex;
     align-items: center;
+    justify-content: center; /* Centra los elementos dentro de la barra */
     padding: 0 20px;
 }
 
@@ -19,21 +18,54 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    background-color: #3d6f76;
-}
-.nav-link{
-    background-color: #283b48;
-    
+    background-color: #1c2c30;
 }
 
 /* Enlaces de la barra */
 .nav-links {
     display: flex;
+    justify-content: center; /* Centra los enlaces */
     gap: 15px;
     font-size: 18px;
-    padding: 4px 8px; /* Ajuste correcto del tamaño */
-    background: #3d6f76;
+    padding: 4px 8px;
+    background: #1c2c30;
     color: aliceblue;
+    width: 100%; /* Asegúrate de que ocupe el ancho completo de la barra */
+}
+
+.nav-link {
+    background-color: #1c2c30;
+    position: relative;
+    padding-bottom: 4px; /* Deja espacio para la línea */
+}
+
+/* Efecto al pasar el mouse */
+.nav-link:hover, .nav-button:hover {
+    background:  #1c2c30;
+    font-size: 18px;
+    padding: 4px 8px; /* Ajuste correcto del tamaño */
+    gap: 15px;
+    
+}
+
+.nav-link:focus, .nav-link:active, .nav-link.active {
+    border-bottom: 2px solid #02fdfd; /* Línea de color verde aqua */
+}
+
+
+/* Efecto al pasar el mouse */
+.nav-link:hover, .nav-button:hover {
+    background: #1c2c30;
+    font-size: 18px;
+    padding: 4px 8px;
+    gap: 15px;
+    
+}
+
+/* Estilo para cuando un enlace se ha seleccionado */
+.nav-link.selected {
+    border-bottom: 2px solid #02fdfd; /* Línea que aparece al seleccionar */
+    font-weight: bold; /* Opcional: resaltar texto */
 }
 
 /* Formulario de cerrar sesión sin margen */
@@ -45,29 +77,17 @@ form {
 
 /* Botón sin márgenes ni relleno extraño */
 .nav-button {
-    background: #050505;
+    background: #02f716fb;
     border: none;
     cursor: pointer;
     font-size: 14px;
-    padding: 6px 10px; /* Ajuste correcto del tamaño */
-    border-radius: 5px;
-    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color:  #0e0e0e;
     display: inline-block; /* Asegurar que no se comporte como bloque */
 }
 
-/* Efecto al pasar el mouse */
-.nav-link:hover, .nav-button:hover {
-    background:  #283b48;
-    font-size: 18px;
-    padding: 4px 8px; /* Ajuste correcto del tamaño */
-    gap: 15px;
-    border-radius: 10px;
-    
-
-}
-
-
 .main-content {
-    margin-top: 40px; /* Ajusta este valor según la altura de la barra de navegación */
+    margin-top: 60px; /* Ajusta este valor según la altura de la barra de navegación */
     padding: 25px;
 }

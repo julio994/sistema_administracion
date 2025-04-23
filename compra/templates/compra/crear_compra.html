@@ -3,8 +3,7 @@
 {% load static %}
 
 {% block css_extra %}
-
-   
+<link rel="stylesheet" href="{% static 'compra/css/styles.css' %}">
 {% endblock %}
 
 
@@ -14,14 +13,14 @@
             <form method="post">
                 {% csrf_token %}
                 <fieldset>
-                    <legend>Detalles de la Compra</legend>
+                    <legend>Compra</legend>
                     <div>
-                        <label for="id_total">Subtotal:</label>
-                        <span id="total-dinamico">0.00</span> {{ compra_form.total }} </div>
+                        <label for="id_total">Total:</label>
+                        <span id="total-dinamico"></span> {{ compra_form.total }} </div>
                 </fieldset>
 
                 <fieldset>
-                    <legend>Detalles de Insumos</legend>
+                    <legend>Productos</legend>
                     {{ formset.management_form }}
                     <table id="table" class="table">
                         <thead>
@@ -48,7 +47,7 @@
                     </table>
                     <label for="medio_pago">Medio de Pago:</label>
                     {{ compra_form.medio_pago }}
-                    
+
                     <button type="button" id="add-row" class="boton">Agregar Producto</button>
                 </fieldset>
 
@@ -56,109 +55,80 @@
             </form>
 
 
-
 <script>
-    <script>
-        let medidasData = {};
-    
-        // Obtener medidas de forma global
-        fetch('/insumo/obtener_medidas/')
-            .then(response => response.json())
-            .then(data => {
-                medidasData = data;
-            })
-            .catch(error => console.error('Error al obtener medidas:', error));
-    
-        // ----------------------
-        // MUEVE esta función afuera del DOMContentLoaded:
-        function actualizarMedida(row) {
+    document.addEventListener('DOMContentLoaded', function () {
+        const totalSpan = document.getElementById('total-dinamico');
+        const totalField = document.getElementById('id_total');
+        const detallesTable = document.getElementById('detalles-table');
+        const addRowButton = document.getElementById('add-row');
+
+        function actualizarTotal() {
+            let total = 0;
+            const valorFields = detallesTable.querySelectorAll('input[name$="-valor"]');
+            valorFields.forEach(field => {
+                total += parseFloat(field.value) || 0;
+            });
+            totalSpan.textContent = total.toFixed(2);
+            totalField.value = total.toFixed(2);
+        }
+
+        function configurarListenersFila(row) {
             const insumoSelect = row.querySelector('select[name*="insumo"]');
-            const medidaField = row.querySelector('input[name$="-medida"]');
-    
-            if (insumoSelect && medidaField) {
+            const medidaInput = row.querySelector('input[name$="-medida"]');
+            const valorInput = row.querySelector('input[name$="-valor"]');
+
+            if (insumoSelect && medidaInput) {
                 insumoSelect.addEventListener('change', function () {
-                    const insumoId = insumoSelect.value;
-    
+                    const insumoId = this.value;
                     if (insumoId) {
-                        if (medidasData[insumoId]) {
-                            medidaField.value = medidasData[insumoId];
-                        } else {
-                            fetch(`/insumo/obtener_medida/${insumoId}/`)
-                                .then(response => response.json())
-                                .then(data => {
-                                    medidaField.value = data.medida || '';
-                                })
-                                .catch(error => console.error('Error al obtener medida:', error));
-                        }
+                        fetch(`/compra/obtener_medida/${insumoId}/`)
+                            .then(response => response.json())
+                            .then(data => {
+                                medidaInput.value = data.medida || '';
+                            })
+                            .catch(error => console.error('Error al obtener medida:', error));
                     } else {
-                        medidaField.value = '';
+                        medidaInput.value = '';
                     }
                 });
-    
+                // Disparar el evento change inicial para la fila actual
                 insumoSelect.dispatchEvent(new Event('change'));
             }
-        }
-        // ----------------------
-    
-        document.addEventListener('DOMContentLoaded', function () {
-            const totalSpan = document.getElementById('total-dinamico');
-            const totalField = document.getElementById('id_total');
-    
-            function actualizarTotal() {
-                let total = 0;
-                const valorFields = document.querySelectorAll('input[name$="-valor"]');
-                valorFields.forEach(field => {
-                    total += parseFloat(field.value) || 0;
-                });
-                totalSpan.textContent = total.toFixed(2);
-                totalField.value = total.toFixed(2);
+
+            if (valorInput) {
+                valorInput.addEventListener('input', actualizarTotal);
             }
-    
-            // Inicializar solo la fila visible
-            document.querySelectorAll('#detalles-table tbody tr:not(.d-none)').forEach(row => {
-                actualizarMedida(row);
-                const valorField = row.querySelector('input[name$="-valor"]');
-                if (valorField) {
-                    valorField.addEventListener('input', actualizarTotal);
-                }
-            });
-    
-            // Botón para mostrar más filas
-            document.getElementById('add-row').addEventListener('click', function () {
-                const hiddenRows = document.querySelectorAll('.detalle-form-row.d-none');
-                if (hiddenRows.length > 0) {
-                    const row = hiddenRows[0];
-                    row.classList.remove('d-none');
-    
-                    actualizarMedida(row);
-    
-                    const valorField = row.querySelector('input[name$="-valor"]');
-                    if (valorField) {
-                        valorField.addEventListener('input', actualizarTotal);
-                    }
-    
-                    actualizarTotal();
-                } else {
-                    alert('Ya se han agregado todos los campos disponibles.');
-                }
-            });
-    
-            // Eliminar filas (opcional)
-            document.getElementById('detalles-table').addEventListener('click', function (e) {
-                if (e.target && e.target.classList.contains('delete-row')) {
-                    const row = e.target.closest('tr');
-                    row.remove();
-                    actualizarTotal();
-                }
-            });
-    
-            actualizarTotal();
+        }
+
+        // Inicializar listeners para las filas existentes
+        detallesTable.querySelectorAll('tr').forEach(row => {
+            configurarListenersFila(row);
         });
-    </script>
-    
 
+        // Evento para agregar nuevas filas
+        addRowButton.addEventListener('click', function () {
+            const hiddenRow = detallesTable.querySelector('.detalle-form-row.d-none');
+            if (hiddenRow) {
+                hiddenRow.classList.remove('d-none');
+                // Configurar listeners para la nueva fila
+                configurarListenersFila(hiddenRow);
+            } else {
+                alert('Ya se han agregado todos los campos disponibles.');
+            }
+        });
 
+        // Evento para eliminar filas
+        detallesTable.addEventListener('click', function (e) {
+            if (e.target && e.target.classList.contains('delete-row')) {
+                const row = e.target.closest('tr');
+                row.remove();
+                actualizarTotal();
+            }
+        });
 
-    
+        actualizarTotal();
+    });
 </script>
+
+
 {% endblock %}

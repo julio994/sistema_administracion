@@ -17,7 +17,7 @@ class CompraInsumoForm(forms.ModelForm):
         model = CompraInsumo
         fields = ['insumo', 'cantidad', 'valor', 'medida']  # Incluir 'medida' aquí
 
-    medida = forms.CharField(max_length=100, required=False, widget=forms.TextInput(attrs={'readonly': 'readonly'}))
+    medida = forms.CharField(max_length=100, required=False, widget=forms.TextInput()) # Quitamos readonly
 
     class Media:
         js = ('admin/js/jquery.init.js', 'js/compra_detalle.js')  # Script JS para autocompletar
@@ -25,6 +25,7 @@ class CompraInsumoForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'instance' in kwargs and kwargs['instance']:
-            self.fields['medida'].initial = kwargs['instance'].insumo.medida.medida
+            # No es necesario inicializar aquí, lo haremos con JS
+            pass
 
 CompraInsumoFormSet = inlineformset_factory(Compra, CompraInsumo, form=CompraInsumoForm, extra=10)

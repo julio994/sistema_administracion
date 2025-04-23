@@ -1,26 +1,36 @@
-
 {% load custom_filters %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SABADO{% endblock %}</title>
 
     {% load static %}
+    
+    <!-- Bloque para cargar CSS adicional -->
     {% block css_extra %}{% endblock %}
+
+    <!-- Enlace al archivo CSS global -->
     <link rel="stylesheet" href="{% static 'css/global.css' %}">
+
+    <!-- Carga de TailwindCSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body>
+    <!-- Encabezado con la barra de navegación -->
     <header>
         <nav class="navbar">
             <div class="nav-container">
                 <div class="nav-links">
-                    
+                    <!-- Enlaces de navegación -->
                     <a href="{% url 'crear_pedido' %}" class="nav-link">Venta</a>
                     <a href="{% url 'pedidos_activos' %}" class="nav-link">Clientes</a>
                     <a href="{% url 'crear_compra' %}" class="nav-link">Compra</a>
+                    
+                    <!-- Verifica si hay una caja abierta y muestra el enlace adecuado -->
                     {% obtener_id_caja_abierta as caja_abierta_id %}
                     {% if caja_abierta_id %}
                         <a href="{% url 'detalle_caja' caja_abierta_id %}" class="nav-link">Caja</a>
@@ -30,10 +40,11 @@
                 </div>
 
                 <div>
+                    <!-- Opciones de inicio de sesión -->
                     {% if user.is_authenticated %}
                     <form action="{% url 'logout' %}" method="post">
                         {% csrf_token %}
-                        <button type="submit" class="nav-button">Cerrar sesión</button>
+                        <button type="submit" class="nav-button">Cerrar</button>
                     </form>
                     {% else %}
                     <a href="{% url 'login' %}" class="nav-button">Login</a>
@@ -43,22 +54,51 @@
         </nav>
     </header>
 
+    <!-- Contenido principal -->
     <div class="main-content">
-        {% block content %}
-        {% endblock %}
+        {% block content %}{% endblock %}
 
+        <!-- Mostrar mensajes si existen -->
         {% if messages %}
-          <div class="messages p-4">
+        <div class="messages p-4">
             {% for message in messages %}
-              <div class="rounded bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-2">
+            <div class="rounded bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-2">
                 {{ message }}
-              </div>
+            </div>
             {% endfor %}
-          </div>
+        </div>
         {% endif %}
-
-        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>
     </div>
+
+    <!-- Carga de scripts de Bootstrap y jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>
+
+    <!-- Script para marcar el enlace activo en la navegación -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const path = window.location.pathname; // Obtiene la ruta de la página actual
+    
+            navLinks.forEach(link => {
+                // Comprueba si la ruta del enlace coincide con la ruta actual
+                if (link.getAttribute('href') === path) {
+                    link.classList.add('active'); // Marca el enlace como activo
+                }
+    
+                link.addEventListener('click', function(event) {
+                    // Elimina la clase 'active' de todos los enlaces
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // Agrega la clase 'active' al enlace que fue clickeado
+                    this.classList.add('active');
+    
+                    // Si el enlace es un enlace real (<a>), la navegación ocurrirá normalmente.
+                    // Si quieres prevenir la navegación (por ejemplo, para un comportamiento AJAX),
+                    // podrías usar event.preventDefault(); aquí.
+                });
+            });
+        });
+    </script>
 </body>
+
 </html>
