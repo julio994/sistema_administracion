@@ -1,43 +1,42 @@
 {% extends 'base.html' %}
 
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'caja/css/styles.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<h2>Detalle de Caja</h2>
+<h1> Caja</h1>
 
-<p><strong>Estado:</strong> {{ caja.abierta|yesno:"Abierta,Cerrada" }}</p>
-<p><strong>Fecha de Apertura:</strong> {{ caja.fecha_apertura }}</p>
-<p><strong>Fecha de Cierre:</strong> {{ caja.fecha_cierre|default:"-" }}</p>
+<div>
+    <p><strong>Estado:</strong> {{ caja.abierta|yesno:"Abierta,Cerrada" }}</p>
+    <p><strong>Fecha de Apertura:</strong> {{ caja.fecha_apertura }}</p>
+    <p><strong>Fecha de Cierre:</strong> {{ caja.fecha_cierre|default:"-" }}</p>
+</div>
 
-<h3>Resumen de Caja</h3>
-<table border="1">
-    <tr>
-        <th>Medio de Pago</th>
-        {% for base in bases %}
-            <th>{{ base.medio_pago.nombre }}</th>
+
+<table class="tabla-caja">
+    <thead>
+        <tr>
+            <th></th> <th><strong>Base</strong></th>
+            <th><strong>Total Compras</strong></th>
+            <th><strong>Total Pedidos</strong></th>
+            <th><strong>Total Medio</strong></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in resumen %}
+            <tr>
+                <th>{{ item.medio }}</th>
+                <td>${{ item.base }}</td>
+                <td>${{ item.total_compras|default:0 }}</td>
+                <td>${{ item.total_pedidos|default:0 }}</td>
+                <td><strong>${{ item.total_medio|default:0 }}</strong></td>
+            </tr>
         {% endfor %}
-    </tr>
-    <tr>
-        <td><strong>Base</strong></td>
-        {% for base in bases %}
-            <td>${{ base.base }}</td>
-        {% endfor %}
-    </tr>
-    <tr>
-        <td><strong>Total Compras</strong></td>
-        {% for base in bases %}
-            {% with compra=compras_por_medio|dictsort:"medio_pago__nombre"|first %}
-                <td>${{ compra.total|default:0 }}</td>
-            {% endwith %}
-        {% endfor %}
-    </tr>
-    <tr>
-        <td><strong>Total Pedidos</strong></td>
-        {% for base in bases %}
-            {% with pedido=pedidos_por_medio|dictsort:"medio_pago__nombre"|first %}
-                <td>${{ pedido.total|default:0 }}</td>
-            {% endwith %}
-        {% endfor %}
-    </tr>
+    </tbody>
 </table>
 
 <h3>Totales Generales</h3>

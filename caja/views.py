@@ -6,6 +6,8 @@ from .models import Caja, CajaBase
 from compra.models import Compra
 from pedido.models import Pedido
 from medio.models import Medio
+from decimal import Decimal
+
 import logging
 
 logger = logging.getLogger(__name__)
@@ -46,26 +48,48 @@ def abrir_caja(request):
 
     return render(request, 'caja/abrir_caja.html', {'form': form, 'formset': formset})
 
+
 def detalle_caja(request, caja_id):
-    """Vista para ver los datos de la caja antes de cerrarla."""
+    """Vista para ver los datos de la caja antes de cerrarla con resumen detallado."""
     caja = get_object_or_404(Caja, id=caja_id)
+    medios = Medio.objects.all()
     bases = CajaBase.objects.filter(caja=caja)
+    compras = Compra.objects.filter(fecha__gte=caja.fecha_apertura)
+    pedidos = Pedido.objects.filter(order_date__gte=caja.fecha_apertura)
 
     # Sumar todas las bases de la caja
-    total_bases = bases.aggregate(total=Sum('base'))['total'] or 0
+    total_bases = bases.aggregate(total=Sum('base'))['total'] or Decimal(0)
 
     # Obtener la suma de compras por cada medio de pago
-    compras_por_medio = Compra.objects.filter(fecha__gte=caja.fecha_apertura).values('medio_pago__nombre').annotate(total=Sum('total'))
+    compras_por_medio = compras.values('medio_pago__nombre').annotate(total=Sum('total'))
     suma_total_compras_por_medio = sum(item.get('total', 0) for item in compras_por_medio)
 
     # Obtener la suma de pedidos por cada medio de pago
-    pedidos_por_medio = Pedido.objects.filter(order_date__gte=caja.fecha_apertura).values('medio_pago__nombre').annotate(total=Sum('sub_total'))
+    pedidos_por_medio = pedidos.values('medio_pago__nombre').annotate(total=Sum('sub_total'))
     suma_total_pedidos_por_medio = sum(item.get('total', 0) for item in pedidos_por_medio)
 
-    # Calcular totales
+    # Calcular totales generales
     total_compras = suma_total_compras_por_medio
     total_pedidos = suma_total_pedidos_por_medio
     total_general = total_bases + total_pedidos - total_compras
+
+    # Calcular resumen detallado por medio de pago
+    resumen = []
+    for medio in medios:
+        base_obj = bases.filter(medio_pago=medio).first()
+        base = base_obj.base if base_obj else Decimal(0)
+
+        total_compras_medio = compras.filter(medio_pago=medio).aggregate(total=Sum('total'))['total'] or Decimal(0)
+        total_pedidos_medio = pedidos.filter(medio_pago=medio).aggregate(total=Sum('sub_total'))['total'] or Decimal(0)
+        total_medio = base + total_pedidos_medio - total_compras_medio
+
+        resumen.append({
+            'medio': medio.nombre,
+            'base': base,
+            'total_compras': total_compras_medio,
+            'total_pedidos': total_pedidos_medio,
+            'total_medio': total_medio
+        })
 
     # Actualizar los valores en la base de datos si han cambiado
     if (
@@ -87,8 +111,8 @@ def detalle_caja(request, caja_id):
         'bases': bases,
         'compras_por_medio': compras_por_medio,
         'pedidos_por_medio': pedidos_por_medio,
+        'resumen': resumen,
     })
-
 
 def cerrar_caja(request, caja_id):
     """ Vista para cerrar la caja y guardar los datos definitivos. """

@@ -10,6 +10,7 @@ class Caja(models.Model):
     fecha_cierre = models.DateTimeField(null=True, blank=True)
     total_compras = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_pedidos = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    total_medio= models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_general = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     suma_total_compras_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     suma_total_pedidos_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
