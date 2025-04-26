@@ -163,48 +163,49 @@
         <!-- Formset de PedidoArticulo -->
         {{ formset.management_form }}
 
-            <table class="w-full border-collapse text-xs">
-                <thead>
-                    <tr class="titulos-tabla">
-                        <th class="p-1">Artículo</th>
-                        <th class="p-1">Subproducto</th>
-                        <th class="p-1">Valor</th>
-                        <th class="p-1">Cant.</th>
-                        <th class="p-1">Total</th>
-                        
-                    </tr>
-                </thead>
-                <tbody id="tabla-articulos">
-                    {% for form in formset %}
-                    <tr class="border-b detalle-form-row d-none" data-form-index="{{ forloop.counter0 }}">
-                        <td class="p-1 campo_tabla">
-                            {% if form.instance.pk %}
-                                <span class="articulo-nombre text-xs">
-                                    {{ form.instance.articulo.nombre }}
-                                </span>
-                                {{ form.articulo }}
-                            {% else %}
-                                {{ form.articulo }}
-                            {% endif %}
-                            {{ form.id }}
-                        </td>
-                        <td class="p-1 campo_tabla">
-                            {{ form.subproducto }}
-                        </td>
-                        <td class="p-1 campo_tabla">
-                            <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
-                        </td>
-                        <td class="p-1 campo_tabla">
-                            <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:'' }}" class="border p-1 text-xs w-12 cantidad-input">
-                        </td>
-                        <td class="p-1 campo_tabla">
-                            <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
-                        </td>
-                        
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <table class="w-full border-collapse text-xs">
+            <thead>
+                <tr class="titulos-tabla">
+                    <th class="p-1">Artículo</th>
+                    <th class="p-1">Subproducto</th>
+                    <th class="p-1">Valor</th>
+                    <th class="p-1">Cant.</th>
+                    <th class="p-1">Total</th>
+
+                </tr>
+            </thead>
+            <tbody id="tabla-articulos">
+                {% for form in formset %}
+                <tr class="border-b detalle-form-row {% if form.instance.pk %}visible{% else %}d-none{% endif %}" data-form-index="{{ forloop.counter0 }}">
+                    <td class="p-1 campo_tabla">
+                        {% if form.instance.pk %}
+                            <span class="articulo-nombre text-xs">
+                                {{ form.instance.articulo.nombre }}
+                            </span>
+                            {{ form.articulo }}
+                        {% else %}
+                            {{ form.articulo }}
+                        {% endif %}
+                        {{ form.id }}
+                    </td>
+                    <td class="p-1 campo_tabla">
+                        {{ form.subproducto }}
+                    </td>
+                    <td class="p-1 campo_tabla">
+                        <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
+                    </td>
+                    <td class="p-1 campo_tabla">
+                        <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:'' }}" class="border p-1 text-xs w-12 cantidad-input">
+                    </td>
+                    <td class="p-1 campo_tabla">
+                        <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
     
         <button type="submit" name="guardar" class="boton_guardar">Guardar Cambios</button>
         <button type="submit" name="pagar" class="boton_pagar">Pagar Pedido</button>
