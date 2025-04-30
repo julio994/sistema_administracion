@@ -244,6 +244,16 @@
     cursor: pointer;
     font-weight: bold;
 }
+.btn-toggle-productoadicionales {
+    background-color: #64a7ac;
+    color: rgb(3, 3, 3);
+    padding: 6px 12px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
 
 .lista-subproductos {
     list-style: none;

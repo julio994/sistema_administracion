@@ -113,15 +113,13 @@
                             {% endif %}
                             
                             {% if articulo.adicional %}
-                                <button type="button" class="btn-toggle-productoadicionales" onclick="toggleLista(this)">
+                                <button type="button" class="btn-toggle-productoadicionales" onclick="event.stopPropagation(); toggleLista(this);">
                                     Productoadicionales
                                 </button>
-                                <ul class="lista-productoadicionales hidden">
+                                <ul class="lista-productoadicionales hidden" data-id-articulo="{{ articulo.id }}">
                                     {% for producto_adicional in articulo.adicional.producto_adicional.all %}
                                         <li class="lista"
-                                            onclick="agregarAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')"
-                                            data-id="{{ producto_adicional.id }}"
-                                            data-precio="{{ producto_adicional.precio }}">
+                                            onclick="agregarFilaDesdeListaAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')">
                                             {{ producto_adicional.nombre }}
                                         </li>
                                     {% endfor %}
@@ -451,48 +449,65 @@
     function toggleLista(button) {
         const lista = button.nextElementSibling;
         lista.classList.toggle('hidden');
-        button.textContent = lista.classList.contains('hidden') ? 'Complemento' : 'Ocultar';
+        const listaEsComplemento = lista.classList.contains('lista-subproductos');
+        button.textContent = lista.classList.contains('hidden') ?
+            (listaEsComplemento ? 'Complemento' : 'Productoadicionales') :
+            'Ocultar';
     }
-
-    function agregarAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
-        let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
-        let filaDisponible = null;
-        let adicionalEncontrado = false;
     
-        for (let fila of filas) {
-            if (fila.classList.contains('visible')) {
-                let inputArticulo = fila.querySelector("[name$='-articulo']");
-                let inputAdicional = fila.querySelector("[name$='-adicional']");
-                let inputCantidad = fila.querySelector("[name$='-cantidad']");
-                let valorInput = fila.querySelector("[name$='-valor']");
-                let totalInput = fila.querySelector("[name$='-total']");
+    function agregarFilaDesdeListaAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
+        let filasVisibles = document.querySelectorAll("#tabla-articulos tr.detalle-form-row.visible");
+        let filaAdicionalEncontrada = null;
     
-                if (inputArticulo.value == articuloId && inputAdicional.value == adicionalId) {
-                    let cantidadActual = parseInt(inputCantidad.value) || 0;
-                    inputCantidad.value = cantidadActual + 1;
-                    valorInput.value = parseFloat(adicionalPrecio); // Usa el precio del adicional
-                    totalInput.value = (parseFloat(valorInput.value) * parseInt(inputCantidad.value)).toFixed(2);
-                    calcularSubtotal();
-                    adicionalEncontrado = true;
-                    return;
-                }
-            }
-            if (!fila.classList.contains('visible') && !filaDisponible) {
-                filaDisponible = fila;
+        // Buscar si ya existe una fila VISIBLE con el MISMO artículo Y el MISMO adicional
+        for (let fila of filasVisibles) {
+            let inputArticulo = fila.querySelector("[name$='-articulo']");
+            let inputAdicional = fila.querySelector("[name$='-adicional']");
+            let inputCantidad = fila.querySelector("[name$='-cantidad']");
+            let valorInput = fila.querySelector("[name$='-valor']");
+            let totalInput = fila.querySelector("[name$='-total']");
+    
+            // Solo considerar filas que YA TIENEN un adicional
+            if (inputArticulo.value == articuloId && inputAdicional.value == adicionalId && inputAdicional.value !== '') {
+                let cantidadActual = parseInt(inputCantidad.value) || 0;
+                inputCantidad.value = cantidadActual + 1;
+                const tarjetaArticulo = document.querySelector(`.flip-card-front[data-id="${articuloId}"]`);
+                const precioBaseArticulo = parseFloat(tarjetaArticulo?.dataset?.precio) || 0;
+                const valorUnitario = precioBaseArticulo + parseFloat(adicionalPrecio);
+                valorInput.value = valorUnitario.toFixed(2);
+                totalInput.value = (valorUnitario * parseInt(inputCantidad.value)).toFixed(2);
+                calcularSubtotal();
+                filaAdicionalEncontrada = fila;
+                break;
             }
         }
     
-        // Si no se encontró el adicional en una fila visible, usa la primera fila oculta disponible
-        if (!adicionalEncontrado && filaDisponible) {
-            filaDisponible.classList.remove('d-none');
-            filaDisponible.classList.add('visible');
-            llenarFilaAdicional(filaDisponible, articuloId, adicionalId, adicionalNombre, adicionalPrecio);
-        } else if (!adicionalEncontrado && !filaDisponible) {
-            alert("No hay más espacio en la tabla para agregar el producto adicional.");
+        // Si NO se encontró una fila con el MISMO artículo Y adicional, crear una nueva
+        if (!filaAdicionalEncontrada) {
+            let filasOcultas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row.d-none");
+            let filaDisponible = filasOcultas[0];
+    
+            if (filaDisponible) {
+                filaDisponible.classList.remove('d-none');
+                filaDisponible.classList.add('visible');
+                llenarFilaAdicionalTabla(filaDisponible, articuloId, adicionalId, adicionalNombre, adicionalPrecio);
+            } else {
+                alert("No hay más espacio en la tabla para agregar el producto adicional.");
+            }
+        }
+    
+        // Ocultar la lista después de seleccionar un adicional
+        const listaAdicionales = document.querySelector(`.flip-card-back [data-id-articulo="${articuloId}"] .lista-productoadicionales`);
+        if (listaAdicionales && !listaAdicionales.classList.contains('hidden')) {
+            listaAdicionales.classList.add('hidden');
+            const botonToggle = listaAdicionales.previousElementSibling;
+            if (botonToggle && botonToggle.classList.contains('btn-toggle-productoadicionales')) {
+                botonToggle.textContent = 'Productoadicionales';
+            }
         }
     }
     
-    function llenarFilaAdicional(fila, articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
+    function llenarFilaAdicionalTabla(fila, articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
         let inputArticulo = fila.querySelector("[name$='-articulo']");
         let inputAdicional = fila.querySelector("[name$='-adicional']");
         let valorInput = fila.querySelector("[name$='-valor']");
@@ -505,18 +520,23 @@
     
         if (optionEncontradaArticulo) {
             inputArticulo.value = articuloId;
-        }
+            const tarjetaArticulo = document.querySelector(`.flip-card-front[data-id="${articuloId}"]`);
+            const precioBaseArticulo = parseFloat(tarjetaArticulo?.dataset?.precio) || 0;
     
-        if (optionEncontradaAdicional) {
-            inputAdicional.value = adicionalId;
+            if (optionEncontradaAdicional) {
+                inputAdicional.value = adicionalId;
+                cantidadInput.value = 1;
+                const valorUnitario = precioBaseArticulo + parseFloat(adicionalPrecio);
+                valorInput.value = valorUnitario.toFixed(2);
+                totalInput.value = valorUnitario.toFixed(2);
+                calcularTotal(fila);
+            } else {
+                console.error(`No se encontró la opción del adicional con ID: ${adicionalId}`);
+            }
+        } else {
+            console.error(`No se encontró la opción del artículo con ID: ${articuloId}`);
         }
-    
-        cantidadInput.value = 1;
-        valorInput.value = parseFloat(adicionalPrecio);
-        totalInput.value = parseFloat(adicionalPrecio);
-        calcularTotal(fila);
     }
-
     
 </script>
 
