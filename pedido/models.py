@@ -4,6 +4,8 @@ from articulo.models import Articulo
 from complemento.models import Subproducto
 from medio.models import Medio
 from cliente.models import Cliente
+from adicional.models import Adicional, ProductoAdicional
+
 
 class Pedido(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -22,11 +24,11 @@ class Pedido(models.Model):
 
     def __str__(self):
         return f"Pedido {self.id} by {self.user}"
-
 class PedidoArticulo(models.Model):
     pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name="articulos")
     articulo = models.ForeignKey(Articulo, on_delete=models.PROTECT)
     subproducto = models.ForeignKey(Subproducto, on_delete=models.SET_NULL, null=True, blank=True)
+    productoadicional = models.ForeignKey(ProductoAdicional, on_delete=models.SET_NULL, null=True, blank=True)
     valor = models.IntegerField(null=True, blank=True)
     cantidad = models.IntegerField(null=True, blank=True)
     total = models.IntegerField(null=True, blank=True)
@@ -35,22 +37,15 @@ class PedidoArticulo(models.Model):
         if self.valor and self.cantidad:
             self.total = self.valor * self.cantidad
         super().save(*args, **kwargs)
-        self.pedido.update_subtotal() # Usar update_subtotal
-
+        self.pedido.update_subtotal()
 
         if hasattr(self.articulo, 'receta'):
             receta = self.articulo.receta
             for detalle in receta.detalles.all():
                 insumo = detalle.insumo
-                # Incrementar cantidad_venta por la cantidad de insumo necesaria multiplicada por la cantidad de artículos vendidos
                 cantidad_total_vendida = detalle.cantidad * self.cantidad
                 insumo.cantidad_venta = (insumo.cantidad_venta or 0) + cantidad_total_vendida
                 insumo.save()
 
-
-
-
-
-
- #   def __str__(self):
- #       return f"{self.pedido} - {self.articulo}"
+    def __str__(self):
+        return f"{self.pedido} - {self.articulo}"

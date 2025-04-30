@@ -1,6 +1,5 @@
- 
 from django import forms
-from .models import Pedido, PedidoArticulo, Cliente, Subproducto, Medio, Articulo
+from .models import Pedido, PedidoArticulo, Cliente, Subproducto, Medio, Articulo, ProductoAdicional
 from django.contrib.auth.models import User
 from django.forms import inlineformset_factory
 
@@ -40,10 +39,17 @@ class PedidoArticuloForm(forms.ModelForm):
         required=False,
         empty_label='',  # Agrega empty_label=None aquí
     )
+    adicional = forms.ModelChoiceField(  # Nuevo campo para Adicional
+        queryset=ProductoAdicional.objects.all(),
+        widget=forms.Select(attrs={"class": "border p-1 text-xs w-full"}),
+        required=False,
+        empty_label='',
+        label='Adicional'
+    )
 
     class Meta:
         model = PedidoArticulo
-        fields = ['pedido', 'articulo', 'subproducto', 'valor', 'cantidad', 'total']
+        fields = ['pedido', 'articulo', 'subproducto', 'adicional', 'valor', 'cantidad', 'total']  # Agrega 'adicional' aquí
         widgets = {
             'pedido': forms.HiddenInput(),
         }

@@ -67,6 +67,19 @@
             </select>
         </div>
 
+        <!-- CAMPO ADICIONAL INSERTADO AQUÍ -->
+        <div class="form-group">
+            <label for="id_adicional">Adicional:</label>
+            <select name="adicional" id="id_adicional">
+                <option value="">-- Selecciona un adicional --</option>
+                {% for adicional in form.fields.adicional.queryset %}
+                    <option value="{{ adicional.pk }}" {% if form.adicional.value == adicional.pk %}selected{% endif %}>
+                        {{ adicional }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
         <button type="submit" class="btn-submit">Guardar</button>
     </form>
 </div>

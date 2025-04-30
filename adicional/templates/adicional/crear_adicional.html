@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Crear Adicional con Productos Adicionales</h1>
+<form method="post">
+    {% csrf_token %}
+
+    <fieldset>
+        <legend>ADICIONAL</legend>
+        {{ adicional_form.as_p }}
+    </fieldset>
+
+    <fieldset>
+        <legend>PRODUCTOS ADICIONALES</legend>
+        {{ ProductoAdicional_formset.management_form }}
+
+        <table id="productos-adicionales-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for form in ProductoAdicional_formset %}
+                <tr class="producto-adicional-form">
+                    <td>{{ form.nombre }}</td>
+                    <td>{{ form.precio }}</td>
+                    <td>
+                        {% if form.instance.pk %}
+                            {{ form.DELETE }} Eliminar
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <button type="button" id="add-producto-adicional">Añadir Producto Adicional</button>
+    </fieldset>
+
+    <button type="submit">Guardar Adicional</button>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tableBody = document.querySelector('#productos-adicionales-table tbody');
+    const totalForms = document.getElementById('id_form-TOTAL_FORMS');
+    const emptyRow = tableBody.querySelector('.producto-adicional-form').cloneNode(true);
+
+    // Limpiar valores de la fila clonada
+    emptyRow.querySelectorAll('input[type="text"], input[type="number"]').forEach(input => input.value = "");
+
+    document.getElementById('add-producto-adicional').addEventListener('click', function () {
+        let formCount = Number(totalForms.value);
+        let newRow = emptyRow.cloneNode(true);
+
+        // Reemplazar los índices en los nombres e IDs
+        newRow.innerHTML = newRow.innerHTML.replace(/-\d+-/g, `-${formCount}-`);
+        tableBody.appendChild(newRow);
+
+        totalForms.value = formCount + 1;  // Incrementar el total de formularios
+    });
+});
+</script>
+{% endblock %}

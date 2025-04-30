@@ -4,6 +4,7 @@ from .models import Pedido, PedidoArticulo
 from .forms import PedidoForm, PedidoArticuloForm
 from categoria_producto.models import Categoria_producto
 from cliente.models import Cliente
+from adicional.models import Adicional
 from django.forms import inlineformset_factory
 from django.http import JsonResponse
 from articulo.models import Articulo
@@ -34,7 +35,6 @@ PedidoArticuloFormSet = inlineformset_factory(
     can_delete=True,
     validate_min=0
 )
-
 class CrearPedidoView(LoginRequiredMixin, CreateView):
     model = Pedido
     form_class = PedidoForm
@@ -139,7 +139,6 @@ def editar_pedido(request, pk):
         'clientes_con_pedido_activo': clientes_con_pedido_activo,  # 👈 clave
     }
     return render(request, 'pedido/crear_pedido.html', context)
-
 def pedidos_activos(request):
     clientes = Cliente.objects.all()
     pedidos = Pedido.objects.filter(is_active=True)
@@ -184,119 +183,3 @@ class TotalPorMedioPagoView(ListView):
             .annotate(total=Sum("sub_total"))
             .order_by("medio_pago__nombre")
         )
-"""
-    
-PedidoArticuloFormSet = inlineformset_factory(
-    Pedido, 
-    PedidoArticulo, 
-    form=PedidoArticuloForm,
-    extra=8,
-    max_num=None,
-    can_delete=True,
-    validate_min=0  # Cambiar validate_min a 0
-)
-
-
-class CreatePedidoView(LoginRequiredMixin, CreateView):
-    model = Pedido
-    form_class = PedidoForm
-    template_name = "pedido/crear_pedido.html"
-    success_url = reverse_lazy("lista_pedidos")
-
-    def get(self, request, *args, **kwargs):
-        form = PedidoForm(initial={"user": request.user})
-        formset = PedidoArticuloFormSet()
-        categorias = Categoria_producto.objects.all()
-        clientes = Cliente.objects.all()
-
-        categoria_id = request.GET.get("categoria", None)
-        if categoria_id:
-            categoria = get_object_or_404(Categoria_producto, id=categoria_id)
-            articulos = Articulo.objects.filter(categoria_producto=categoria)
-        else:
-            articulos = Articulo.objects.all()
-
-        return render(
-            request, self.template_name,
-            {
-                "form": form,
-                "formset": formset,
-                "categorias": categorias,
-                "articulos": articulos,
-                "clientes": clientes,
-                "categoria_seleccionada": categoria_id,
-            }
-        )
-
-    def post(self, request, *args, **kwargs):
-        form = PedidoForm(request.POST)
-        formset = PedidoArticuloFormSet(request.POST)
-
-        if form.is_valid() and formset.is_valid():
-            pedido = form.save(commit=False)
-
-            if "pagar" in request.POST:
-                pedido.is_active = False  # Marcar como pagado/finalizado
-            else:
-                pedido.is_active = True  # Mantener activo (crear)
-
-            pedido.save()
-            formset.instance = pedido
-            formset.save()
-            pedido.update_subtotal()
-
-            if "crear" in request.POST:
-                return redirect("pedidos_activos")  # Reemplaza con tu URL
-            return redirect(self.success_url)
-
-        categorias = Categoria_producto.objects.all()
-        clientes = Cliente.objects.all()
-        articulos = Articulo.objects.all()
-
-        return render(
-            request, self.template_name,
-            {
-                "form": form,
-                "formset": formset,
-                "categorias": categorias,
-                "articulos": articulos,
-                "clientes": clientes,
-            }
-        )
-    
-
-def editar_pedido(request, pk):
-    pedido = get_object_or_404(Pedido, pk=pk)
-    PedidoArticuloFormSet = inlineformset_factory(
-        Pedido,
-        PedidoArticulo,
-        form=PedidoArticuloForm,
-        extra=10,
-        can_delete=True,
-        validate_min=0
-    )
-    if request.method == 'POST':
-        form = PedidoForm(request.POST, instance=pedido)
-        formset = PedidoArticuloFormSet(request.POST, instance=pedido)
-        if form.is_valid() and formset.is_valid():
-            pedido = form.save()
-            formset.save()
-            pedido.update_subtotal()
-            return redirect('pedidos_activos')  # Redirigir a la lista de pedidos o donde desees
-    else:
-        form = PedidoForm(instance=pedido)
-        formset = PedidoArticuloFormSet(instance=pedido)
-
-    categorias = Categoria_producto.objects.all()
-    clientes = Cliente.objects.all()
-    articulos = Articulo.objects.all()
-
-    return render(request, 'pedido/crear_pedido.html', {  # Reutilizamos el template de crear
-        'form': form,
-        'formset': formset,
-        'pedido_id': pk,  # Para identificar que es una edición
-        'categorias': categorias,
-        'articulos': articulos,
-        'clientes': clientes,
-    })
-"""

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Lista de Adicionales</h2>
+    <a href="{% url 'crear_adicional' %}" class="btn btn-primary mb-3">Agregar Adicional</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nombre del Adicional</th>
+                <th>Productos Adicionales</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for adicional in adicionales %}
+            <tr>
+                <td>{{ adicional.nombre }}</td>
+                <td>
+                    <ul>
+                        {% for producto_adicional in adicional.producto_adicional.all %}
+                        <li>{{ producto_adicional.nombre }} - ${{ producto_adicional.precio|default_if_none:"0" }}</li>
+                        {% empty %}
+                        <li>No tiene productos adicionales</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No hay adicionales registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -87,25 +87,47 @@
         
                         <div class="flip-card-back">
                             <h3 class="titulo-back">{{ articulo.nombre }}</h3>
-        
+                        
                             {% if articulo.complemento and articulo.complemento.subproductos.all %}
                                 <button type="button" class="btn-toggle-subproductos" onclick="toggleLista(this)">
                                     Complemento
                                 </button>
-                                
                                 <ul class="lista-subproductos hidden">
                                     {% for subproducto in articulo.complemento.subproductos.all %}
                                         <li class="lista"
                                             onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
                                             data-id="{{ subproducto.id }}"
                                             data-precio="{{ subproducto.precio }}">
-                                            {{ subproducto.nombre }} 
+                                            {{ subproducto.nombre }}
                                         </li>
                                     {% endfor %}
                                 </ul>
-                            {% else %}
-                                <p class="precio-unico">Precio: ${{ articulo.precio }}</p>
                             {% endif %}
+                        
+                            {% if not articulo.complemento or not articulo.complemento.subproductos.all and not articulo.adicional %}
+                                <p class="precio-unico">Precio: ${{ articulo.precio }}</p>
+                            {% elif not articulo.complemento or not articulo.complemento.subproductos.all and articulo.adicional %}
+                                <p class="precio-unico">Precio base: ${{ articulo.precio }}</p>
+                            {% elif articulo.complemento and articulo.complemento.subproductos.all and not articulo.adicional %}
+                                <p class="precio-unico">Precio base: ${{ articulo.precio }}</p>
+                            {% endif %}
+                            
+                            {% if articulo.adicional %}
+                                <button type="button" class="btn-toggle-productoadicionales" onclick="toggleLista(this)">
+                                    Productoadicionales
+                                </button>
+                                <ul class="lista-productoadicionales hidden">
+                                    {% for producto_adicional in articulo.adicional.producto_adicional.all %}
+                                        <li class="lista"
+                                            onclick="agregarAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')"
+                                            data-id="{{ producto_adicional.id }}"
+                                            data-precio="{{ producto_adicional.precio }}">
+                                            {{ producto_adicional.nombre }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
                         </div>
                     </div>
                 </div>
@@ -168,10 +190,9 @@
                 <tr class="titulos-tabla">
                     <th class="p-1">Artículo</th>
                     <th class="p-1">Subproducto</th>
-                    <th class="p-1">Valor</th>
+                    <th class="p-1">Adicional</th>  <th class="p-1">Valor</th>
                     <th class="p-1">Cant.</th>
                     <th class="p-1">Total</th>
-
                 </tr>
             </thead>
             <tbody id="tabla-articulos">
@@ -192,6 +213,9 @@
                         {{ form.subproducto }}
                     </td>
                     <td class="p-1 campo_tabla">
+                        {{ form.adicional }}
+                    </td>
+                    <td class="p-1 campo_tabla">
                         <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
                     </td>
                     <td class="p-1 campo_tabla">
@@ -200,8 +224,12 @@
                     <td class="p-1 campo_tabla">
                         <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
                     </td>
-
+                    
+                    
+                    
                 </tr>
+               
+              
                 {% endfor %}
             </tbody>
         </table>
@@ -425,6 +453,71 @@
         lista.classList.toggle('hidden');
         button.textContent = lista.classList.contains('hidden') ? 'Complemento' : 'Ocultar';
     }
+
+    function agregarAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
+        let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
+        let filaDisponible = null;
+        let adicionalEncontrado = false;
+    
+        for (let fila of filas) {
+            if (fila.classList.contains('visible')) {
+                let inputArticulo = fila.querySelector("[name$='-articulo']");
+                let inputAdicional = fila.querySelector("[name$='-adicional']");
+                let inputCantidad = fila.querySelector("[name$='-cantidad']");
+                let valorInput = fila.querySelector("[name$='-valor']");
+                let totalInput = fila.querySelector("[name$='-total']");
+    
+                if (inputArticulo.value == articuloId && inputAdicional.value == adicionalId) {
+                    let cantidadActual = parseInt(inputCantidad.value) || 0;
+                    inputCantidad.value = cantidadActual + 1;
+                    valorInput.value = parseFloat(adicionalPrecio); // Usa el precio del adicional
+                    totalInput.value = (parseFloat(valorInput.value) * parseInt(inputCantidad.value)).toFixed(2);
+                    calcularSubtotal();
+                    adicionalEncontrado = true;
+                    return;
+                }
+            }
+            if (!fila.classList.contains('visible') && !filaDisponible) {
+                filaDisponible = fila;
+            }
+        }
+    
+        // Si no se encontró el adicional en una fila visible, usa la primera fila oculta disponible
+        if (!adicionalEncontrado && filaDisponible) {
+            filaDisponible.classList.remove('d-none');
+            filaDisponible.classList.add('visible');
+            llenarFilaAdicional(filaDisponible, articuloId, adicionalId, adicionalNombre, adicionalPrecio);
+        } else if (!adicionalEncontrado && !filaDisponible) {
+            alert("No hay más espacio en la tabla para agregar el producto adicional.");
+        }
+    }
+    
+    function llenarFilaAdicional(fila, articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
+        let inputArticulo = fila.querySelector("[name$='-articulo']");
+        let inputAdicional = fila.querySelector("[name$='-adicional']");
+        let valorInput = fila.querySelector("[name$='-valor']");
+        let cantidadInput = fila.querySelector("[name$='-cantidad']");
+        let totalInput = fila.querySelector("[name$='-total']");
+        let optionsArticulo = Array.from(inputArticulo.options);
+        let optionEncontradaArticulo = optionsArticulo.find(option => option.value == articuloId);
+        let optionsAdicional = Array.from(inputAdicional.options);
+        let optionEncontradaAdicional = optionsAdicional.find(option => option.value == adicionalId);
+    
+        if (optionEncontradaArticulo) {
+            inputArticulo.value = articuloId;
+        }
+    
+        if (optionEncontradaAdicional) {
+            inputAdicional.value = adicionalId;
+        }
+    
+        cantidadInput.value = 1;
+        valorInput.value = parseFloat(adicionalPrecio);
+        totalInput.value = parseFloat(adicionalPrecio);
+        calcularTotal(fila);
+    }
+
+    
 </script>
 
 

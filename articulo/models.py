@@ -1,5 +1,6 @@
 from django.db import models
 from complemento.models import Complemento, Subproducto
+from adicional.models import Adicional, ProductoAdicional
 from categoria_producto.models import Categoria_producto
 
 class Articulo(models.Model):
@@ -10,6 +11,7 @@ class Articulo(models.Model):
     disponibilidad = models.BooleanField(default=True)
     foto = models.ImageField(upload_to='articulos/', null=True, blank=True)
     complemento = models.ForeignKey(Complemento, on_delete=models.CASCADE, related_name="articulos", null=True, blank=True)
+    adicional = models.ForeignKey(Adicional, on_delete=models.CASCADE, related_name="adicional", null=True, blank=True)
 
 
     def __str__(self):
