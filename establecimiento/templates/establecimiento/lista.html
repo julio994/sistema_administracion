@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Establecimientos</title>
+</head>
+<body>
+    <h1>Establecimientos Registrados</h1>
+    <ul>
+        {% for est in establecimientos %}
+            <li><strong>{{ est.id }}</strong> - {{ est.nombre }} ({{ est.telefono }})</li>
+        {% empty %}
+            <li>No hay establecimientos registrados.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'crear_establecimiento' %}">Agregar nuevo establecimiento</a>
+</body>
+</html>
