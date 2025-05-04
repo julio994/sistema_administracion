@@ -1,61 +1,60 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'caja/css/styles.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container mt-4">
-    <h2>Cerrar Caja</h2>
-    <form method="post">
+
+<h1> Cierre de Caja</h1>
+
+<div>
+    <p><strong>Estado:</strong> {{ caja.abierta|yesno:"Abierta,Cerrada" }}</p>
+    <p><strong>Fecha de Apertura:</strong> {{ caja.fecha_apertura }}</p>
+    <p><strong>Fecha de Cierre:</strong> {{ caja.fecha_cierre|default:"-" }}</p>
+</div>
+
+<table class="tabla-caja">
+    <thead>
+        <tr>
+            <th>Medio de Pago</th>
+            <th><strong>Base</strong></th>
+            <th><strong>Total Compras</strong></th>
+            <th><strong>Total Pedidos</strong></th>
+            <th><strong>Total Gastos</strong></th>
+            <th><strong>Total Medio</strong></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in totales_medio_pago %}
+        <tr>
+            <td>{{ item.medio.nombre }}</td>
+            <td>${{ item.base }}</td>
+            <td>${{ item.total_compras }}</td>
+            <td>${{ item.total_pedidos }}</td>
+            <td>${{ item.total_gastos }}</td>
+            <td><strong>${{ item.total_medio }}</strong></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div>
+    <h3 class="mt-4">Resumen General</h3>
+    <p><strong>Total Compras:</strong> ${{ caja.total_compras }}</p>
+    <p><strong>Total Pedidos:</strong> ${{ caja.total_pedidos }}</p>
+    <p><strong>Total Gastos:</strong> ${{ caja.total_gastos }}</p>
+    <p><strong>Total General:</strong> ${{ caja.total_general }}</p>
+</div>
+
+<div class="text-center mt-4">
+    <a href="{% url 'detalle_caja' caja.id %}" class="btn btn-secondary">Volver</a>
+    <form method="post" class="d-inline">
         {% csrf_token %}
-        
-        <div class="card p-3 mb-4">
-            <h4>Información General</h4>
-            <label><strong>Fecha de Apertura:</strong></label>
-            <input type="text" name="fecha_apertura" class="form-control" value="{{ caja.fecha_apertura }}" readonly>
-            
-            <label><strong>Estado:</strong></label>
-            <input type="text" name="estado" class="form-control" value="{% if caja.abierta %}Activa{% else %}Cerrada{% endif %}" readonly>
-            
-            <label><strong>Total General:</strong></label>
-            <input type="text" name="total_general" class="form-control" value="{{ caja.total_general }}" readonly>
-        </div>
-
-        <div class="card p-3 mb-4">
-            <h4>Totales por Medio de Pago</h4>
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>Medio de Pago</th>
-                        <th>Total Compras</th>
-                        <th>Total Pedidos</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for compra in compras_por_medio %}
-                    <tr>
-                        <td>{{ compra.medio_pago__nombre }}</td>
-                        <td>${{ compra.total|default:0 }}</td>
-                        <td>-</td>
-                    </tr>
-                    {% endfor %}
-                    {% for pedido in pedidos_por_medio %}
-                    <tr>
-                        <td>{{ pedido.medio_pago__nombre }}</td>
-                        <td>-</td>
-                        <td>${{ pedido.total|default:0 }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-
-        <div class="card p-3 mb-4">
-            <h4>Totales Generales</h4>
-            <p><strong>Total Compras:</strong> ${{ caja.total_compras }}</p>
-            <p><strong>Total Pedidos:</strong> ${{ caja.total_pedidos }}</p>
-        
-            <p><strong>Total General:</strong> ${{ caja.total_general }}</p>
-        </div>
-
+        {{ form.as_p }}
         <button type="submit" class="btn btn-danger">Cerrar Caja</button>
     </form>
 </div>
+
 {% endblock %}

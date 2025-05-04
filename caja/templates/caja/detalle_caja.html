@@ -16,12 +16,12 @@
     <p><strong>Fecha de Cierre:</strong> {{ caja.fecha_cierre|default:"-" }}</p>
 </div>
 
-
 <table class="tabla-caja">
     <thead>
         <tr>
             <th></th> <th><strong>Base</strong></th>
             <th><strong>Total Compras</strong></th>
+            <th><strong>Total Gastado</strong></th>
             <th><strong>Total Pedidos</strong></th>
             <th><strong>Total Medio</strong></th>
         </tr>
@@ -32,6 +32,7 @@
                 <th>{{ item.medio }}</th>
                 <td>${{ item.base }}</td>
                 <td>${{ item.total_compras|default:0 }}</td>
+                <td>${{ item.total_gastos|default:0 }}</td>
                 <td>${{ item.total_pedidos|default:0 }}</td>
                 <td><strong>${{ item.total_medio|default:0 }}</strong></td>
             </tr>
@@ -39,10 +40,9 @@
     </tbody>
 </table>
 
-<h3>Totales Generales</h3>
-<p><strong>Total Compras:</strong> ${{ caja.total_compras }}</p>
-<p><strong>Total Pedidos:</strong> ${{ caja.total_pedidos }}</p>
-<p><strong>Total General:</strong> ${{ caja.total_general }}</p>
+
+
+
 
 <div class="text-center mt-4">
     <a href="{% url 'cerrar_caja' caja.id %}" class="btn btn-danger">Cerrar Caja</a>

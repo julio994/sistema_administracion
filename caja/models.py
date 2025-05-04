@@ -4,16 +4,17 @@ from django.core.exceptions import ValidationError
 from medio.models import Medio
 from compra.models import Compra
 from pedido.models import Pedido
+from gasto.models import Gasto 
+
 class Caja(models.Model):
     abierta = models.BooleanField(default=False)  # Inicia desactivada
     fecha_apertura = models.DateTimeField(auto_now_add=True)
     fecha_cierre = models.DateTimeField(null=True, blank=True)
     total_compras = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    total_gastos = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_pedidos = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_medio= models.DecimalField(max_digits=10, decimal_places=2, default=0)
     total_general = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    suma_total_compras_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    suma_total_pedidos_por_medio = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     def save(self, *args, **kwargs):
         if self.abierta:
@@ -45,22 +46,26 @@ class Caja(models.Model):
 
     def calcular_totales(self):
         """
-        Calcula los totales de compras y pedidos por medio de pago y el total general.
+        Calcula los totales de compras, pedidos y gastos por medio de pago y el total general.
         """
+        # Compras
         compras = Compra.objects.filter(caja=self).values('medio_pago').annotate(total=models.Sum('total'))
-        pedidos = Pedido.objects.filter(caja=self).values('medio_pago').annotate(total=models.Sum('sub_total'))
-
         total_compras = sum(item['total'] for item in compras if item['total'])
+        
+        # Pedidos
+        pedidos = Pedido.objects.filter(caja=self).values('medio_pago').annotate(total=models.Sum('sub_total'))
         total_pedidos = sum(item['total'] for item in pedidos if item['total'])
 
-        suma_total_compras_por_medio = sum(compra['total'] for compra in compras if compra['total'])
-        suma_total_pedidos_por_medio = sum(pedido['total'] for pedido in pedidos if pedido['total'])
+        # Gastos desde la apertura de la caja
+        gastos = Gasto.objects.filter(fecha__gte=self.fecha_apertura).values('medio_pago').annotate(total=models.Sum('valor'))
+        total_gastos = sum(item['total'] for item in gastos if item['total'])
+        
 
+        # Actualización de campos
         self.total_compras = total_compras
         self.total_pedidos = total_pedidos
-        self.total_general = total_pedidos - total_compras
-        self.suma_total_compras_por_medio = suma_total_compras_por_medio
-        self.suma_total_pedidos_por_medio = suma_total_pedidos_por_medio
+        self.total_gastos = total_gastos
+        self.total_general = total_pedidos - total_compras - total_gastos  # Considera también los gastos
         self.save()
 
     def __str__(self):
