@@ -59,7 +59,8 @@ INSTALLED_APPS = [
     'categoria_insumo',
     'categoria_producto',
     'receta',
-    'adicional'
+    'adicional',
+    'gasto'
 ]
 
 MIDDLEWARE = [

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Categorías de Gasto</h2>
+    <a href="{% url 'crear_categoria_gasto' %}" class="btn btn-success mb-3">Nueva Categoría</a>
+    <ul class="list-group">
+        {% for categoria in categorias %}
+            <li class="list-group-item">
+                <strong>{{ categoria.nombre }}</strong><br>
+                {{ categoria.descripcion }}
+            </li>
+        {% empty %}
+            <li class="list-group-item">No hay categorías registradas.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

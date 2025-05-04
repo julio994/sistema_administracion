@@ -8,7 +8,7 @@ class Compra(models.Model):
     medio_pago = models.ForeignKey(Medio, on_delete=models.CASCADE)
 
     def __str__(self):
-        return f'Compra {self.id} - {self.fecha}'
+        return self.nombre
 
 class CompraInsumo(models.Model):
     compra = models.ForeignKey(Compra, on_delete=models.CASCADE, related_name="compra_insumos")
@@ -18,4 +18,4 @@ class CompraInsumo(models.Model):
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     
     def __str__(self):
-        return f'{self.insumo.nombre} - {self.cantidad}'
+        return f'Gasto #{self.id} - {self.nombre} ({self.fecha.strftime("%Y-%m-%d")})'
