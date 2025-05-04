@@ -18,4 +18,4 @@ class CompraInsumo(models.Model):
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     
     def __str__(self):
-        return f'Gasto #{self.id} - {self.nombre} ({self.fecha.strftime("%Y-%m-%d")})'
+        return f'{self.insumo.nombre} - {self.cantidad}'

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Total de Gastos por Medio de Pago</h2>
+
+<table class="w-full border-collapse border border-gray-300">
+    <thead>
+        <tr class="bg-gray-800 text-white">
+            <th class="p-2 border">Medio de Pago</th>
+            <th class="p-2 border">Total Gastado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for gasto in gastos_por_medio %}
+        <tr class="border border-gray-300">
+            <td class="p-2 border">{{ gasto.medio_pago__nombre }}</td>
+            <td class="p-2 border">${{ gasto.total }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="text-center p-4">No hay gastos registrados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
