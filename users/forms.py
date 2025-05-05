@@ -28,11 +28,13 @@ class CustomUserCreationForm(UserCreationForm):
         model = User
         fields = ('username', 'password1', 'password2', 'establecimiento')
 
+    
     def save(self, commit=True):
         user = super().save(commit)
         establecimiento = self.cleaned_data.get('establecimiento')
-        if commit and establecimiento:
-            perfil = PerfilUsuario.objects.get(user=user)
-            perfil.establecimiento = establecimiento
-            perfil.save()
+        if commit:
+            perfil, created = PerfilUsuario.objects.get_or_create(user=user)
+            if establecimiento:
+                perfil.establecimiento = establecimiento
+                perfil.save()
         return user
