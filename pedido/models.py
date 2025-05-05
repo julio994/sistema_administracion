@@ -5,9 +5,11 @@ from complemento.models import Subproducto
 from medio.models import Medio
 from cliente.models import Cliente
 from adicional.models import Adicional, ProductoAdicional
+from establecimiento.models import Establecimiento 
 
 
 class Pedido(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
     is_active = models.BooleanField(default=True)

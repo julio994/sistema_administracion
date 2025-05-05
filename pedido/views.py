@@ -17,12 +17,21 @@ from django.views.generic import View
 from django.contrib import messages
 from django.forms import inlineformset_factory
 from django.shortcuts import render, redirect
+from django.http import Http404
 
 
-def lista_pedidos(request):
-    pedidos = Pedido.objects.all()
-    return render(request, 'pedido/lista_pedidos.html', {'pedidos': pedidos})
 
+class PedidoListView(ListView):
+    model = Pedido
+    template_name = 'pedido/lista_pedidos.html'
+    context_object_name = 'pedidos'  # Para que en el HTML uses {{ pedidos }}
+
+    def get_queryset(self):
+        estab_id = self.request.session.get('establecimiento_id')
+        if not estab_id:
+            raise Http404("Establecimiento no seleccionado")
+        return Pedido.objects.filter(establecimiento_id=estab_id)
+    
 def detalle_pedido(request, pk):
     pedido = get_object_or_404(Pedido, pk=pk)
     return render(request, 'pedido/detalle_pedido.html', {'pedido': pedido})
@@ -49,12 +58,18 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
         context['formset'] = PedidoArticuloFormSet()
         context['categorias'] = Categoria_producto.objects.all()
         context['clientes'] = Cliente.objects.all()
-        context['articulos'] = Articulo.objects.all()
         context['categoria_seleccionada'] = self.request.GET.get("categoria", None)
-
         context['clientes_con_pedido_activo'] = clientes_con_pedido_activo
 
+        # ✅ Filtrar artículos por establecimiento
+        establecimiento_id = self.request.session.get("establecimiento_id")
+        if establecimiento_id:
+            context['articulos'] = Articulo.objects.filter(establecimiento_id=establecimiento_id)
+        else:
+            context['articulos'] = Articulo.objects.none()
+
         return context
+
 
     def get_initial(self):
         cliente_id = self.request.GET.get('cliente')
@@ -74,6 +89,17 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
         if form.is_valid() and formset.is_valid():
             self.object = form.save(commit=False)
 
+            # ✅ Obtener el establecimiento desde la sesión
+            establecimiento_id = request.session.get("establecimiento_id")
+            if establecimiento_id:
+                from establecimiento.models import Establecimiento
+                try:
+                    establecimiento = Establecimiento.objects.get(id=establecimiento_id)
+                    self.object.establecimiento = establecimiento
+                except Establecimiento.DoesNotExist:
+                    pass  # puedes mostrar un mensaje de error si es necesario
+
+            # ✅ Manejar el estado del pedido
             if "pagar" in request.POST:
                 self.object.is_active = False
             else:
@@ -88,7 +114,7 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
                 return redirect("pedidos_activos")
             return redirect(self.success_url)
 
-        # 🔧 Corregimos aquí para evitar el error cuando hay errores de formulario
+        # 🔧 Manejar errores
         self.object = None
         context = self.get_context_data()
         context['form'] = form
@@ -139,6 +165,7 @@ def editar_pedido(request, pk):
         'clientes_con_pedido_activo': clientes_con_pedido_activo,  # 👈 clave
     }
     return render(request, 'pedido/crear_pedido.html', context)
+
 def pedidos_activos(request):
     clientes = Cliente.objects.all()
     pedidos = Pedido.objects.filter(is_active=True)
