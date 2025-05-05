@@ -21,9 +21,7 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('producto/', include('producto.urls')),
     path('usuarios/', include('users.urls')),
-    path("orden/", include("orden.urls")),
     path("estacion/", include("estacion.urls")),
     path("medida/", include("medida.urls")),
     path("compra/", include("compra.urls")),

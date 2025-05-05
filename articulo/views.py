@@ -4,6 +4,7 @@ from .models import Articulo
 from .forms import ArticuloForm
 from categoria_producto.models import Categoria_producto
 from establecimiento.models import Establecimiento
+from establecimiento.mixins import obtener_establecimiento_desde_sesion 
 
 def crear_articulo(request):
     # ✅ PASO SEGURO PARA OBTENER EL ESTABLECIMIENTO DESDE LA SESIÓN

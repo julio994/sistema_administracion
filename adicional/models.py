@@ -1,6 +1,8 @@
 from django.db import models
+from establecimiento.models import Establecimiento
 
 class Adicional(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     nombre = models.CharField(max_length=200, verbose_name="Nombre")
 
     def __str__(self):

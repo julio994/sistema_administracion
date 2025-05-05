@@ -3,8 +3,10 @@ from django.utils import timezone
 from estacion.models import Estacion
 from medida.models import Medida
 from categoria_insumo.models import Categoria_insumo
+from establecimiento.models import Establecimiento
 
 class Insumo(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     nombre = models.CharField(max_length=100)
     categoria_insumo = models.ForeignKey(Categoria_insumo, verbose_name="categoria", on_delete=models.CASCADE) 
     estacion = models.ForeignKey(Estacion, verbose_name="estacion", on_delete=models.CASCADE) 

@@ -14,22 +14,31 @@ from django.views.generic import View
 from django.forms import inlineformset_factory
 from .models import Compra, CompraInsumo
 from .forms import CompraForm, CompraInsumoForm,CompraInsumoFormSet
-
+from establecimiento.mixins import obtener_establecimiento_desde_sesion
 
 class CompraView(ListView):
     model = Compra
     template_name = "compra/compra.html"
     context_object_name = "compras"
-    ordering = ['-fecha']  # Ordenar por fecha descendente
+    ordering = ['-fecha']  # Esta sigue siendo una lista
 
- 
+    def get_queryset(self):
+        establecimiento = obtener_establecimiento_desde_sesion(self.request)
+        return Compra.objects.filter(establecimiento=establecimiento).order_by(*self.ordering)
+
+
 def crear_compra(request):
+    establecimiento = obtener_establecimiento_desde_sesion(request)  # Obtener el establecimiento desde la sesión
+    
     if request.method == 'POST':
         compra_form = CompraForm(request.POST)
         formset = CompraInsumoFormSet(request.POST)
 
         if compra_form.is_valid() and formset.is_valid():
-            compra = compra_form.save()
+            compra = compra_form.save(commit=False)
+            compra.establecimiento = establecimiento  # Asignar el establecimiento a la compra
+            compra.save()
+
             detalles = formset.save(commit=False)
 
             for detalle in detalles:
@@ -37,7 +46,7 @@ def crear_compra(request):
                 detalle.medida = detalle.insumo.medida.medida
                 detalle.save()
 
-    # Actualizar la cantidad_compra del insumo
+                # Actualizar la cantidad_compra del insumo
                 insumo = detalle.insumo
                 insumo.cantidad_compra += detalle.cantidad
                 insumo.save()
@@ -53,20 +62,29 @@ def crear_compra(request):
     })
 
 def obtener_medida(request, insumo_id):
+    # Obtener el establecimiento desde la sesión
+    establecimiento = obtener_establecimiento_desde_sesion(request)
+    
     try:
-        insumo = Insumo.objects.get(id=insumo_id)
+        # Filtrar el insumo por el establecimiento
+        insumo = Insumo.objects.get(id=insumo_id, establecimiento=establecimiento)
         return JsonResponse({'medida': insumo.medida.medida})
     except Insumo.DoesNotExist:
-        return JsonResponse({'error': 'Insumo no encontrado'}, status=404)
+        return JsonResponse({'error': 'Insumo no encontrado o no pertenece al establecimiento'}, status=404)
 
+    
 class TotalComprasPorMedioView(TemplateView):
     template_name = "compra/total_compras_por_medio.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         
-        # Obtener los totales de compras agrupados por medio de pago
-        compras_por_medio = Compra.objects.values('medio_pago__nombre').annotate(total=Sum('total'))
+        # Obtener el establecimiento desde la sesión
+        establecimiento = obtener_establecimiento_desde_sesion(self.request)
+        
+        # Filtrar las compras por establecimiento
+        compras_por_medio = Compra.objects.filter(establecimiento=establecimiento) \
+            .values('medio_pago__nombre').annotate(total=Sum('total'))
         
         context['compras_por_medio'] = compras_por_medio
         return context

@@ -43,9 +43,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'crispy_tailwind',
     'widget_tweaks',
-    'producto',
     'users',
-    'orden',
     'estacion',
     'medida',
     'insumo',
@@ -87,7 +85,8 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'categoria_producto.views.categorias_navbar', 
+                'categoria_producto.context_processors.categorias_navbar',
+
                 'caja.context_processors.caja_abierta_context',
                 'users.context_processors.establecimiento_actual',
 
