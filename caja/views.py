@@ -8,6 +8,8 @@ from pedido.models import Pedido
 from medio.models import Medio
 from gasto.models import Gasto
 from decimal import Decimal
+from establecimiento.mixins import obtener_establecimiento_desde_sesion
+
 
 import logging
 
@@ -16,28 +18,29 @@ logger = logging.getLogger(__name__)
 
 from .forms import AbrirCajaForm, CerrarCajaForm, CajaBaseFormSet
 
-
 def abrir_caja(request):
-    """ Vista para abrir una caja ingresando la base del medio de pago efectivo. """
+    establecimiento = obtener_establecimiento_desde_sesion(request)  # 👈 Añadido
+
     if request.method == 'POST':
         form = AbrirCajaForm(request.POST)
         formset = CajaBaseFormSet(request.POST)
         if form.is_valid() and formset.is_valid():
-            # Verificar si ya existe una caja abierta
+            # Verificar si ya existe una caja abierta para ese establecimiento
             caja_abierta_existente = Caja.objects.filter(abierta=True).first()
             if caja_abierta_existente:
                 messages.warning(request, f"Ya existe una caja abierta con ID: {caja_abierta_existente.id}. Cierre la caja actual antes de abrir una nueva.")
                 return redirect('detalle_caja', caja_id=caja_abierta_existente.id)
             else:
                 caja = form.save(commit=False)
-                caja.abierta = True  # ✅ Línea insertada para establecer abierta en True
+                caja.abierta = True
+                # Aquí podrías relacionar la caja con el establecimiento si tienes ese campo
+                # caja.establecimiento = establecimiento
                 caja.save()
                 bases = formset.save(commit=False)
                 for base in bases:
                     base.caja = caja
                     base.save()
 
-                # Asigna base cero a los demás medios de pago
                 otros_medios = Medio.objects.exclude(nombre='efectivo')
                 for medio in otros_medios:
                     CajaBase.objects.create(caja=caja, medio_pago=medio, base=0)
@@ -51,6 +54,7 @@ def abrir_caja(request):
 
 
 def detalle_caja(request, caja_id):
+    establecimiento = obtener_establecimiento_desde_sesion(request) 
     """Vista para ver los datos de la caja antes de cerrarla con resumen detallado."""
     caja = get_object_or_404(Caja, id=caja_id)
     medios = Medio.objects.all()

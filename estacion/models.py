@@ -1,6 +1,8 @@
 from django.db import models
+from establecimiento.models import Establecimiento
 
 class Estacion(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     nombre = models.CharField(max_length=100, verbose_name="nombre")
     descripcion = models.CharField(max_length=200, verbose_name="descripcion")
     

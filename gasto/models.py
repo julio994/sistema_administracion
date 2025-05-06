@@ -1,7 +1,9 @@
 from django.db import models
 from medio.models import Medio
+from establecimiento.models import Establecimiento
 
 class CategoriaGasto(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     nombre = models.CharField(max_length=100)
     descripcion = models.TextField(blank=True, null=True)
     

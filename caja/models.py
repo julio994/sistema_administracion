@@ -5,8 +5,10 @@ from medio.models import Medio
 from compra.models import Compra
 from pedido.models import Pedido
 from gasto.models import Gasto 
+from establecimiento.models import Establecimiento
 
 class Caja(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     abierta = models.BooleanField(default=False)  # Inicia desactivada
     fecha_apertura = models.DateTimeField(auto_now_add=True)
     fecha_cierre = models.DateTimeField(null=True, blank=True)

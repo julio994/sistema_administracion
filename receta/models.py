@@ -2,8 +2,10 @@ from django.db import models
 from insumo.models import Insumo
 from articulo.models import Articulo
 from medida.models import Medida
+from establecimiento.models import Establecimiento
 
 class Receta(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     articulo = models.OneToOneField(Articulo, on_delete=models.CASCADE, related_name='receta')
 
     def __str__(self):

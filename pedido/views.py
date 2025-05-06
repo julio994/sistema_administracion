@@ -168,9 +168,11 @@ def editar_pedido(request, pk):
 
 def pedidos_activos(request):
     establecimiento = obtener_establecimiento_desde_sesion(request)
-    clientes = Cliente.objects.all()
-    pedidos = Pedido.objects.filter(is_active=True, establecimiento=establecimiento)
 
+    # ✅ Filtrar los clientes por el establecimiento obtenido del mixin
+    clientes = Cliente.objects.filter(establecimiento=establecimiento)
+
+    pedidos = Pedido.objects.filter(is_active=True, establecimiento=establecimiento)
     pedidos_activos_por_cliente = {}
     for pedido in pedidos:
         pedidos_activos_por_cliente[pedido.cliente_id] = pedido
@@ -179,7 +181,6 @@ def pedidos_activos(request):
         'clientes': clientes,
         'pedidos_activos_por_cliente': pedidos_activos_por_cliente
     })
-
 
 def articulos_por_categoria(request, categoria_id):
     # ✅ Obtener establecimiento desde sesión
@@ -209,12 +210,17 @@ def articulos_por_categoria(request, categoria_id):
     return JsonResponse({"productos": articulos_data})
 
 class TotalPorMedioPagoView(ListView):
-    template_name = "orden/total_por_medio_pago.html"
+    template_name = "pedido/total_medio_pago.html"
     context_object_name = "totales"
 
     def get_queryset(self):
+        # ✅ Obtener el establecimiento desde la sesión utilizando el mixin
+        establecimiento = obtener_establecimiento_desde_sesion(self.request)
+
+        # ✅ Filtrar los pedidos por el establecimiento obtenido
         return (
-            Pedido.objects.values("medio_pago__nombre")
+            Pedido.objects.filter(establecimiento=establecimiento)
+            .values("medio_pago__nombre")
             .annotate(total=Sum("sub_total"))
             .order_by("medio_pago__nombre")
         )
