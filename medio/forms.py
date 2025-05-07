@@ -1,15 +1,13 @@
 from django import forms
 from .models import Medio
 
-class MedioForm(forms.Form):
-    nombre = forms.CharField(max_length=100, label="Nombre")
-    descripcion = forms.CharField(max_length=200, label="Descripcion")
+class MedioForm(forms.ModelForm):
+    class Meta:
+        model = Medio
+        fields = ['nombre', 'descripcion']  # o '__all__' si quieres todos los campos
 
-
-    def save(self):
-        Medio.objects.create(
-            nombre=self.cleaned_data['nombre'],
-            descripcion=self.cleaned_data['descripcion'],
-
-
-        )
+    def save(self, commit=True):  # para que funcione form.save(commit=False)
+        instance = super().save(commit=False)
+        if commit:
+            instance.save()
+        return instance

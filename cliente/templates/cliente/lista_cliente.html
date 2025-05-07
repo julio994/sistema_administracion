@@ -1,27 +1,42 @@
-{% extends "base.html"%}
 
-{% block content%}
+{# cliente/lista_cliente.html #}
+{% extends "base.html" %}
 
-<h1 class="text-2xl font-bold text-gray-900 mb-6">Lista de Cliente</h1>
+{% block content %}
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Lista de Clientes</h1>
 
-{% if clientes %}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for cliente in clientes %}
-            <div class="h-32 rounded-lg bg-gray-200 p-6 shadow-md">
-                <div class="relative border border-gray-100 bg-white p-4 rounded-lg">
+    {% if establecimiento %}
+        <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 mb-4" role="alert">
+            <p class="font-bold">Establecimiento:</p>
+            <p class="text-sm">{{ establecimiento.nombre }}</p>
+        </div>
+    {% else %}
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
+            <p class="font-bold">Error:</p>
+            <p class="text-sm">No se ha seleccionado ningún establecimiento.</p>
+        </div>
+    {% endif %}
+
+    {% if clientes %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for cliente in clientes %}
+                <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition duration-300">
                     <h3 class="text-lg font-semibold text-gray-900">{{ cliente.nombre }}</h3>
+                    <p class="text-gray-600 text-sm">ID: {{ cliente.id }}</p> {# Agregado para mostrar el ID del cliente #}
+                    {# Aquí podrías agregar más detalles del cliente si los tienes #}
                 </div>
-            </div>
-        {% endfor %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-4" role="alert">
+            <p class="font-bold">Aviso:</p>
+            <p class="text-sm">No hay clientes registrados para este establecimiento.</p>
+        </div>
+    {% endif %}
+
+    <div class="mt-6">
+        <a href="{% url 'crear_cliente' %}" class="inline-block bg-yellow-500 hover:bg-yellow-700 text-gray-900 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+            Crear Nuevo Cliente
+        </a>
     </div>
-{% else %}
-    <p class="text-gray-700 text-center">No hay clientes registradas.</p>
-{% endif %}
-
-<div class="mt-6">
-    <a href="{% url 'crear_cliente' %}" class="inline-block rounded bg-yellow-400 px-4 py-2 text-sm font-medium transition hover:scale-105">
-        Crear nueva cliente
-    </a>
-</div>
-
-{% endblock content%}
+{% endblock %}

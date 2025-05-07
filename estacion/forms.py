@@ -1,15 +1,13 @@
 from django import forms
 from .models import Estacion
 
-class EstacionForm(forms.Form):
-    nombre = forms.CharField(max_length=100, label="Nombre")
-    descripcion = forms.CharField(max_length=200, label="Descripcion")
+class EstacionForm(forms.ModelForm):
+    class Meta:
+        model = Estacion
+        fields = ['nombre', 'descripcion']  # o '__all__' si quieres todos
 
-
-    def save(self):
-        Estacion.objects.create(
-            nombre=self.cleaned_data['nombre'],
-            descripcion=self.cleaned_data['descripcion'],
-
-
-        )
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        if commit:
+            instance.save()
+        return instance

@@ -1,15 +1,13 @@
 from django import forms
 from .models import Medida
 
-class MedidaForm(forms.Form):
-    medida = forms.CharField(max_length=100, label='Medida' )
-    descripcion = forms.CharField(max_length=200, label='Descripcion')
+class MedidaForm(forms.ModelForm):
+    class Meta:
+        model = Medida
+        fields = ['medida', 'descripcion']  # o usa '__all__'
 
-
-    def save(self):
-        Medida.objects.create(
-            medida=self.cleaned_data['medida'],
-            descripcion=self.cleaned_data['descripcion'],
-
-
-        )
+    def save(self, commit=True):  # Acepta el argumento 'commit'
+        instance = super().save(commit=False)
+        if commit:
+            instance.save()
+        return instance

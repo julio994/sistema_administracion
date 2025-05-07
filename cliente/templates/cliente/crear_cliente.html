@@ -1,8 +1,43 @@
-hola
+{% extends "base.html" %}
+{% load widget_tweaks %} {# Carga la librería para mejorar la renderización de formularios #}
 
-<form action="{% url "crear_cliente"%}" method='post'>
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Agregar</button>
+{% block content %}
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">Crear Nuevo Cliente</h1>
 
-</form>
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                <strong class="font-bold">Error!</strong>
+                <span class="block sm:inline">Por favor, corrija los siguientes errores:</span>
+                <ul class="list-disc list-inside">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ field.label }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <div class="space-y-1">
+            <label for="{{ form.nombre.id_for_label }}" class="block text-gray-700 text-sm font-bold mb-2">
+                {{ form.nombre.label }} <span class="text-red-500">*</span>
+            </label>
+            {% render_field form.nombre class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" %}
+            {% if form.nombre.errors %}
+                <p class="text-red-500 text-xs italic">{{ form.nombre.errors.as_text }}</p>
+            {% endif %}
+        </div>
+
+        <div class="flex items-center justify-between">
+            <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Guardar Cliente
+            </button>
+            <a href="{% url 'lista_clientes' %}" class="inline-block bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Cancelar
+            </a>
+        </div>
+    </form>
+{% endblock %}
