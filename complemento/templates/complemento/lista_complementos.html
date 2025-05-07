@@ -19,7 +19,7 @@
                 <td>
                     <ul>
                         {% for subproducto in complemento.subproductos.all %}
-                        <li>{{ subproducto.nombre }} - ${{ subproducto.precio }}</li>
+                        <li>{{ subproducto.insumo.nombre }} - ${{ subproducto.precio }}</li>
                         {% empty %}
                         <li>No tiene subproductos</li>
                         {% endfor %}

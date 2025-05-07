@@ -14,22 +14,22 @@ def crear_complemento(request):
 
     if request.method == "POST":
         complemento_form = ComplementoForm(request.POST)
-        subproducto_formset = SubproductoFormSet(request.POST, queryset=Subproducto.objects.none())
 
-        if complemento_form.is_valid() and subproducto_formset.is_valid():
+        if complemento_form.is_valid():
             complemento = complemento_form.save(commit=False)
-            complemento.establecimiento = establecimiento  # asignar establecimiento
+            complemento.establecimiento = establecimiento
             complemento.save()
 
-            subproductos = subproducto_formset.save(commit=False)
-            for subproducto in subproductos:
-                subproducto.producto_padre = complemento
-                subproducto.save()
+            subproducto_formset = SubproductoFormSet(request.POST, instance=complemento)
 
-            return redirect('listar_complementos')
+            if subproducto_formset.is_valid():
+                subproducto_formset.save()
+                return redirect('listar_complementos')
+        else:
+            subproducto_formset = SubproductoFormSet(request.POST)
     else:
         complemento_form = ComplementoForm()
-        subproducto_formset = SubproductoFormSet(queryset=Subproducto.objects.none())
+        subproducto_formset = SubproductoFormSet()
 
     return render(request, "complemento/crear_complemento.html", {
         "complemento_form": complemento_form,

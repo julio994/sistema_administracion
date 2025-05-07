@@ -1,5 +1,5 @@
 from django import forms
-from django.forms import modelformset_factory
+from django.forms import inlineformset_factory
 from .models import Complemento, Subproducto
 
 class ComplementoForm(forms.ModelForm):
@@ -10,7 +10,12 @@ class ComplementoForm(forms.ModelForm):
 class SubproductoForm(forms.ModelForm):
     class Meta:
         model = Subproducto
-        fields = ['nombre', 'precio']
+        fields = ['insumo', 'precio']
 
-# Formset para Subproductos
-SubproductoFormSet = modelformset_factory(Subproducto, form=SubproductoForm, extra=1, can_delete=True)
+SubproductoFormSet = inlineformset_factory(
+    Complemento,
+    Subproducto,
+    form=SubproductoForm,
+    extra=1,
+    can_delete=True
+)

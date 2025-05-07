@@ -16,7 +16,7 @@
         <table id="subproductos-table">
             <thead>
                 <tr>
-                    <th>Nombre</th>
+                    <th>Insumo</th>
                     <th>Precio</th>
                     <th>Eliminar</th>
                 </tr>
@@ -24,11 +24,11 @@
             <tbody>
                 {% for form in subproducto_formset %}
                 <tr class="subproducto-form">
-                    <td>{{ form.nombre }}</td>
+                    <td>{{ form.insumo }}</td>
                     <td>{{ form.precio }}</td>
                     <td>
                         {% if form.instance.pk %}
-                            <input type="checkbox" name="{{ form.DELETE.name }}"> Eliminar
+                            {{ form.DELETE }} Eliminar
                         {% endif %}
                     </td>
                 </tr>
@@ -46,21 +46,28 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const tableBody = document.querySelector('#subproductos-table tbody');
-    const totalForms = document.getElementById('id_form-TOTAL_FORMS');
-    const emptyRow = tableBody.querySelector('.subproducto-form').cloneNode(true);
+    const totalForms = document.getElementById('id_subproducto_set-TOTAL_FORMS') || document.getElementById('id_form-TOTAL_FORMS');
+    const firstFormRow = tableBody.querySelector('.subproducto-form');
+    const emptyRow = firstFormRow.cloneNode(true);
 
     // Limpiar valores de la fila clonada
-    emptyRow.querySelectorAll('input').forEach(input => input.value = "");
+    emptyRow.querySelectorAll('input, select').forEach(input => {
+        if (input.type === 'checkbox') {
+            input.checked = false;
+        } else {
+            input.value = "";
+        }
+    });
 
     document.getElementById('add-subproducto').addEventListener('click', function () {
         let formCount = Number(totalForms.value);
         let newRow = emptyRow.cloneNode(true);
 
         // Reemplazar los índices en los nombres e IDs
-        newRow.innerHTML = newRow.innerHTML.replace(/-\d+-/g, `-${formCount}-`);
+        newRow.innerHTML = newRow.innerHTML.replace(/-(\d+)-/g, `-${formCount}-`);
         tableBody.appendChild(newRow);
 
-        totalForms.value = formCount + 1;  // Incrementar el total de formularios
+        totalForms.value = formCount + 1;
     });
 });
 </script>

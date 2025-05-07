@@ -59,15 +59,22 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
 
         context['formset'] = PedidoArticuloFormSet()
         context['categorias'] = Categoria_producto.objects.all()
+        # ✅ No necesitamos filtrar clientes aquí, el formulario lo hará
         context['clientes'] = Cliente.objects.all()
         context['categoria_seleccionada'] = self.request.GET.get("categoria", None)
         context['clientes_con_pedido_activo'] = clientes_con_pedido_activo
 
-        # ✅ Usar la función del mixin para obtener el establecimiento
         establecimiento = obtener_establecimiento_desde_sesion(self.request)
         context['articulos'] = Articulo.objects.filter(establecimiento=establecimiento)
 
         return context
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        # eliminar esta línea si no usas request en el formulario
+        # kwargs['request'] = self.request
+        return kwargs
+
 
     def get_initial(self):
         cliente_id = self.request.GET.get('cliente')
@@ -81,13 +88,11 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
         return initial_data
 
     def post(self, request, *args, **kwargs):
-        form = PedidoForm(request.POST)
+        form = self.get_form()
         formset = PedidoArticuloFormSet(request.POST)
 
         if form.is_valid() and formset.is_valid():
             self.object = form.save(commit=False)
-
-            # ✅ Obtener el establecimiento desde el mixin
             try:
                 establecimiento = obtener_establecimiento_desde_sesion(request)
                 self.object.establecimiento = establecimiento
@@ -95,7 +100,6 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
                 messages.error(request, "Establecimiento no válido o no seleccionado.")
                 return redirect("lista_pedidos")
 
-            # ✅ Manejar el estado del pedido
             if "pagar" in request.POST:
                 self.object.is_active = False
             else:
@@ -109,14 +113,12 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
             if "crear" in request.POST:
                 return redirect("pedidos_activos")
             return redirect(self.success_url)
-
-        # 🔧 Manejar errores
-        self.object = None
-        context = self.get_context_data()
-        context['form'] = form
-        context['formset'] = formset
-        return render(request, self.template_name, context)
-
+        else:
+            self.object = None
+            context = self.get_context_data()
+            context['form'] = form
+            context['formset'] = formset
+            return render(request, self.template_name, context)
 
 def editar_pedido(request, pk):
     pedido = get_object_or_404(Pedido, pk=pk)
@@ -130,7 +132,8 @@ def editar_pedido(request, pk):
     )
 
     if request.method == 'POST':
-        form = PedidoForm(request.POST, instance=pedido)
+        # ✅ Pasar la request al instanciar el formulario
+        form = PedidoForm(request.POST, instance=pedido, request=request)
         formset = PedidoArticuloFormSet(request.POST, instance=pedido)
         if form.is_valid() and formset.is_valid():
             pedido = form.save(commit=False)
@@ -141,18 +144,16 @@ def editar_pedido(request, pk):
             pedido.update_subtotal()
             return redirect('lista_pedidos')
     else:
-        form = PedidoForm(instance=pedido)
+        # ✅ Pasar la request al instanciar el formulario
+        form = PedidoForm(instance=pedido, request=request)
         formset = PedidoArticuloFormSet(instance=pedido)
 
-    # ✅ Obtener establecimiento y filtrar artículos
     establecimiento = obtener_establecimiento_desde_sesion(request)
     articulos = Articulo.objects.filter(establecimiento=establecimiento)
-
-    # Detectar clientes con pedidos activos
     pedidos_activos_info = Pedido.objects.filter(is_active=True).values('cliente_id', 'id')
     clientes_con_pedido_activo = {item['cliente_id']: item['id'] for item in pedidos_activos_info}
-
     categorias = Categoria_producto.objects.all()
+    # ✅ No necesitamos filtrar clientes aquí, el formulario lo hará
     clientes = Cliente.objects.all()
 
     context = {
@@ -165,7 +166,6 @@ def editar_pedido(request, pk):
         'clientes_con_pedido_activo': clientes_con_pedido_activo,
     }
     return render(request, 'pedido/crear_pedido.html', context)
-
 def pedidos_activos(request):
     establecimiento = obtener_establecimiento_desde_sesion(request)
 
