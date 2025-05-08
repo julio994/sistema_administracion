@@ -57,7 +57,8 @@ class PedidoArticuloForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['subproducto'].label_from_instance = lambda obj: obj.nombre
+        self.fields['subproducto'].label_from_instance = lambda obj: obj.insumo.nombre
+
 
 PedidoArticuloFormSet = inlineformset_factory(
     Pedido,

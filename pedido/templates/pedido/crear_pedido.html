@@ -88,6 +88,7 @@
                         <div class="flip-card-back">
                             <h3 class="titulo-back">{{ articulo.nombre }}</h3>
                         
+                            
                             {% if articulo.complemento and articulo.complemento.subproductos.all %}
                                 <button type="button" class="btn-toggle-subproductos" onclick="toggleLista(this)">
                                     Complemento
@@ -95,22 +96,16 @@
                                 <ul class="lista-subproductos hidden">
                                     {% for subproducto in articulo.complemento.subproductos.all %}
                                         <li class="lista"
-                                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.nombre }}', '{{ subproducto.precio }}')"
+                                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.insumo }}', '{{ subproducto.precio }}')"
                                             data-id="{{ subproducto.id }}"
                                             data-precio="{{ subproducto.precio }}">
-                                            {{ subproducto.nombre }}
+                                            {{ subproducto.insumo }}
                                         </li>
                                     {% endfor %}
                                 </ul>
                             {% endif %}
                         
-                            {% if not articulo.complemento or not articulo.complemento.subproductos.all and not articulo.adicional %}
-                                <p class="precio-unico">Precio: ${{ articulo.precio }}</p>
-                            {% elif not articulo.complemento or not articulo.complemento.subproductos.all and articulo.adicional %}
-                                <p class="precio-unico">Precio base: ${{ articulo.precio }}</p>
-                            {% elif articulo.complemento and articulo.complemento.subproductos.all and not articulo.adicional %}
-                                <p class="precio-unico">Precio base: ${{ articulo.precio }}</p>
-                            {% endif %}
+                            
                             
                             {% if articulo.adicional %}
                                 <button type="button" class="btn-toggle-productoadicionales" onclick="event.stopPropagation(); toggleLista(this);">

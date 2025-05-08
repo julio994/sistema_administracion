@@ -21,10 +21,10 @@
         <p><strong>Disponibilidad:</strong> {{ articulo.disponibilidad|yesno:"Sí,No" }}</p>
 
         {% if articulo.complemento and articulo.complemento.subproductos.all %}
-        <label for="subproductos_{{ articulo.id }}"><strong>Selecciona un subproducto:</strong></label>
+        <label for="subproductos_{{ articulo.nombre }}"><strong>Selecciona un subproducto:</strong></label>
         <select id="subproductos_{{ articulo.id }}" style="width: 100%; padding: 5px; margin-top: 5px;">
             {% for subproducto in articulo.complemento.subproductos.all %}
-            <option value="{{ subproducto.id }}">{{ subproducto.nombre }} - ${{ subproducto.precio }}</option>
+            <option value="{{ subproducto.id }}">{{ subproducto.insumo }} - ${{ subproducto.precio }}</option>
             {% endfor %}
         </select>
         {% else %}

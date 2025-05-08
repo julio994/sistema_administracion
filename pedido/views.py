@@ -4,6 +4,7 @@ from .models import Pedido, PedidoArticulo
 from .forms import PedidoForm, PedidoArticuloForm
 from categoria_producto.models import Categoria_producto
 from cliente.models import Cliente
+from complemento.models import Complemento
 from adicional.models import Adicional
 from django.forms import inlineformset_factory
 from django.http import JsonResponse
@@ -19,6 +20,7 @@ from django.forms import inlineformset_factory
 from django.shortcuts import render, redirect
 from django.http import Http404
 from establecimiento.mixins import obtener_establecimiento_desde_sesion
+
 
 
 
@@ -59,7 +61,6 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
 
         context['formset'] = PedidoArticuloFormSet()
         context['categorias'] = Categoria_producto.objects.all()
-        # ✅ No necesitamos filtrar clientes aquí, el formulario lo hará
         context['clientes'] = Cliente.objects.all()
         context['categoria_seleccionada'] = self.request.GET.get("categoria", None)
         context['clientes_con_pedido_activo'] = clientes_con_pedido_activo
@@ -67,14 +68,14 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
         establecimiento = obtener_establecimiento_desde_sesion(self.request)
         context['articulos'] = Articulo.objects.filter(establecimiento=establecimiento)
 
+        # Obtener todos los complementos para el establecimiento actual
+        context['complementos'] = Complemento.objects.filter(establecimiento=establecimiento).prefetch_related('subproductos')
+
         return context
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        # eliminar esta línea si no usas request en el formulario
-        # kwargs['request'] = self.request
         return kwargs
-
 
     def get_initial(self):
         cliente_id = self.request.GET.get('cliente')
@@ -132,8 +133,7 @@ def editar_pedido(request, pk):
     )
 
     if request.method == 'POST':
-        # ✅ Pasar la request al instanciar el formulario
-        form = PedidoForm(request.POST, instance=pedido, request=request)
+        form = PedidoForm(request.POST, instance=pedido)
         formset = PedidoArticuloFormSet(request.POST, instance=pedido)
         if form.is_valid() and formset.is_valid():
             pedido = form.save(commit=False)
@@ -144,8 +144,7 @@ def editar_pedido(request, pk):
             pedido.update_subtotal()
             return redirect('lista_pedidos')
     else:
-        # ✅ Pasar la request al instanciar el formulario
-        form = PedidoForm(instance=pedido, request=request)
+        form = PedidoForm(instance=pedido)
         formset = PedidoArticuloFormSet(instance=pedido)
 
     establecimiento = obtener_establecimiento_desde_sesion(request)
@@ -153,7 +152,6 @@ def editar_pedido(request, pk):
     pedidos_activos_info = Pedido.objects.filter(is_active=True).values('cliente_id', 'id')
     clientes_con_pedido_activo = {item['cliente_id']: item['id'] for item in pedidos_activos_info}
     categorias = Categoria_producto.objects.all()
-    # ✅ No necesitamos filtrar clientes aquí, el formulario lo hará
     clientes = Cliente.objects.all()
 
     context = {

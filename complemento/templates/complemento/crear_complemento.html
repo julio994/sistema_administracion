@@ -1,14 +1,13 @@
-<h1>Crear Complemento con Subproductos</h1>
+{% load static %}
+
+Crear Complemento con Subproductos
 <form method="post">
     {% csrf_token %}
-    
-    <!-- Formulario de Complemento -->
     <fieldset>
         <legend>Complemento</legend>
         {{ complemento_form.as_p }}
     </fieldset>
 
-    <!-- Formset de Subproductos -->
     <fieldset>
         <legend>Subproductos</legend>
         {{ subproducto_formset.management_form }}
@@ -21,7 +20,7 @@
                     <th>Eliminar</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="subproductos-body">
                 {% for form in subproducto_formset %}
                 <tr class="subproducto-form">
                     <td>{{ form.insumo }}</td>
@@ -39,35 +38,45 @@
         <button type="button" id="add-subproducto">Añadir Subproducto</button>
     </fieldset>
 
-    <!-- Botón de Envío -->
     <button type="submit">Guardar Complemento</button>
 </form>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const tableBody = document.querySelector('#subproductos-table tbody');
-    const totalForms = document.getElementById('id_subproducto_set-TOTAL_FORMS') || document.getElementById('id_form-TOTAL_FORMS');
-    const firstFormRow = tableBody.querySelector('.subproducto-form');
-    const emptyRow = firstFormRow.cloneNode(true);
+    document.addEventListener('DOMContentLoaded', function() {
+        const addButton = document.getElementById('add-subproducto');
+        const tableBody = document.getElementById('subproductos-body');
+        const emptyForm = document.querySelector('.subproducto-form').cloneNode(true);
+        const totalForms = document.querySelector('#id_subproductos-TOTAL_FORMS');
+        let formNum = tableBody.querySelectorAll('.subproducto-form').length;
 
-    // Limpiar valores de la fila clonada
-    emptyRow.querySelectorAll('input, select').forEach(input => {
-        if (input.type === 'checkbox') {
-            input.checked = false;
-        } else {
-            input.value = "";
-        }
+        // Limpiar los valores del formulario vacío clonado
+        const clearForm = (form) => {
+            form.querySelectorAll('input[type="text"], input[type="number"]').forEach(input => input.value = '');
+            form.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+            const deleteCheckbox = form.querySelector('input[type="checkbox"][id$="-DELETE"]');
+            if (deleteCheckbox) {
+                deleteCheckbox.checked = false;
+            }
+        };
+
+        addButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            const newForm = emptyForm.cloneNode(true);
+            clearForm(newForm);
+
+            // Actualizar los atributos 'name' e 'id' para el nuevo formulario
+            newForm.querySelectorAll('[name]').forEach(node => {
+                const nameAttr = node.getAttribute('name').replace('-0-', `-${formNum}-`);
+                node.setAttribute('name', nameAttr);
+            });
+            newForm.querySelectorAll('[id]').forEach(node => {
+                const idAttr = node.getAttribute('id').replace('-0-', `-${formNum}-`);
+                node.setAttribute('id', idAttr);
+            });
+
+            tableBody.appendChild(newForm);
+            formNum++;
+            totalForms.value = formNum;
+        });
     });
-
-    document.getElementById('add-subproducto').addEventListener('click', function () {
-        let formCount = Number(totalForms.value);
-        let newRow = emptyRow.cloneNode(true);
-
-        // Reemplazar los índices en los nombres e IDs
-        newRow.innerHTML = newRow.innerHTML.replace(/-(\d+)-/g, `-${formCount}-`);
-        tableBody.appendChild(newRow);
-
-        totalForms.value = formCount + 1;
-    });
-});
 </script>

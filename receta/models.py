@@ -9,7 +9,7 @@ class Receta(models.Model):
     articulo = models.OneToOneField(Articulo, on_delete=models.CASCADE, related_name='receta')
 
     def __str__(self):
-        return f'{self.producto.nombre} '
+        return f'{self.articulo.nombre} '
 
 class RecetaDetalle(models.Model):
     receta = models.ForeignKey(Receta, related_name='detalles', on_delete=models.CASCADE)  # Relación uno a muchos con Compra
