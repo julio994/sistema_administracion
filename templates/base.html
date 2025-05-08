@@ -8,33 +8,36 @@
     <title>{% block title %}SABADO{% endblock %}</title>
 
     {% load static %}
-    
-    <!-- Bloque para cargar CSS adicional -->
+
     {% block css_extra %}{% endblock %}
 
-    <!-- Enlace al archivo CSS global -->
     <link rel="stylesheet" href="{% static 'css/global.css' %}">
 
-    <!-- Carga de TailwindCSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body>
-    <!-- Encabezado con la barra de navegación -->
     <header>
         <nav class="navbar">
             <div class="nav-container">
-                <div class="nav-links">
-                    {% if establecimiento %}
-                        <span class="nav-link" style="font-weight: bold;">
-                            Establecimiento: {{ establecimiento.nombre }}
-                        </span>
+                <div class="nav-logo">
+                    {% if establecimiento and establecimiento.logo %}
+                        <img src="{{ establecimiento.logo.url }}" alt="{{ establecimiento.nombre }}" style="max-height: 65px; width: auto; ">
                     {% endif %}
-    
+                </div>
+                <div class="nav-links">
                     <a href="{% url 'crear_pedido' %}" class="nav-link">Venta</a>
                     <a href="{% url 'pedidos_activos' %}" class="nav-link">Clientes</a>
                     <a href="{% url 'crear_compra' %}" class="nav-link">Compra</a>
-    
+
+                    <div class="dropdown">
+                        <button class="nav-link dropdown-toggle">Configuración</button>
+                        <div class="dropdown-content">
+                            <a href="{% url 'lista_articulos' %}" class="dropdown-item">Articulo</a>
+                            <a href="{% url 'lista_insumo' %}" class="dropdown-item">Insumo</a>
+                            </div>
+                    </div>
+
                     {% obtener_id_caja_abierta as caja_abierta_id %}
                     {% if caja_abierta_id %}
                         <a href="{% url 'detalle_caja' caja_abierta_id %}" class="nav-link">Caja</a>
@@ -42,7 +45,7 @@
                         <a href="{% url 'abrir_caja' %}" class="nav-link">Caja</a>
                     {% endif %}
                 </div>
-    
+
                 <div>
                     {% if user.is_authenticated %}
                         <form action="{% url 'logout' %}" method="post">
@@ -56,13 +59,11 @@
             </div>
         </nav>
     </header>
-    
 
-    <!-- Contenido principal -->
+
     <div class="main-content">
         {% block content %}{% endblock %}
 
-        <!-- Mostrar mensajes si existen -->
         {% if messages %}
         <div class="messages p-4">
             {% for message in messages %}
@@ -74,33 +75,45 @@
         {% endif %}
     </div>
 
-    <!-- Carga de scripts de Bootstrap y jQuery -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>
 
-    <!-- Script para marcar el enlace activo en la navegación -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('.nav-link');
             const path = window.location.pathname; // Obtiene la ruta de la página actual
-    
+
             navLinks.forEach(link => {
-                // Comprueba si la ruta del enlace coincide con la ruta actual
-                if (link.getAttribute('href') === path) {
-                    link.classList.add('active'); // Marca el enlace como activo
+                if (link.getAttribute('href') === path && link.classList.contains('dropdown-toggle') === false) {
+                    link.classList.add('active');
                 }
-    
+
                 link.addEventListener('click', function(event) {
-                    // Elimina la clase 'active' de todos los enlaces
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    // Agrega la clase 'active' al enlace que fue clickeado
-                    this.classList.add('active');
-    
-                    // Si el enlace es un enlace real (<a>), la navegación ocurrirá normalmente.
-                    // Si quieres prevenir la navegación (por ejemplo, para un comportamiento AJAX),
-                    // podrías usar event.preventDefault(); aquí.
+                    if (this.classList.contains('dropdown-toggle') === false) {
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    }
                 });
             });
+
+            // JavaScript para desplegar el menú dropdown
+            const dropdownToggle = document.querySelector('.dropdown-toggle');
+            const dropdownContent = document.querySelector('.dropdown-content');
+
+            if (dropdownToggle && dropdownContent) {
+                dropdownToggle.addEventListener('click', function() {
+                    dropdownContent.classList.toggle('show');
+                });
+
+                // Cierra el dropdown si se hace clic fuera de él
+                window.addEventListener('click', function(event) {
+                    if (!event.target.matches('.dropdown-toggle') && !event.target.matches('.dropdown-item')) {
+                        if (dropdownContent.classList.contains('show')) {
+                            dropdownContent.classList.remove('show');
+                        }
+                    }
+                });
+            }
         });
     </script>
 </body>

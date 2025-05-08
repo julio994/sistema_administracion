@@ -1,14 +1,15 @@
+/* global.css */
 .navbar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 60px;
-    background-color: #1c2c30; /* Asegurar que la navbar no sea semitransparente */
+    background-color: #1c2c30;
     z-index: 1000;
     display: flex;
     align-items: center;
-    justify-content: center; /* Centra los elementos dentro de la barra */
+    justify-content: space-between;
     padding: 0 20px;
 }
 
@@ -21,51 +22,104 @@
     background-color: #1c2c30;
 }
 
-/* Enlaces de la barra */
+/* Contenedor específico para el logo */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+/* Contenedor del dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Botón del dropdown */
+.dropdown-toggle {
+    background-color: #1c2c30;
+    color: aliceblue;
+    padding: 4px 8px;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.dropdown-toggle:hover, .dropdown-toggle:focus, .dropdown-toggle:active {
+    background: #1c2c30;
+}
+
+.dropdown-toggle::after {
+    content: '\25BE'; /* Carácter de flecha hacia abajo */
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* Contenido del dropdown (oculto por defecto) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    left: 0; /* Alinea el dropdown a la izquierda del botón */
+}
+
+/* Estilos para los elementos del dropdown */
+.dropdown-item {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 16px;
+}
+
+.dropdown-item:hover {
+    background-color: #ddd;
+}
+
+/* Mostrar el dropdown cuando la clase 'show' está presente */
+.dropdown-content.show {
+    display: block;
+}
+
+/* Enlaces de la barra (excepto el dropdown) */
 .nav-links {
     display: flex;
-    justify-content: center; /* Centra los enlaces */
+    justify-content: center;
     gap: 15px;
     font-size: 18px;
     padding: 4px 8px;
     background: #1c2c30;
     color: aliceblue;
-    width: 100%; /* Asegúrate de que ocupe el ancho completo de la barra */
 }
 
 .nav-link {
     background-color: #1c2c30;
     position: relative;
-    padding-bottom: 4px; /* Deja espacio para la línea */
+    padding-bottom: 4px;
+    text-decoration: none; /* Para quitar el subrayado de los enlaces */
 }
 
-/* Efecto al pasar el mouse */
+/* Efecto al pasar el mouse en los enlaces principales */
 .nav-link:hover, .nav-button:hover {
     background:  #1c2c30;
     font-size: 18px;
-    padding: 4px 8px; /* Ajuste correcto del tamaño */
+    padding: 4px 8px;
     gap: 15px;
-    
 }
 
 .nav-link:focus, .nav-link:active, .nav-link.active {
-    border-bottom: 2px solid #02fdfd; /* Línea de color verde aqua */
+    border-bottom: 2px solid #02fdfd;
 }
 
-
-/* Efecto al pasar el mouse */
-.nav-link:hover, .nav-button:hover {
-    background: #1c2c30;
-    font-size: 18px;
-    padding: 4px 8px;
-    gap: 15px;
-    
-}
-
-/* Estilo para cuando un enlace se ha seleccionado */
+/* Estilo para cuando un enlace principal se ha seleccionado */
 .nav-link.selected {
-    border-bottom: 2px solid #02fdfd; /* Línea que aparece al seleccionar */
-    font-weight: bold; /* Opcional: resaltar texto */
+    border-bottom: 2px solid #02fdfd;
+    font-weight: bold;
 }
 
 /* Formulario de cerrar sesión sin margen */
@@ -84,10 +138,11 @@ form {
     padding: 6px 10px;
     border-radius: 8px;
     color:  #0e0e0e;
-    display: inline-block; /* Asegurar que no se comporte como bloque */
+    display: inline-block;
+    text-decoration: none; /* Para quitar el subrayado del botón si lo usas como enlace */
 }
 
 .main-content {
-    margin-top: 60px; /* Ajusta este valor según la altura de la barra de navegación */
+    margin-top: 60px;
     padding: 25px;
 }
