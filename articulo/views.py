@@ -39,3 +39,31 @@ def lista_articulos(request):
     establecimiento_id = request.session.get("establecimiento_id")
     articulos = Articulo.objects.filter(establecimiento_id=establecimiento_id)
     return render(request, "articulo/lista_articulos.html", {"articulos": articulos})
+
+def editar_articulo(request, pk):
+    articulo = get_object_or_404(Articulo, pk=pk)
+
+    if request.method == "POST":
+        form = ArticuloForm(request.POST, request.FILES, instance=articulo)
+        if form.is_valid():
+            form.save()
+            return redirect("lista_articulos")
+    else:
+        form = ArticuloForm(instance=articulo)
+
+    return render(request, "articulo/editar_articulo.html", {
+        "form": form,
+        "articulo": articulo
+    })
+
+def eliminar_articulo(request, pk):
+    articulo = get_object_or_404(Articulo, pk=pk)
+
+    if request.method == "POST":
+        articulo.delete()
+        return redirect("lista_articulos")
+
+    return render(request, "articulo/eliminar_articulo.html", {
+        "articulo": articulo
+    })
+

@@ -8,61 +8,103 @@
 }
 
 /* BARRA DE CLIENTES ------------------------------------------------------------------------ */
-
 .barra-clientes {
-    background-color: #fcf8f8;
-    padding: 5px;
-    border-bottom: 1px solid #ddd;
-}
-
-.navegacion-clientes {
-    max-width: 100%;
-}
-
-.contenedor-clientes {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+    gap: 10px; /* Espacio entre elementos */
+    background: #fff;
+    
+    border-radius: 8px;
+}
+
+.clientes-y-scroll {
+    flex: 1;
+    overflow-x: auto;
+    white-space: nowrap;
+    scroll-behavior: smooth;
+}
+
+.lista-clientes {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .cliente-link {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
     text-decoration: none;
-    color: #000000;
-    padding: 6px 12px;
-    border-radius: 4px;
-    transition: color 0.3s;
+    color: #333;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
 }
 
 .cliente-link:hover {
-    color: #000000; /* amarillo */
+    background-color: #eee;
 }
 
 .cliente-activo {
-    background-color: #ced4da ;
-    color: #020202;
-    font-weight: bold;
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.cliente-activo:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.scroll-button {
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-button:hover {
+    opacity: 1;
+}
+
+.scroll-left {
+    border-radius: 0 5px 5px 0;
+}
+
+.scroll-right {
+    border-radius: 5px 0 0 5px;
+}
+
+.scroll-button svg {
+    width: 16px;
+    height: 16px;
+    fill: #555;
 }
 
 .todas-mesas-boton {
-    text-decoration: none;
-    color: #333;
-    padding: 6px 12px;
-    border-radius: 4px;
-    transition: color 0.3s;
     margin-left: auto;
 }
 
-.todas-mesas-link:hover {
-    color: #60a5fa; /* azul */
+.todas-mesas-link {
+    padding: 8px 15px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 1px solid #28a745;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
 }
-.lista-clientes {
-    display: flex;
-    gap: 10px; /* espaciado entre clientes */
-    flex-wrap: wrap;
-  }
 
-
-
+.todas-mesas-link:hover {
+    background-color: #218838;
+}
 
 
 /* BARRA DE NAVEGACION DE CATEGORIAS ------------------------------------------------------------------------------ */

@@ -3,7 +3,7 @@ from django.views import generic
 from django.urls import reverse_lazy
 from .models import Insumo
 from .forms import InsumoForm
-from establecimiento.mixins import obtener_establecimiento_desde_sesion  # importa el mixin
+from establecimiento.mixins import obtener_establecimiento_desde_sesion
 
 class InsumoFormView(generic.FormView):
     template_name = "insumo/crear_insumo.html"
@@ -13,15 +13,27 @@ class InsumoFormView(generic.FormView):
     def form_valid(self, form):
         establecimiento = obtener_establecimiento_desde_sesion(self.request)
         insumo = form.save(commit=False)
-        insumo.establecimiento = establecimiento  # asigna el establecimiento
+        insumo.establecimiento = establecimiento
         insumo.save()
         return super().form_valid(form)
 
 class InsumoListView(generic.ListView):
     model = Insumo
     template_name = 'insumo/insumo.html'
-    context_object_name = 'insumos'
+    context_object_name = 'insumos'  # Aunque ahora pasaremos 'insumos_por_categoria'
 
     def get_queryset(self):
         establecimiento = obtener_establecimiento_desde_sesion(self.request)
-        return Insumo.objects.filter(establecimiento=establecimiento)
+        return Insumo.objects.filter(establecimiento=establecimiento).order_by('categoria_insumo__name')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        insumos = self.get_queryset()
+        insumos_por_categoria = {}
+        for insumo in insumos:
+            categoria = insumo.categoria_insumo.name
+            if categoria not in insumos_por_categoria:
+                insumos_por_categoria[categoria] = []
+            insumos_por_categoria[categoria].append(insumo)
+        context['insumos_por_categoria'] = insumos_por_categoria
+        return context

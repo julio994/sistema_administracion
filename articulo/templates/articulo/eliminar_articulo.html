@@ -1,0 +1,7 @@
+<h2>Eliminar artículo</h2>
+<p>¿Estás seguro de que deseas eliminar el artículo "{{ articulo.nombre }}"?</p>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+    <a href="{% url 'lista_articulos' %}">Cancelar</a>
+</form>

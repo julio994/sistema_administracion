@@ -1,0 +1,7 @@
+<h2>Editar artículo: {{ articulo.nombre }}</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar cambios</button>
+    <a href="{% url 'lista_articulos' %}">Cancelar</a>
+</form>

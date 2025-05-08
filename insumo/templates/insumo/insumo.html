@@ -7,44 +7,52 @@
 
 {% block content %}
 <div class="container">
-    <h1 class="title">Lista de Insumos</h1>
-    
-    <div class="table-responsive">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Categoria</th>
-                    <th>Estación</th>
-                    <th>Medida</th>
-                    <th class="text-center">Cantidad Inicial</th>
-                    <th class="text-center">Cantidad Compra</th>
-                    <th class="text-center">Cantidad Venta</th>
-                    <th class="text-center">Cantidad Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for insumo in insumos %}
-                <tr>
-                    <td>{{ insumo.nombre }}</td>
-                    <td>{{ insumo.categoria_insumo }}</td>
-                    <td>{{ insumo.estacion }}</td>
-                    <td>{{ insumo.medida }}</td>
-                    <td class="text-center">{{ insumo.cantidad_inicial }}</td>
-                    <td class="text-center">{{ insumo.cantidad_compra }}</td>
-                    <td class="text-center">{{ insumo.cantidad_venta }}</td>
-                    <td class="text-center font-bold">{{ insumo.cantidad_total }}</td>
-                </tr>
-                {% empty %}
-                <tr>
-                    <td colspan="8" class="text-center">No hay insumos registrados</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-    <div class="text-center">
-        <a href="{% url 'crear_insumo' %}" class="btn btn-primary mt-3">Crear Nueva Categoría</a>
+    <h1 class="title">Lista de Insumos por Categoría</h1>
+
+    {% if insumos_por_categoria %}
+        {% for categoria, insumos_en_categoria in insumos_por_categoria.items %}
+            <div class="category-section">
+                <h2>{{ categoria }}</h2>
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Estación</th>
+                                <th>Medida</th>
+                                <th class="text-center">Cantidad Inicial</th>
+                                <th class="text-center">Cantidad Compra</th>
+                                <th class="text-center">Cantidad Venta</th>
+                                <th class="text-center">Cantidad Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for insumo in insumos_en_categoria %}
+                                <tr>
+                                    <td>{{ insumo.nombre }}</td>
+                                    <td>{{ insumo.estacion }}</td>
+                                    <td>{{ insumo.medida }}</td>
+                                    <td class="text-center">{{ insumo.cantidad_inicial }}</td>
+                                    <td class="text-center">{{ insumo.cantidad_compra }}</td>
+                                    <td class="text-center">{{ insumo.cantidad_venta }}</td>
+                                    <td class="text-center font-bold">{{ insumo.cantidad_total }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center">No hay insumos en esta categoría</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-center">No hay insumos registrados.</p>
+    {% endif %}
+
+    <div class="text-center mt-3">
+        <a href="{% url 'crear_insumo' %}" class="btn btn-primary">Crear Nuevo Insumo</a>
     </div>
 </div>
 {% endblock %}

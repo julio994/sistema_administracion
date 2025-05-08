@@ -17,26 +17,38 @@
 
 
         <nav class="barra-clientes">
-            <nav class="navegacion-clientes">
-                <div class="contenedor-clientes">
-                    <div class="lista-clientes">
-                        {% for cliente in clientes %}
-                        <a href="{% if cliente.id in clientes_con_pedido_activo %}
-                                        {% url 'editar_pedido' pk=clientes_con_pedido_activo|get_item:cliente.id %}
-                                    {% else %}
-                                        {% url 'crear_pedido' %}?cliente={{ cliente.id }}
-                                    {% endif %}"
-                           class="cliente-link {% if cliente.id in clientes_con_pedido_activo %}cliente-activo{% endif %}">
-                            {{ cliente.nombre }}
-                        </a>
-                        {% endfor %}
-                    </div>
+            <button class="scroll-button scroll-left" onclick="scrollClientes(-100)">
+                <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M15.41 16.59L10.83 12L15.41 7.41L14 6L8 12L14 18L15.41 16.59Z"/>
+                </svg>
+            </button>
         
-                    <div class="todas-mesas-boton">
-                        <a href="{% url 'pedidos_activos' %}" class="todas-mesas-link">Todas las mesas</a>
-                    </div>
+            <div class="clientes-y-scroll" id="navegacionClientes">
+                <div class="lista-clientes">
+                    {% for cliente in clientes %}
+                    <a href="{% if cliente.id in clientes_con_pedido_activo %}
+                                    {% url 'editar_pedido' pk=clientes_con_pedido_activo|get_item:cliente.id %}
+                                {% else %}
+                                    {% url 'crear_pedido' %}?cliente={{ cliente.id }}
+                                {% endif %}"
+                       class="cliente-link {% if cliente.id in clientes_con_pedido_activo %}cliente-activo{% endif %}">
+                        {{ cliente.nombre }}
+                    </a>
+                    {% endfor %}
                 </div>
-            </nav>
+            </div>
+        
+            <button class="scroll-button scroll-right" onclick="scrollClientes(100)">
+                <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/>
+                </svg>
+            </button>
+
+            <div class="todas-mesas-boton">
+                <a href="{% url 'pedidos_activos' %}" class="todas-mesas-link">Mesas</a>
+            </div>
+        
+           
         </nav>
 
          <!-- Barra de navegación -->      
