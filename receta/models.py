@@ -12,7 +12,7 @@ class Receta(models.Model):
         return f'{self.articulo.nombre} '
 
 class RecetaDetalle(models.Model):
-    receta = models.ForeignKey(Receta, related_name='detalles', on_delete=models.CASCADE)  # Relación uno a muchos con Compra
+    receta = models.ForeignKey(Receta, related_name='detalles', on_delete=models.CASCADE)
     insumo = models.ForeignKey(Insumo, on_delete=models.CASCADE)  # Relación uno a muchos con Insumo
     medida = models.ForeignKey(Medida, on_delete=models.CASCADE)  # Relación uno a muchos con Medida
     cantidad = models.IntegerField(default=0)  # Cantidad de insumos
