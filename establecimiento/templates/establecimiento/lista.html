@@ -7,9 +7,18 @@
     <h1>Establecimientos Registrados</h1>
     <ul>
         {% for est in establecimientos %}
-            <li><strong>{{ est.id }}</strong> - {{ est.nombre }} ({{ est.telefono }})</li>
-        {% empty %}
-            <li>No hay establecimientos registrados.</li>
+        <li>
+            <strong>{{ est.id }}</strong> - {{ est.nombre }}<br>
+            Teléfono: {{ est.telefono }}<br>
+            Dirección: {{ est.direccion }}<br>
+            {% if est.logo %}
+                <img src="{{ est.logo.url }}" alt="Logo de {{ est.nombre }}" width="100">
+            {% else %}
+                <em>Sin logo</em>
+            {% endif %}<br>
+            <a href="{% url 'editar_establecimiento' est.pk %}">Editar</a>
+        </li>
+        
         {% endfor %}
     </ul>
     <a href="{% url 'crear_establecimiento' %}">Agregar nuevo establecimiento</a>
