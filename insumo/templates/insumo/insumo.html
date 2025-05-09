@@ -6,13 +6,30 @@
 {% endblock %}
 
 {% block content %}
+
+<div class="barra-categorias">
+  <div class="contenedor-categorias">
+    <a href="{% url 'lista_insumo' %}" class="categoria-link {% if not estacion_actual_id %}cliente-activo{% endif %}">Todas</a>
+    {% for estacion in estaciones %}
+      <a href="?estacion={{ estacion.id }}" class="categoria-link {% if estacion_actual_id == estacion.id %}cliente-activo{% endif %}">
+        {{ estacion.nombre }}
+      </a>
+    {% endfor %}
+  </div>
+</div>
+
 <div class="container">
-    <h1 class="title">Lista de Insumos por Categoría</h1>
+    <div class="text-center mt-3">
+        <a href="{% url 'crear_insumo' %}" class="btn btn-primary">Crear Nuevo Insumo</a>
+    </div>
+
+
+    
 
     {% if insumos_por_categoria %}
         {% for categoria, insumos_en_categoria in insumos_por_categoria.items %}
             <div class="category-section">
-                <h2>{{ categoria }}</h2>
+                <h2 class="titulo2">{{ categoria }}</h2>
                 <div class="table-responsive">
                     <table class="styled-table">
                         <thead>
@@ -51,8 +68,6 @@
         <p class="text-center">No hay insumos registrados.</p>
     {% endif %}
 
-    <div class="text-center mt-3">
-        <a href="{% url 'crear_insumo' %}" class="btn btn-primary">Crear Nuevo Insumo</a>
-    </div>
+    
 </div>
 {% endblock %}

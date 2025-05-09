@@ -1,4 +1,43 @@
-/* Contenedor principal */
+/* Barra Navegacion Categorias ---------------------------------------------------------------------- */
+
+.barra-categorias {
+  background-color: #ffffff;
+  padding: 5px 0;
+  width: 100%;
+}
+
+.contenedor-categorias {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.categoria-link {
+  padding: 8px 16px;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  border-radius: 20px;
+  border: 1px solid #050505;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  display: inline-block;
+}
+
+.categoria-link:hover {
+  background-color: #ced4da;
+  color: #000000;
+}
+
+.cliente-activo {
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+  background-color: #3d6f76;
+}
+
+
+
+
 /* Centrar el contenedor */
 
 
@@ -18,7 +57,7 @@
     font-size: 28px;
     font-weight: bold;
     margin-bottom: 25px;
-    color: #2c3e50;
+    color: #0f68c2;
 }
 
 /* Estilo del formulario */
@@ -79,20 +118,37 @@
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+.titulo2{
+    font-size: 20px;
+    font-family: sans-serif;
+}
+
 .styled-table {
     width: 100%;
     border-collapse: collapse;
-    margin: 20px 0;
+    margin: 18px 0;
     font-size: 0.9em;
     font-family: sans-serif;
     min-width: 400px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 20px rgba(146, 32, 32, 0.15);
 }
 
 .styled-table thead tr {
-    background-color: #007bff; /* Un azul primario */
+    background-color: #2f454a; /* Un azul primario */
     color: #ffffff;
     text-align: left;
+    border-radius: 20px;
 }
 
 .styled-table th,
@@ -102,10 +158,11 @@
 
 .styled-table tbody tr {
     border-bottom: 1px solid #dddddd;
+    background-color: #ffffff;
 }
 
 .styled-table tbody tr:nth-child(even) {
-    background-color: #f3f3f3;
+    background-color: #ffffff;
 }
 
 .styled-table tbody tr:last-of-type {
@@ -126,6 +183,7 @@
 }
 
 .btn-primary {
+    
     display: inline-block;
     padding: 10px 15px;
     font-size: 1rem;
@@ -133,9 +191,9 @@
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    border: 1px solid transparent;
-    border-radius: 0.25rem;
-    background-color: #007bff;
+    border: 2px solid #385f66;
+    border-radius: 14px;
+    background: linear-gradient(to right, #498b91, #3d6f76);
     color: #fff;
     transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
@@ -149,7 +207,7 @@
     max-width: 960px;
     margin: 20px auto;
     padding: 15px;
-    background-color: #fff;
+    background-color: #ffffff;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
