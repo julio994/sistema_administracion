@@ -34,13 +34,14 @@
                     <table class="styled-table">
                         <thead>
                             <tr>
-                                <th>Nombre</th>
-                                <th>Estación</th>
-                                <th>Medida</th>
-                                <th class="text-center">Cantidad Inicial</th>
-                                <th class="text-center">Cantidad Compra</th>
-                                <th class="text-center">Cantidad Venta</th>
-                                <th class="text-center">Cantidad Total</th>
+                                <th scope="col">Nombre</th>
+                                <th scope="col">Estacion</th>
+                                <th scope="col">Medida</th>
+                                <th scope="col">Cantidad Inicial</th>
+                                <th scope="col">Cantidad Compra</th>
+                                <th scope="col">Cantidad Venta</th>
+                                <th scope="col">Cantidad Total</th>
+                                <th scope="col">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -53,6 +54,10 @@
                                     <td class="text-center">{{ insumo.cantidad_compra }}</td>
                                     <td class="text-center">{{ insumo.cantidad_venta }}</td>
                                     <td class="text-center font-bold">{{ insumo.cantidad_total }}</td>
+                                    <td>
+                                        <a href="{% url 'editar_insumo' insumo.pk %}" class="boton_editar">Editar</a>
+                                        <a href="{% url 'eliminar_insumo' insumo.pk %}" class="boton_eliminar">Eliminar</a>
+                                    </td>
                                 </tr>
                             {% empty %}
                                 <tr>

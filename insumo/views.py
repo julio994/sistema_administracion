@@ -48,4 +48,28 @@ class InsumoListView(generic.ListView):
         context['estaciones'] = estaciones
         context['estacion_actual_id'] = int(estacion_actual_id) if estacion_actual_id else None
         return context
+    
+
+from django.views.generic.edit import UpdateView
+
+class InsumoUpdateView(UpdateView):
+    model = Insumo
+    form_class = InsumoForm
+    template_name = 'insumo/editar_insumo.html'
+    success_url = reverse_lazy('lista_insumo')
+
+    def form_valid(self, form):
+        establecimiento = obtener_establecimiento_desde_sesion(self.request)
+        insumo = form.save(commit=False)
+        insumo.establecimiento = establecimiento
+        insumo.save()
+        return super().form_valid(form)
+
+from django.views.generic.edit import DeleteView
+
+class InsumoDeleteView(DeleteView):
+    model = Insumo
+    template_name = 'insumo/eliminar_insumo.html'
+    success_url = reverse_lazy('lista_insumo')
+
 

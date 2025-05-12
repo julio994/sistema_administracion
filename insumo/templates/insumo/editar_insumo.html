@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'categoria_insumo/css/styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2 class="titulo">Editar Insumo</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group form-inline">
+      <label for="{{ form.establecimiento.id_for_label }}">Establecimiento</label>
+      {{ form.establecimiento }}
+      <span class="input-border"></span>
+      {% if form.establecimiento.errors %}
+        <div class="text-danger">{{ form.establecimiento.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.nombre.id_for_label }}">Nombre</label>
+      {{ form.nombre }}
+      <span class="input-border"></span>
+      {% if form.nombre.errors %}
+        <div class="text-danger">{{ form.nombre.errors }}</div>
+      {% endif %}
+    </div>
+
+
+    <div class="form-group form-inline">
+      <label for="{{ form.categoria_insumo.id_for_label }}">Categoría</label>
+      {{ form.categoria_insumo }}
+      <span class="input-border"></span>
+      {% if form.categoria_insumo.errors %}
+        <div class="text-danger">{{ form.categoria_insumo.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.estacion.id_for_label }}">Estación</label>
+      {{ form.estacion }}
+      <span class="input-border"></span>
+      {% if form.estacion.errors %}
+        <div class="text-danger">{{ form.estacion.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.medida.id_for_label }}">Medida</label>
+      {{ form.medida }}
+      <span class="input-border"></span>
+      {% if form.medida.errors %}
+        <div class="text-danger">{{ form.medida.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.cantidad_inicial.id_for_label }}">Cantidad Inicial</label>
+      {{ form.cantidad_inicial }}
+      <span class="input-border"></span>
+      {% if form.cantidad_inicial.errors %}
+        <div class="text-danger">{{ form.cantidad_inicial.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.cantidad_compra.id_for_label }}">Cantidad Compra</label>
+      {{ form.cantidad_compra }}
+      <span class="input-border"></span>
+      {% if form.cantidad_compra.errors %}
+        <div class="text-danger">{{ form.cantidad_compra.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.cantidad_venta.id_for_label }}">Cantidad Venta</label>
+      {{ form.cantidad_venta }}
+      <span class="input-border"></span>
+      {% if form.cantidad_venta.errors %}
+        <div class="text-danger">{{ form.cantidad_venta.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group form-inline">
+      <label for="{{ form.cantidad_total.id_for_label }}">Cantidad Total</label>
+      {{ form.cantidad_total }}
+      <span class="input-border"></span>
+      {% if form.cantidad_total.errors %}
+        <div class="text-danger">{{ form.cantidad_total.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="botones-container">
+      <a href="{% url 'lista_insumo' %}" class="btn-cancelar">Cancelar</a>
+      <button type="submit" class="btn-submit">Guardar </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

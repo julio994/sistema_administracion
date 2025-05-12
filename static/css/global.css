@@ -168,7 +168,7 @@ form {
     margin: 40px auto;
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 4px 8px rgb(143, 50, 50);
 }
 
 /* Estilos de la tabla */
@@ -401,4 +401,24 @@ th, td {
     resize: none;  /* Evita que el usuario cambie el tamaño */
     height: 40px;  /* Misma altura que un input normal */
     overflow: hidden; /* Oculta el scrollbar si no es necesario */
+}
+
+.form-inline {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* espacio entre label e input */
+}
+
+/* Ajustar ancho del label para que quede alineado */
+.form-inline label {
+    min-width: 150px;
+    text-align: right;
+    margin-bottom: 0;
+}
+
+/* Los inputs deben ocupar el resto del espacio */
+.form-inline input,
+.form-inline select,
+.form-inline textarea {
+    flex: 1;
 }
