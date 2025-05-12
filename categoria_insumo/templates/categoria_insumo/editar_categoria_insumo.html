@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'categoria_insumo/css/styles.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2 class="titulo">Editar Categoría: {{ categoria.name }}</h2>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="{{ form.name.id_for_label }}">Nombre</label>
+      {{ form.name }}
+      <span class="input-border"></span>
+      {% if form.name.errors %}
+        <div class="text-danger">{{ form.name.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label for="{{ form.description.id_for_label }}">Descripción</label>
+      {{ form.description }}
+      <span class="input-border"></span>
+      {% if form.description.errors %}
+        <div class="text-danger">{{ form.description.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="botones-container">
+      <a href="{% url 'categoria_insumo_list' %}" class="btn-cancelar">Cancelar</a>
+      <button type="submit" class="btn-submit">Guardar cambios</button>
+    </div>
+
+
+  </form>
+</div>
+{% endblock %}
