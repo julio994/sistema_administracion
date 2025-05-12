@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3>Eliminar Categoría</h3>
+  <p>¿Estás seguro que deseas eliminar la categoría <strong>{{ categoria.name }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <a href="{% url 'categoria_producto_list' %}" class="btn btn-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+  </form>
+</div>
+{% endblock %}
