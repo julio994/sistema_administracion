@@ -11,6 +11,7 @@ class CategoriaGasto(models.Model):
         return self.nombre
 
 class Gasto(models.Model):
+    establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     fecha = models.DateTimeField(auto_now_add=True)
     categoria = models.ForeignKey(CategoriaGasto, on_delete=models.CASCADE, related_name="compra_insumos")
     nombre_gasto = models.CharField(max_length=100, verbose_name="nombre")

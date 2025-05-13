@@ -94,8 +94,9 @@
                             
                             {% if articulo.complemento and articulo.complemento.subproductos.all %}
                                 <button type="button" class="btn-toggle-subproductos" onclick="toggleLista(this)">
-                                    Complemento
+                                    Complementar
                                 </button>
+
                                 <ul class="lista-subproductos hidden">
                                     {% for subproducto in articulo.complemento.subproductos.all %}
                                         <li class="lista"
@@ -107,7 +108,7 @@
                                     {% endfor %}
                                 </ul>
                             {% endif %}
-                        
+
                             
                             
                             {% if articulo.adicional %}
