@@ -88,44 +88,41 @@
                                 <h3 class="precio-card">${{ articulo.precio }}</h3>
                             </div>
                         </div>
-                        <div class="flip-card-back">
-                            <h3 class="titulo-back">{{ articulo.nombre }}</h3>
-                        
-                            
-                            {% if articulo.complemento and articulo.complemento.subproductos.all %}
-                                <button type="button" class="btn-toggle-subproductos" onclick="toggleLista(this)">
-                                    Complementar
-                                </button>
+                       <div class="flip-card-back">
+    <h3 class="titulo-back">{{ articulo.nombre }}</h3>
+    
+    {% if articulo.complemento and articulo.complemento.subproductos.all %}
+        <button type="button" class="btn-toggle-subproductos" onclick="toggleLista(this)">
+            Complementos <span class="badge">{{ articulo.complemento.subproductos.all|length }}</span>
+        </button>
 
-                                <ul class="lista-subproductos hidden">
-                                    {% for subproducto in articulo.complemento.subproductos.all %}
-                                        <li class="lista"
-                                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.insumo }}', '{{ subproducto.precio }}')"
-                                            data-id="{{ subproducto.id }}"
-                                            data-precio="{{ subproducto.precio }}">
-                                            {{ subproducto.insumo }}
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-
-                            
-                            
-                            {% if articulo.adicional %}
-                                <button type="button" class="btn-toggle-productoadicionales" onclick="event.stopPropagation(); toggleLista(this);">
-                                    Productoadicionales
-                                </button>
-                                <ul class="lista-productoadicionales hidden" data-id-articulo="{{ articulo.id }}">
-                                    {% for producto_adicional in articulo.adicional.producto_adicional.all %}
-                                        <li class="lista"
-                                            onclick="agregarFilaDesdeListaAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')">
-                                            {{ producto_adicional.nombre }}
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-
-                        </div>
+        <ul class="lista-subproductos">
+            {% for subproducto in articulo.complemento.subproductos.all %}
+                <li class="lista"
+                    onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.insumo }}', '{{ subproducto.precio }}')"
+                    data-id="{{ subproducto.id }}"
+                    data-precio="{{ subproducto.precio }}">
+                    {{ subproducto.insumo }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    {% if articulo.adicional %}
+        <button type="button" class="btn-toggle-productoadicionales" onclick="event.stopPropagation(); toggleLista(this);">
+            Adicionales <span class="badge">{{ articulo.adicional.producto_adicional.all|length }}</span>
+        </button>
+        <ul class="lista-productoadicionales" data-id-articulo="{{ articulo.id }}">
+            {% for producto_adicional in articulo.adicional.producto_adicional.all %}
+                <li class="lista"
+                    onclick="agregarFilaDesdeListaAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')"
+                    data-precio="{{ producto_adicional.precio }}">
+                    {{ producto_adicional.nombre }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
                     </div>
                 </div>
             {% endfor %}
@@ -173,209 +170,288 @@
             </select>
         </div>
         <div class="mb-2">
-            <label class="label-tabla">Subtotal</label>
-            <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
-                   value="{{ form.sub_total.value|default_if_none:'0.00' }}" 
-                   class="border p-1 text-xs w-full text-right subtotal-input" readonly>
-        </div>
+    <label class="label-tabla">Subtotal</label>
+    <input type="text" id="subtotal" name="{{ form.sub_total.html_name }}" 
+           value="{{ form.sub_total.value|default_if_none:'0.00' }}" 
+           class="border p-1 text-xs w-full text-right subtotal-input" readonly>
+</div>
         
         <!-- Formset de PedidoArticulo -->
         {{ formset.management_form }}
 
-        <table class="w-full border-collapse text-xs">
-            <thead>
-                <tr class="titulos-tabla">
-                    <th class="p-1">Artículo</th>
-                    <th class="p-1">Subproducto</th>
-                    <th class="p-1">Adicional</th>  <th class="p-1">Valor</th>
-                    <th class="p-1">Cant.</th>
-                    <th class="p-1">Total</th>
-                </tr>
-            </thead>
-            <tbody id="tabla-articulos">
-                {% for form in formset %}
-                <tr class="border-b detalle-form-row {% if form.instance.pk %}visible{% else %}d-none{% endif %}" data-form-index="{{ forloop.counter0 }}">
-                    <td class="p-1 campo_tabla">
-                        {% if form.instance.pk %}
-                            <span class="articulo-nombre text-xs">
-                                {{ form.instance.articulo.nombre }}
-                            </span>
-                            {{ form.articulo }}
-                        {% else %}
-                            {{ form.articulo }}
-                        {% endif %}
-                        {{ form.id }}
-                    </td>
-                    <td class="p-1 campo_tabla">
-                        {{ form.subproducto }}
-                    </td>
-                    <td class="p-1 campo_tabla">
-                        {{ form.adicional }}
-                    </td>
-                    <td class="p-1 campo_tabla">
-                        <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
-                    </td>
-                    <td class="p-1 campo_tabla">
-                        <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:'' }}" class="border p-1 text-xs w-12 cantidad-input">
-                    </td>
-                    <td class="p-1 campo_tabla">
-                        <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
-                    </td>
-                    
-                    
-                    
-                </tr>
-               
-              
-                {% endfor %}
-            </tbody>
-        </table>
-        
+       <table class="w-full border-collapse text-xs">
+    <thead>
+        <tr class="titulos-tabla">
+            <th class="p-1">Artículo</th>
+            <th class="p-1">Subproducto</th>
+            <th class="p-1">Adicional</th>
+            <th class="p-1">Valor</th>
+            <th class="p-1">Cant.</th>
+            <th class="p-1">Total</th>
+        </tr>
+    </thead>
+    <tbody id="tabla-articulos">
+        {% for form in formset %}
+        <tr class="border-b detalle-form-row {% if form.instance.pk %}visible{% else %}d-none{% endif %}" 
+            data-form-index="{{ forloop.counter0 }}"
+            data-articulo-id="{% if form.instance.articulo %}{{ form.instance.articulo.id }}{% endif %}"
+            data-adicional-id="{% if form.instance.adicional %}{{ form.instance.adicional.id }}{% endif %}">
+            <td class="p-1 campo_tabla">
+                {% if form.instance.pk %}
+                    <span class="articulo-nombre text-xs">
+                        {{ form.instance.articulo.nombre }}
+                    </span>
+                    {{ form.articulo }}
+                {% else %}
+                    {{ form.articulo }}
+                {% endif %}
+                {{ form.id }}
+            </td>
+            <td class="p-1 campo_tabla">
+                {{ form.subproducto }}
+            </td>
+            <td class="p-1 campo_tabla">
+                {{ form.adicional }}
+            </td>
+            <td class="p-1 campo_tabla">
+                <input type="text" name="{{ form.valor.html_name }}" value="{{ form.valor.value|default_if_none:'' }}" class="border p-1 text-xs w-16 valor-input">
+            </td>
+            <td class="p-1 campo_tabla">
+                <input type="number" name="{{ form.cantidad.html_name }}" value="{{ form.cantidad.value|default_if_none:'' }}" class="border p-1 text-xs w-12 cantidad-input">
+            </td>
+            <td class="p-1 campo_tabla">
+                <input type="text" name="{{ form.total.html_name }}" value="{{ form.total.value|default_if_none:'' }}" class="border p-1 text-xs w-full text-right total-input" readonly>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
     
-        <button type="submit" name="guardar" class="boton_guardar">Guardar Cambios</button>
-        <button type="submit" name="pagar" class="boton_pagar">Pagar Pedido</button>
+        <div class="flex gap-2 justify-end mt-2">
+    <button type="submit" name="guardar" class="boton_guardar">Guardar Cambios</button>
+    <button type="submit" name="pagar" class="boton_pagar">Pagar Pedido</button>
+</div>
     </form>
   </div>
 </div>
 <script>
-    let currentFormIndex = 0;
+   let currentFormIndex = 0;
 
-    document.addEventListener("DOMContentLoaded", function() {
-        function calcularTotal(row) {
-            let valorInput = row.querySelector('.valor-input');
-            let cantidadInput = row.querySelector('.cantidad-input');
-            let totalInput = row.querySelector('.total-input');
-        
-            let valor = parseInt(valorInput.value) || 0;
-            let cantidad = parseInt(cantidadInput.value) || 0;
-            let total = valor * cantidad;
-        
-            totalInput.value = total;
-            calcularSubtotal();
-        }
-
-        function calcularSubtotal() {
-            let totalInputs = document.querySelectorAll('.total-input');
-            let subtotal = 0;
-        
-            totalInputs.forEach(input => {
-                let inputValue = parseInt(input.value);
-                if (!isNaN(inputValue)) {
-                    subtotal += inputValue;
-                }
-            });
-        
-            let subtotalInput = document.getElementById('subtotal');
-            if (subtotalInput) {
-                subtotalInput.value = subtotal;
-            } else {
-                console.error("Element with id 'subtotal' not found.");
-            }
-
-            actualizarTotalPedido(); // sincroniza con el total dinámico
-        }
-
-        document.querySelectorAll('.valor-input, .cantidad-input').forEach(input => {
-            input.addEventListener('input', function() {
-                let row = this.closest('tr');
-                calcularTotal(row);
-            });
-        });
-
+document.addEventListener("DOMContentLoaded", function() {
+    // Calcular subtotal inicialmente
+    calcularSubtotal();
+    
+    // Observer para detectar cambios en los valores de las filas
+    const observer = new MutationObserver(function(mutations) {
         calcularSubtotal();
-
-        // Eliminar fila desde tabla de pedido
-        document.getElementById('pedido-detalle-table')?.addEventListener('click', e => {
-            if (e.target.classList.contains('delete-row')) {
-                const row = e.target.closest('tr');
-                row.classList.add('d-none');
-                row.querySelectorAll('input, select').forEach(input => {
-                    if (input.tagName === 'SELECT') input.selectedIndex = 0;
-                    else input.value = '';
-                });
-                actualizarTotalPedido();
-            }
+    });
+    
+    // Observar cambios en todos los inputs de total
+    document.querySelectorAll('.total-input').forEach(input => {
+        observer.observe(input, { 
+            attributes: true, 
+            attributeFilter: ['value'],
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+        
+        // También vigilar cuando cambia el value directamente
+        input.addEventListener('change', calcularSubtotal);
+    });
+    
+    // Escuchar eventos de input en valores y cantidades
+    document.querySelectorAll('.valor-input, .cantidad-input').forEach(input => {
+        input.addEventListener('input', function() {
+            let row = this.closest('tr');
+            calcularTotal(row);
         });
     });
 
-    function actualizarTotalPedido() {
-        let total = 0;
-        document.querySelectorAll('input[name$="-valor"]').forEach(input => {
-            total += parseFloat(input.value) || 0;
-        });
+    // Eliminar fila desde tabla de pedido
+    document.getElementById('tabla-articulos')?.addEventListener('click', e => {
+        if (e.target.classList.contains('delete-row')) {
+            const row = e.target.closest('tr');
+            row.classList.add('d-none');
+            row.classList.remove('visible');
+            row.querySelectorAll('input, select').forEach(input => {
+                if (input.tagName === 'SELECT') input.selectedIndex = 0;
+                else input.value = '';
+            });
+            calcularSubtotal(); // Actualizar subtotal después de eliminar
+        }
+    });
+    
+    // Interceptar funciones que añaden artículos para recalcular después
+    const funciones = [
+        'agregarArticuloDirecto', 
+        'agregarSubproducto', 
+        'agregarFilaDesdeListaAdicional',
+        'llenarFilaPedido',
+        'llenarFilaSubproducto',
+        'toggleLista'
+    ];
+    
+    funciones.forEach(nombreFuncion => {
+        const originalFn = window[nombreFuncion];
+        if (typeof originalFn === 'function') {
+            window[nombreFuncion] = function() {
+                const result = originalFn.apply(this, arguments);
+                setTimeout(calcularSubtotal, 50); // Pequeño retraso para asegurar que se completen otros cambios
+                return result;
+            };
+        }
+    });
+});
 
-        const totalDisplay = document.getElementById('total-dinamico');
-        const totalInput = document.getElementById('id_total');
-        if (totalDisplay) totalDisplay.textContent = total.toFixed(2);
-        if (totalInput) totalInput.value = total.toFixed(2);
+// Función unificada de cálculo de subtotal
+function calcularSubtotal() {
+    console.log("Calculando subtotal...");
+    let totalInputs = document.querySelectorAll('.total-input');
+    let subtotal = 0;
+    
+    totalInputs.forEach(input => {
+        // Solo considerar inputs en filas visibles (que no tengan clase d-none)
+        if (!input.closest('tr').classList.contains('d-none')) {
+            const valor = parseFloat(input.value) || 0;
+            subtotal += valor;
+            console.log(`Sumando: ${valor}, Subtotal actual: ${subtotal}`);
+        }
+    });
+    
+    // Actualizar el campo subtotal
+    const subtotalInput = document.getElementById('subtotal');
+    if (subtotalInput) {
+        subtotalInput.value = subtotal.toFixed(2);
+        console.log(`Subtotal final: ${subtotal.toFixed(2)}`);
+        
+        // Disparar un evento para notificar que el valor ha cambiado
+        const event = new Event('change', { bubbles: true });
+        subtotalInput.dispatchEvent(event);
+        
+        // Actualizar también el total dinámico si existe
+        actualizarTotalPedido();
     }
+}
 
-    function seleccionarCliente(clienteId, clienteNombre) {
-        const clienteSelect = document.getElementById('cliente-select');
-        for (let i = 0; i < clienteSelect.options.length; i++) {
-            if (clienteSelect.options[i].value == clienteId) {
-                clienteSelect.selectedIndex = i;
-                break;
+// Función unificada para calcularTotal con mejor manejo de decimales
+function calcularTotal(row) {
+    const valorInput = row.querySelector('.valor-input');
+    const cantidadInput = row.querySelector('.cantidad-input');
+    const totalInput = row.querySelector('.total-input');
+    
+    if (valorInput && cantidadInput && totalInput) {
+        const valor = parseFloat(valorInput.value) || 0;
+        const cantidad = parseFloat(cantidadInput.value) || 0;
+        const total = valor * cantidad;
+        
+        // Actualizar el total de la fila con formato de 2 decimales
+        totalInput.value = total.toFixed(2);
+        
+        // Recalcular el subtotal
+        calcularSubtotal();
+    }
+}
+
+// Función para actualizar el total del pedido
+function actualizarTotalPedido() {
+    // Leer directamente desde el subtotal que ya hemos calculado
+    const subtotalInput = document.getElementById('subtotal');
+    const total = parseFloat(subtotalInput?.value) || 0;
+    
+    // Actualizar elementos del total si existen
+    const totalDisplay = document.getElementById('total-dinamico');
+    const totalInput = document.getElementById('id_total');
+    
+    if (totalDisplay) totalDisplay.textContent = total.toFixed(2);
+    if (totalInput) totalInput.value = total.toFixed(2);
+}
+
+function seleccionarCliente(clienteId, clienteNombre) {
+    const clienteSelect = document.getElementById('cliente-select');
+    for (let i = 0; i < clienteSelect.options.length; i++) {
+        if (clienteSelect.options[i].value == clienteId) {
+            clienteSelect.selectedIndex = i;
+            break;
+        }
+    }
+}
+
+function agregarArticuloDirecto(articuloId, articuloNombre, precioArticulo) {
+    let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
+    let primeraFilaOculta = null;
+
+    // Primero, verifica si el artículo ya existe en una fila visible (sin subproducto)
+    for (let fila of filas) {
+        if (fila.classList.contains('visible')) {
+            let inputArticulo = fila.querySelector("[name$='-articulo']");
+            let inputSubproducto = fila.querySelector("[name$='-subproducto']");
+            let inputAdicional = fila.querySelector("[name$='-adicional']");
+            let inputCantidad = fila.querySelector("[name$='-cantidad']");
+            let valorInput = fila.querySelector("[name$='-valor']");
+            let totalInput = fila.querySelector("[name$='-total']");
+
+            // Verificar que sea el artículo base sin subproducto ni adicional
+            if (
+                inputArticulo.value == articuloId && 
+                (!inputSubproducto || !inputSubproducto.value) && 
+                (!inputAdicional || !inputAdicional.value)
+            ) {
+                let cantidadActual = parseFloat(inputCantidad.value) || 0;
+                inputCantidad.value = cantidadActual + 1;
+                totalInput.value = (parseFloat(valorInput.value) * parseFloat(inputCantidad.value)).toFixed(2);
+                calcularSubtotal();
+                return;
             }
         }
+        // Busca la primera fila que NO sea visible
+        if (!fila.classList.contains('visible') && !primeraFilaOculta) {
+            primeraFilaOculta = fila;
+        }
     }
 
-    function agregarArticuloDirecto(articuloId, articuloNombre, precioArticulo) {
-        let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
-        let primeraFilaOculta = null;
-    
-        // Primero, verifica si el artículo ya existe en una fila visible (sin subproducto)
-        for (let fila of filas) {
-            if (fila.classList.contains('visible')) {
-                let inputArticulo = fila.querySelector("[name$='-articulo']");
-                let inputSubproducto = fila.querySelector("[name$='-subproducto']");
-                let inputCantidad = fila.querySelector("[name$='-cantidad']");
-                let valorInput = fila.querySelector("[name$='-valor']");
-                let totalInput = fila.querySelector("[name$='-total']");
-    
-                if (inputArticulo.value == articuloId && (!inputSubproducto || !inputSubproducto.value)) {
-                    let cantidadActual = parseInt(inputCantidad.value) || 0;
-                    inputCantidad.value = cantidadActual + 1;
-                    totalInput.value = (parseFloat(valorInput.value) * parseInt(inputCantidad.value)).toFixed(2);
-                    calcularSubtotal();
-                    return;
-                }
-            }
-            // Busca la primera fila que NO sea visible (d-none)
-            if (!fila.classList.contains('visible') && !primeraFilaOculta) {
-                primeraFilaOculta = fila;
-            }
-        }
-    
-        // Si encontramos una fila oculta, la hacemos visible y la llenamos
-        if (primeraFilaOculta) {
-            primeraFilaOculta.classList.remove('d-none');
-            primeraFilaOculta.classList.add('visible');
-            llenarFilaPedido(primeraFilaOculta, articuloId, precioArticulo);
-        } else {
-            alert("No hay más espacio en la tabla");
-        }
+    // Si encontramos una fila oculta, la hacemos visible y la llenamos
+    if (primeraFilaOculta) {
+        primeraFilaOculta.classList.remove('d-none');
+        primeraFilaOculta.classList.add('visible');
+        primeraFilaOculta.setAttribute('data-articulo-id', articuloId);
+        llenarFilaPedido(primeraFilaOculta, articuloId, precioArticulo);
+    } else {
+        alert("No hay más espacio en la tabla");
     }
+}
+
+function llenarFilaPedido(fila, articuloId, precioArticulo) {
+    let inputArticulo = fila.querySelector("[name$='-articulo']");
+    let inputCantidad = fila.querySelector("[name$='-cantidad']");
+    let valorInput = fila.querySelector("[name$='-valor']");
+    let totalInput = fila.querySelector("[name$='-total']");
     
-    function llenarFilaPedido(fila, articuloId, precioArticulo) {
-        let inputArticulo = fila.querySelector("[name$='-articulo']");
-        let inputCantidad = fila.querySelector("[name$='-cantidad']");
-        let valorInput = fila.querySelector("[name$='-valor']");
-        let totalInput = fila.querySelector("[name$='-total']");
-        let optionsArticulo = Array.from(inputArticulo.options);
-        let optionEncontrada = optionsArticulo.find(option => option.value == articuloId);
+    // Limpiar posibles valores de subproducto o adicional
+    let inputSubproducto = fila.querySelector("[name$='-subproducto']");
+    let inputAdicional = fila.querySelector("[name$='-adicional']");
     
-        if (optionEncontrada) {
-            inputArticulo.value = articuloId;
-        }
-    
-        inputCantidad.value = 1;
-        valorInput.value = parseInt(precioArticulo);
-        totalInput.value = parseInt(precioArticulo);
-        calcularTotal(fila); // Recalcular el total de la fila y el subtotal general
+    if (inputSubproducto) inputSubproducto.value = '';
+    if (inputAdicional) inputAdicional.value = '';
+
+    let optionsArticulo = Array.from(inputArticulo.options);
+    let optionEncontrada = optionsArticulo.find(option => option.value == articuloId);
+
+    if (optionEncontrada) {
+        inputArticulo.value = articuloId;
     }
+
+    inputCantidad.value = 1;
+    valorInput.value = parseFloat(precioArticulo).toFixed(2);
+    totalInput.value = parseFloat(precioArticulo).toFixed(2);
     
-    function agregarSubproducto(articuloId, subproductoId, nombreCompleto, precioSubproducto) {
+    // Añadir clase para identificar fila principal
+    fila.classList.add('fila-principal');
+    
+    calcularTotal(fila); // Recalcular el total de la fila y el subtotal general
+}
+
+function agregarSubproducto(articuloId, subproductoId, nombreCompleto, precioSubproducto) {
     let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
     let filaDisponible = null;
     let subproductoEncontrado = false;
@@ -393,12 +469,12 @@
             let totalInput = fila.querySelector("[name$='-total']");
 
             if (inputArticulo.value == articuloId && inputSubproducto.value == subproductoId) {
-                let cantidadActual = parseInt(inputCantidad.value) || 0;
+                let cantidadActual = parseFloat(inputCantidad.value) || 0;
                 inputCantidad.value = cantidadActual + 1;
                 // Recalculate valor and total based on the updated quantity
                 const valorUnitario = precioBaseArticulo + parseFloat(precioSubproducto);
                 valorInput.value = valorUnitario.toFixed(2); // Update valor with combined price
-                totalInput.value = (valorUnitario * parseInt(inputCantidad.value)).toFixed(2);
+                totalInput.value = (valorUnitario * parseFloat(inputCantidad.value)).toFixed(2);
                 calcularSubtotal();
                 subproductoEncontrado = true;
                 return;
@@ -413,6 +489,8 @@
     if (!subproductoEncontrado && filaDisponible) {
         filaDisponible.classList.remove('d-none');
         filaDisponible.classList.add('visible');
+        filaDisponible.setAttribute('data-articulo-id', articuloId);
+        filaDisponible.setAttribute('data-subproducto-id', subproductoId);
         // Pass the base article price to the filling function
         llenarFilaSubproducto(filaDisponible, articuloId, subproductoId, nombreCompleto, precioSubproducto, precioBaseArticulo);
     } else if (!subproductoEncontrado && !filaDisponible) {
@@ -426,6 +504,10 @@ function llenarFilaSubproducto(fila, articuloId, subproductoId, nombreCompleto, 
     let valorInput = fila.querySelector("[name$='-valor']");
     let cantidadInput = fila.querySelector("[name$='-cantidad']");
     let totalInput = fila.querySelector("[name$='-total']");
+    
+    // Limpiar posible valor de adicional
+    let inputAdicional = fila.querySelector("[name$='-adicional']");
+    if (inputAdicional) inputAdicional.value = '';
     
     let optionsArticulo = Array.from(inputArticulo.options);
     let optionEncontradaArticulo = optionsArticulo.find(option => option.value == articuloId);
@@ -446,108 +528,231 @@ function llenarFilaSubproducto(fila, articuloId, subproductoId, nombreCompleto, 
     valorInput.value = precioTotalArticuloSubproducto.toFixed(2); // Set valor to combined price
     totalInput.value = precioTotalArticuloSubproducto.toFixed(2); // Initial total is the combined price for 1 quantity
 
+    // Añadir clases para estilo de sub-fila
+    fila.classList.add('fila-subproducto');
+    fila.style.backgroundColor = '#f8f9fa';
+
     calcularTotal(fila); // Recalculate the total for the row and the overall subtotal
 }
-    function filtrarProductos(categoriaId) {
-        const tarjetas = document.querySelectorAll('.flip-card');
-        tarjetas.forEach(tarjeta => {
-            const tarjetaCategoria = tarjeta.getAttribute('data-categoria');
-            tarjeta.style.display = tarjetaCategoria == categoriaId ? 'block' : 'none';
-        });
-    }
 
-    function toggleLista(button) {
-        const lista = button.nextElementSibling;
-        lista.classList.toggle('hidden');
-        const listaEsComplemento = lista.classList.contains('lista-subproductos');
-        button.textContent = lista.classList.contains('hidden') ?
-            (listaEsComplemento ? 'Complemento' : 'Productoadicionales') :
-            'Ocultar';
-    }
+function filtrarProductos(categoriaId) {
+    const tarjetas = document.querySelectorAll('.flip-card');
+    tarjetas.forEach(tarjeta => {
+        const tarjetaCategoria = tarjeta.getAttribute('data-categoria');
+        tarjeta.style.display = tarjetaCategoria == categoriaId ? 'block' : 'none';
+    });
+}
+
+function toggleLista(button) {
+    const lista = button.nextElementSibling;
+    button.classList.toggle('active');
+    lista.classList.toggle('show');
     
-    function agregarFilaDesdeListaAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
-        let filasVisibles = document.querySelectorAll("#tabla-articulos tr.detalle-form-row.visible");
-        let filaAdicionalEncontrada = null;
-    
-        // Buscar si ya existe una fila VISIBLE con el MISMO artículo Y el MISMO adicional
-        for (let fila of filasVisibles) {
-            let inputArticulo = fila.querySelector("[name$='-articulo']");
-            let inputAdicional = fila.querySelector("[name$='-adicional']");
-            let inputCantidad = fila.querySelector("[name$='-cantidad']");
-            let valorInput = fila.querySelector("[name$='-valor']");
-            let totalInput = fila.querySelector("[name$='-total']");
-    
-            // Solo considerar filas que YA TIENEN un adicional
-            if (inputArticulo.value == articuloId && inputAdicional.value == adicionalId && inputAdicional.value !== '') {
-                let cantidadActual = parseInt(inputCantidad.value) || 0;
-                inputCantidad.value = cantidadActual + 1;
-                const tarjetaArticulo = document.querySelector(`.flip-card-front[data-id="${articuloId}"]`);
-                const precioBaseArticulo = parseFloat(tarjetaArticulo?.dataset?.precio) || 0;
-                const valorUnitario = precioBaseArticulo + parseFloat(adicionalPrecio);
-                valorInput.value = valorUnitario.toFixed(2);
-                totalInput.value = (valorUnitario * parseInt(inputCantidad.value)).toFixed(2);
-                calcularSubtotal();
-                filaAdicionalEncontrada = fila;
-                break;
-            }
+    // Cerrar otras listas del mismo tipo
+    const allLists = document.querySelectorAll('.lista-subproductos, .lista-productoadicionales');
+    allLists.forEach(otherList => {
+        if (otherList !== lista && otherList.classList.contains('show')) {
+            otherList.classList.remove('show');
+            otherList.previousElementSibling.classList.remove('active');
         }
+    });
+}
+
+function agregarFilaDesdeListaAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
+    // Buscar si ya existe una fila principal para este artículo
+    let filaPrincipal = null;
+    let filaAdicionalExistente = null;
+    let filasVisibles = document.querySelectorAll("#tabla-articulos tr.detalle-form-row.visible");
     
-        // Si NO se encontró una fila con el MISMO artículo Y adicional, crear una nueva
-        if (!filaAdicionalEncontrada) {
-            let filasOcultas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row.d-none");
-            let filaDisponible = filasOcultas[0];
-    
-            if (filaDisponible) {
-                filaDisponible.classList.remove('d-none');
-                filaDisponible.classList.add('visible');
-                llenarFilaAdicionalTabla(filaDisponible, articuloId, adicionalId, adicionalNombre, adicionalPrecio);
-            } else {
-                alert("No hay más espacio en la tabla para agregar el producto adicional.");
-            }
-        }
-    
-        // Ocultar la lista después de seleccionar un adicional
-        const listaAdicionales = document.querySelector(`.flip-card-back [data-id-articulo="${articuloId}"] .lista-productoadicionales`);
-        if (listaAdicionales && !listaAdicionales.classList.contains('hidden')) {
-            listaAdicionales.classList.add('hidden');
-            const botonToggle = listaAdicionales.previousElementSibling;
-            if (botonToggle && botonToggle.classList.contains('btn-toggle-productoadicionales')) {
-                botonToggle.textContent = 'Productoadicionales';
-            }
-        }
-    }
-    
-    function llenarFilaAdicionalTabla(fila, articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
+    // Buscar fila principal del artículo (sin adicional)
+    for (let fila of filasVisibles) {
         let inputArticulo = fila.querySelector("[name$='-articulo']");
         let inputAdicional = fila.querySelector("[name$='-adicional']");
-        let valorInput = fila.querySelector("[name$='-valor']");
-        let cantidadInput = fila.querySelector("[name$='-cantidad']");
-        let totalInput = fila.querySelector("[name$='-total']");
-        let optionsArticulo = Array.from(inputArticulo.options);
-        let optionEncontradaArticulo = optionsArticulo.find(option => option.value == articuloId);
-        let optionsAdicional = Array.from(inputAdicional.options);
-        let optionEncontradaAdicional = optionsAdicional.find(option => option.value == adicionalId);
-    
-        if (optionEncontradaArticulo) {
-            inputArticulo.value = articuloId;
-            const tarjetaArticulo = document.querySelector(`.flip-card-front[data-id="${articuloId}"]`);
-            const precioBaseArticulo = parseFloat(tarjetaArticulo?.dataset?.precio) || 0;
-    
-            if (optionEncontradaAdicional) {
-                inputAdicional.value = adicionalId;
-                cantidadInput.value = 1;
-                const valorUnitario = precioBaseArticulo + parseFloat(adicionalPrecio);
-                valorInput.value = valorUnitario.toFixed(2);
-                totalInput.value = valorUnitario.toFixed(2);
-                calcularTotal(fila);
-            } else {
-                console.error(`No se encontró la opción del adicional con ID: ${adicionalId}`);
-            }
-        } else {
-            console.error(`No se encontró la opción del artículo con ID: ${articuloId}`);
+        
+        // Comprobar si ya existe este adicional específico
+        if (inputArticulo.value == articuloId && inputAdicional && inputAdicional.value == adicionalId) {
+            filaAdicionalExistente = fila;
+            break;
+        }
+        
+        // Guardar referencia a la fila principal si la encontramos
+        if (inputArticulo.value == articuloId && (!inputAdicional || inputAdicional.value === '')) {
+            filaPrincipal = fila;
         }
     }
     
+    // Si ya existe este adicional, incrementar cantidad
+    if (filaAdicionalExistente) {
+        let cantidadInput = filaAdicionalExistente.querySelector("[name$='-cantidad']");
+        let valorInput = filaAdicionalExistente.querySelector("[name$='-valor']");
+        let totalInput = filaAdicionalExistente.querySelector("[name$='-total']");
+        
+        let cantidadActual = parseFloat(cantidadInput.value) || 0;
+        cantidadInput.value = cantidadActual + 1;
+        totalInput.value = (parseFloat(valorInput.value) * parseFloat(cantidadInput.value)).toFixed(2);
+        calcularSubtotal();
+        return;
+    }
+    
+    // Si no existe fila principal, crearla primero
+    if (!filaPrincipal) {
+        const tarjetaArticulo = document.querySelector(`.flip-card-front[data-id="${articuloId}"]`);
+        const precioBaseArticulo = parseFloat(tarjetaArticulo?.dataset?.precio) || 0;
+        
+        // Crear fila principal
+        filaPrincipal = agregarFilaArticulo(articuloId, precioBaseArticulo);
+    }
+    
+    // Ahora agregar la fila de adicional como sub-fila
+    if (filaPrincipal) {
+        agregarFilaAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio, filaPrincipal);
+    }
+}
+
+function agregarFilaArticulo(articuloId, precioArticulo) {
+    let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
+    let filaDisponible = null;
+    
+    // Buscar primera fila oculta
+    for (let fila of filas) {
+        if (!fila.classList.contains('visible')) {
+            filaDisponible = fila;
+            break;
+        }
+    }
+    
+    if (filaDisponible) {
+        filaDisponible.classList.remove('d-none');
+        filaDisponible.classList.add('visible');
+        filaDisponible.setAttribute('data-articulo-id', articuloId);
+        
+        // Llenar datos básicos del artículo
+        let inputArticulo = filaDisponible.querySelector("[name$='-articulo']");
+        let inputCantidad = filaDisponible.querySelector("[name$='-cantidad']");
+        let valorInput = filaDisponible.querySelector("[name$='-valor']");
+        let totalInput = filaDisponible.querySelector("[name$='-total']");
+        
+        // Limpiar posible valor de subproducto o adicional
+        let inputSubproducto = filaDisponible.querySelector("[name$='-subproducto']");
+        let inputAdicional = filaDisponible.querySelector("[name$='-adicional']");
+        
+        if (inputSubproducto) inputSubproducto.value = '';
+        if (inputAdicional) inputAdicional.value = '';
+        
+        inputArticulo.value = articuloId;
+        inputCantidad.value = 1;
+        valorInput.value = parseFloat(precioArticulo).toFixed(2);
+        totalInput.value = parseFloat(precioArticulo).toFixed(2);
+        
+        // Añadir clase para identificar fila principal
+        filaDisponible.classList.add('fila-principal');
+        
+        calcularTotal(filaDisponible);
+        return filaDisponible;
+    } else {
+        alert("No hay más espacio en la tabla");
+        return null;
+    }
+}
+
+function agregarFilaAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio, filaPrincipal) {
+    let filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row");
+    let filaDisponible = null;
+    
+    // Buscar primera fila oculta
+    for (let fila of filas) {
+        if (!fila.classList.contains('visible')) {
+            filaDisponible = fila;
+            break;
+        }
+    }
+    
+    if (filaDisponible) {
+        filaDisponible.classList.remove('d-none');
+        filaDisponible.classList.add('visible');
+        filaDisponible.setAttribute('data-articulo-id', articuloId);
+        filaDisponible.setAttribute('data-adicional-id', adicionalId);
+        
+        // Obtener solo el precio del adicional, sin el precio base del artículo
+        const precioAdicional = parseFloat(adicionalPrecio);
+        
+        // Llenar datos del adicional
+        let inputArticulo = filaDisponible.querySelector("[name$='-articulo']");
+        let inputAdicional = filaDisponible.querySelector("[name$='-adicional']");
+        let inputSubproducto = filaDisponible.querySelector("[name$='-subproducto']");
+        let inputCantidad = filaDisponible.querySelector("[name$='-cantidad']");
+        let valorInput = filaDisponible.querySelector("[name$='-valor']");
+        let totalInput = filaDisponible.querySelector("[name$='-total']");
+        
+        // Seguimos necesitando establecer el valor del artículo para el backend
+        inputArticulo.value = articuloId;
+        inputAdicional.value = adicionalId;
+        if (inputSubproducto) inputSubproducto.value = '';
+        inputCantidad.value = 1;
+        
+        // Solo usar el precio del adicional
+        valorInput.value = precioAdicional.toFixed(2);
+        totalInput.value = precioAdicional.toFixed(2);
+        
+        // Añadir clases para estilo de sub-fila
+        filaDisponible.classList.add('fila-adicional');
+        filaDisponible.style.backgroundColor = '#f8f9fa';
+        
+        // Mover la fila debajo de la principal si existe
+        if (filaPrincipal && filaPrincipal.nextSibling) {
+            filaPrincipal.parentNode.insertBefore(filaDisponible, filaPrincipal.nextSibling);
+        }
+        
+        calcularTotal(filaDisponible);
+    } else {
+        alert("No hay más espacio en la tabla para agregar el adicional");
+    }
+}
+
+// Función para agrupar filas relacionadas
+function agruparFilas() {
+    const filas = document.querySelectorAll("#tabla-articulos tr.detalle-form-row.visible");
+    const grupos = {};
+    
+    // Crear grupos por artículo
+    filas.forEach(fila => {
+        const articuloId = fila.getAttribute('data-articulo-id');
+        if (!grupos[articuloId]) {
+            grupos[articuloId] = [];
+        }
+        grupos[articuloId].push(fila);
+    });
+    
+    // Aplicar estilos de agrupación
+    for (const articuloId in grupos) {
+        if (grupos[articuloId].length > 1) {
+            const grupo = document.createElement('tbody');
+            grupo.classList.add('grupo-filas');
+            
+            grupos[articuloId].forEach(fila => {
+                // Verificar si la fila ya tiene un padre antes de intentar eliminarla
+                if (fila.parentNode) {
+                    fila.parentNode.removeChild(fila);
+                    grupo.appendChild(fila);
+                }
+            });
+            
+            document.getElementById('tabla-articulos').appendChild(grupo);
+        }
+    }
+    
+    // Recalcular subtotal después de reagrupar
+    calcularSubtotal();
+}
+
+// Interceptar funciones estándar para asegurar que el subtotal se calcule correctamente
+window.addEventListener('load', function() {
+    calcularSubtotal();
+    
+    // Llamar a agruparFilas después de cargar la página
+    setTimeout(agruparFilas, 100);
+});
+
 </script>
 
 

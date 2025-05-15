@@ -5,7 +5,10 @@ from medida.models import Medida
 from categoria_insumo.models import Categoria_insumo
 from establecimiento.models import Establecimiento
 
+
+
 class Insumo(models.Model):
+    caja = models.ForeignKey('caja.Caja', on_delete=models.SET_NULL, null=True, blank=True)
     establecimiento = models.ForeignKey(Establecimiento, on_delete=models.CASCADE, null=True, blank=True)
     nombre = models.CharField(max_length=100)
     categoria_insumo = models.ForeignKey(Categoria_insumo, verbose_name="categoria", on_delete=models.CASCADE) 

@@ -1,424 +1,431 @@
-/* global.css */
+/* Variables y Reset */
+:root {
+  --primary-color: #1c2c30;
+  --secondary-color: #2f454a;
+  --accent-color: #02fdfd;
+  --accent-green: #02f716fb;
+  --text-light: #f8f9fa;
+  --text-dark: #0e0e0e;
+  --bg-dark: #191e1e;
+  --bg-darker: #222;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text-light);
+  background-color: #f5f5f5;
+}
+
+/* Navbar Mejorada */
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 60px;
-    background-color: #1c2c30;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--primary-color);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  box-shadow: var(--box-shadow);
 }
 
-/* Contenedor de la navegación */
 .nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    background-color: #1c2c30;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-/* Contenedor específico para el logo */
-.nav-logo {
-    display: flex;
-    align-items: center;
-    margin-right: 20px;
+.nav-logo img {
+  height: 50px;
+  width: auto;
+  transition: var(--transition);
 }
 
-/* Contenedor del dropdown */
-.dropdown {
-    position: relative;
-    display: inline-block;
+.nav-logo img:hover {
+  transform: scale(1.05);
 }
 
-/* Botón del dropdown */
-.dropdown-toggle {
-    background-color: #1c2c30;
-    color: aliceblue;
-    padding: 4px 8px;
-    font-size: 18px;
-    border: none;
-    cursor: pointer;
-    position: relative;
-    padding-bottom: 4px;
-}
-
-.dropdown-toggle:hover, .dropdown-toggle:focus, .dropdown-toggle:active {
-    background: #1c2c30;
-}
-
-.dropdown-toggle::after {
-    content: '\25BE'; /* Carácter de flecha hacia abajo */
-    margin-left: 5px;
-    vertical-align: middle;
-}
-
-/* Contenido del dropdown (oculto por defecto) */
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: #f9f9f9;
-    min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
-    left: 0; /* Alinea el dropdown a la izquierda del botón */
-}
-
-/* Estilos para los elementos del dropdown */
-.dropdown-item {
-    color: black;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-    font-size: 16px;
-}
-
-.dropdown-item:hover {
-    background-color: #ddd;
-}
-
-/* Mostrar el dropdown cuando la clase 'show' está presente */
-.dropdown-content.show {
-    display: block;
-}
-
-/* Enlaces de la barra (excepto el dropdown) */
 .nav-links {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    font-size: 18px;
-    padding: 4px 8px;
-    background: #1c2c30;
-    color: aliceblue;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .nav-link {
-    background-color: #1c2c30;
-    position: relative;
-    padding-bottom: 4px;
-    text-decoration: none; /* Para quitar el subrayado de los enlaces */
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: var(--transition);
 }
 
-/* Efecto al pasar el mouse en los enlaces principales */
-.nav-link:hover, .nav-button:hover {
-    background:  #1c2c30;
-    font-size: 18px;
-    padding: 4px 8px;
-    gap: 15px;
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+  transition: var(--transition);
 }
 
-.nav-link:focus, .nav-link:active, .nav-link.active {
-    border-bottom: 2px solid #02fdfd;
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
 }
 
-/* Estilo para cuando un enlace principal se ha seleccionado */
-.nav-link.selected {
-    border-bottom: 2px solid #02fdfd;
-    font-weight: bold;
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-color);
 }
 
-/* Formulario de cerrar sesión sin margen */
-form {
-    margin: 0;
-    padding: 0;
-    display: inline-block;
+/* Dropdown Mejorado */
+.dropdown {
+  position: relative;
 }
 
-/* Botón sin márgenes ni relleno extraño */
+.dropdown-toggle {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown-toggle::after {
+  content: '▼';
+  font-size: 0.6rem;
+  transition: var(--transition);
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  min-width: 200px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: var(--transition);
+  z-index: 100;
+}
+
+.dropdown-content.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-item {
+  color: var(--text-dark);
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  display: block;
+  transition: var(--transition);
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0;
+  color: var(--primary-color);
+}
+
+/* Botones */
 .nav-button {
-    background: #02f716fb;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    color:  #0e0e0e;
-    display: inline-block;
-    text-decoration: none; /* Para quitar el subrayado del botón si lo usas como enlace */
+  background-color: var(--accent-green);
+  color: var(--text-dark);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
+.nav-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenido Principal */
 .main-content {
-    margin-top: 60px;
-    padding: 25px;
+  margin-top: 70px;
+  padding: 2rem;
+  min-height: calc(100vh - 70px);
 }
 
-
-
-/*-----------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
-/* General ----------------------------------*/
-
-.titulo1{
-    text-align: center;
-    font-weight: bold;
-    font-family: 'Roboto', sans-serif; /* Puedes usar otra fuente si deseas */
-    font-size: 2.5rem;
-    margin-top: 2rem;
+/* Mensajes */
+.messages {
+  position: fixed;
+  top: 90px;
+  right: 2rem;
+  z-index: 100;
+  max-width: 400px;
 }
 
+.messages div {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  animation: slideIn 0.3s ease-out;
+}
 
-/* TABLAS  --------------------------------------------------------------------------------*/
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
 
+/* Títulos */
+.titulo1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.titulo1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background-color: var(--accent-color);
+}
+
+/* Tablas */
 .container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgb(143, 50, 50);
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
 }
 
-/* Estilos de la tabla */
 .table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #222;
-    border-radius: 8px;
-    overflow: hidden;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
 }
 
-/* Estilos del encabezado */
 .thead-dark {
-    background-color: #2f454a;
-    color: white;
+  background-color: var(--secondary-color);
 }
 
-/* Estilos de las celdas */
-th, td {
-    padding: 12px;
-    text-align: left;
-    border-bottom: 1px solid #555;
-    color: white;
+.table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: rgb(3, 3, 3);
 }
 
-/* Estilos de filas alternas */
+.table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  color: var(--text-dark);
+}
+
 .table-striped tbody tr:nth-child(odd) {
-    background-color: #2a2d2e;
+  background-color: #f9f9f9;
 }
 
-/* Efecto hover en filas */
 .table tbody tr:hover {
-    background-color: #305f51;
-    transition: background 0.3s ease-in-out;
+  background-color: #f0f0f0;
 }
 
-/* Botón de nueva categoría */
+/* Botones de Acción */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
 .btn-primary {
-    background: linear-gradient(to right, #385f66, #345056);
-    border: none;
-    padding: 12px 20px;
-    font-size: 1rem;
-    font-weight: bold;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s ease-in-out;
-    display: inline-block;
-    text-decoration: none;
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  color: white;
 }
 
 .btn-primary:hover {
-    background-color: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
-
 
 .boton_editar {
-    background: linear-gradient(to right, #385f66, #345056);
-    color: white;
-    padding: 6px 10px;
-    font-size: 14px;
-    font-weight: 600;
-    border: #2f454a;
-    border-radius: 6px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    display: inline-block;
-}
-
-.boton_editar:hover {
-    background-color: #003d80;
-    transform: scale(1.05);
+  background: linear-gradient(135deg, #385f66, #345056);
+  color: white;
 }
 
 .boton_eliminar {
-     background: linear-gradient(to right, #8b2e3e, #8b2e3e);
-    color: white;
-    padding: 6px 10px;
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    border-radius: 8px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    display: inline-block;
+  background: linear-gradient(135deg, #8b2e3e, #a71d2a);
+  color: white;
 }
 
-.boton_eliminar:hover {
-    background-color: #a71d2a;
-    transform: scale(1.05);
-}
-
-
-/* FORMULARIOS ----------------------------------------------------------------------*/
-
-/* Estilo general del contenedor */
+/* Formularios */
 .form-container {
-    max-width: 500px;
-    margin: 50px auto;
-    padding: 25px;
-    background-color: #191e1e;
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
 }
 
-/* Título del formulario */
-.titulo {
-    text-align: center;
-    font-size: 40px;
-    font-weight: bold;
-    color: white;
-    margin-bottom: 20px;
-}
-
-/* Contenedor de cada campo */
 .form-group {
-    position: relative;
-    margin-bottom: 20px;
+  margin-bottom: 1.5rem;
 }
 
-/* Estilos de los labels */
 .form-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #ddd;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
 }
 
-/* Estilos de los inputs y textarea con animación */
 .form-group input,
-.form-group textarea {
-    --border-height: 1px;
-    --border-before-color: rgba(221, 221, 221, 0.39);
-   
-    
-    width: 100%;
-    color: white;
-    font-size: 1rem;
-    background-color: transparent;
-    padding: 10px;
-    border: none;
-    border-bottom: var(--border-height) solid var(--border-before-color);
-    box-sizing: border-box;
-    transition: background 0.3s ease-in-out;
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
 }
 
-/* Hover en inputs */
-.form-group input:hover,
-.form-group textarea:hover {
-    background: var(--input-hovered-color);
-}
-
-/* Quitar outline por defecto */
 .form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-}
-
-/* Estilo del borde animado */
-.input-border {
-    position: absolute;
-    background: var(--border-after-color);
-    width: 0%;
-    height: 2px;
-    bottom: 0;
-    left: 0;
-    transition: width 0.3s ease-in-out;
-}
-
-/* Animación cuando el input está en focus */
-.form-group input:focus ~ .input-border,
-.form-group textarea:focus ~ .input-border {
-    width: 100%;
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 2px rgba(47, 69, 74, 0.2);
 }
 
 .botones-container {
-    display: flex;
-    justify-content: space-between; /* espacio entre los botones */
-    gap: 10px; /* espacio entre ellos */
-    margin-top: 20px;
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 
-/* Botón de enviar */
+.btn-submit,
+.btn-cancelar {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
 .btn-submit {
-    width: 100%;
-    background: linear-gradient(to right, #385f66, #345056);
-    color: white;
-    border: none;
-    padding: 12px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.3s ease-in-out;
-}
-
-/* Efecto hover en el botón */
-.btn-submit:hover {
-    background-color: #0056b3;
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  color: white;
 }
 
 .btn-cancelar {
-    width: 100%;
-    background: linear-gradient(to right, #385f66, #345056);
-    color: white;
-    border: none;
-    padding: 12px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.3s ease-in-out;
-    text-align: center;
-    display: inline-block;
-    text-decoration: none;
+  background: #f0f0f0;
+  color: var(--text-dark);
+  text-align: center;
 }
 
+.btn-submit:hover,
+.btn-cancelar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
 
 /* Responsive */
-@media (max-width: 600px) {
-    .form-container {
-        width: 90%;
-    }
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+    height: 60px;
+  }
+  
+  .nav-container {
+    flex-direction: column;
+    padding: 0.5rem 0;
+  }
+  
+  .nav-logo {
+    margin-bottom: 0.5rem;
+  }
+  
+  .nav-links {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .main-content {
+    padding: 1rem;
+  }
+  
+  .container,
+  .form-container {
+    padding: 1rem;
+  }
+  
+  .table th,
+  .table td {
+    padding: 0.75rem;
+  }
+  
+  .botones-container {
+    flex-direction: column;
+  }
 }
 
-/* Ajustar el tamaño del textarea */
-.form-group textarea {
-    resize: none;  /* Evita que el usuario cambie el tamaño */
-    height: 40px;  /* Misma altura que un input normal */
-    overflow: hidden; /* Oculta el scrollbar si no es necesario */
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.form-inline {
-    display: flex;
-    align-items: center;
-    gap: 15px; /* espacio entre label e input */
-}
-
-/* Ajustar ancho del label para que quede alineado */
-.form-inline label {
-    min-width: 150px;
-    text-align: right;
-    margin-bottom: 0;
-}
-
-/* Los inputs deben ocupar el resto del espacio */
-.form-inline input,
-.form-inline select,
-.form-inline textarea {
-    flex: 1;
+.animated {
+  animation: fadeIn 0.5s ease forwards;
 }

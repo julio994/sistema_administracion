@@ -1,599 +1,659 @@
+/* Estilos Base y Reset */
+:root {
+  --primary-color: #2f5651;
+  --secondary-color: #64a7ac;
+  --accent-color: #388e3c;
+  --light-bg: #f8f9fa;
+  --dark-bg: #2c3e50;
+  --text-dark: #333;
+  --text-light: #0c0c0c;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: #fcfcfc;
+}
+
+/* Utilidades */
 .d-none {
-    display: none !important;
+  display: none !important;
 }
 
-#tabla-articulos tr.visible {
-    display: table-row; /* Asegúrate de que las filas visibles se muestren como filas de tabla */
+.visible {
+  display: table-row !important;
 }
 
-/* BARRA DE CLIENTES ------------------------------------------------------------------------ */
+/* Layout Principal */
+.flex {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.w-70 {
+  width: 60%;
+}
+
+.w-30 {
+  width: 45%;
+  background-color: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 1.5rem;
+  overflow-x: auto; /* Permite scroll horizontal si es necesario */
+}
+
+/* Barra de Clientes */
 .barra-clientes {
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding: 10px;
-    gap: 10px; /* Espacio entre elementos */
-    background: #fff;
-    
-    border-radius: 8px;
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  margin-bottom: 1rem;
+  gap: 0.75rem;
 }
 
 .clientes-y-scroll {
-    flex: 1;
-    overflow-x: auto;
-    white-space: nowrap;
-    scroll-behavior: smooth;
+  flex: 1;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.clientes-y-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .lista-clientes {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+  display: inline-flex;
+  gap: 0.5rem;
 }
 
 .cliente-link {
-    display: inline-block;
-    padding: 8px 15px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    text-decoration: none;
-    color: #333;
-    background-color: #f9f9f9;
-    transition: background-color 0.3s ease;
-    white-space: nowrap;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--text-dark);
+  background-color: var(--light-bg);
+  border: 1px solid #ddd;
+  transition: var(--transition);
+  white-space: nowrap;
+  font-size: 0.9rem;
 }
 
 .cliente-link:hover {
-    background-color: #eee;
+  background-color: #e9ecef;
 }
 
 .cliente-activo {
-    background-color: #007bff;
-    color: white;
-    border-color: #007bff;
-}
-
-.cliente-activo:hover {
-    background-color: #0056b3;
-    border-color: #0056b3;
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
 }
 
 .scroll-button {
-    background: rgba(255, 255, 255, 0.8);
-    border: none;
-    padding: 8px;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
+  background: white;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: var(--transition);
 }
 
 .scroll-button:hover {
-    opacity: 1;
-}
-
-.scroll-left {
-    border-radius: 0 5px 5px 0;
-}
-
-.scroll-right {
-    border-radius: 5px 0 0 5px;
+  background-color: #e9ecef;
 }
 
 .scroll-button svg {
-    width: 16px;
-    height: 16px;
-    fill: #555;
-}
-
-.todas-mesas-boton {
-    margin-left: auto;
+  width: 1rem;
+  height: 1rem;
+  fill: var(--primary-color);
 }
 
 .todas-mesas-link {
-    padding: 8px 15px;
-    background-color: #28a745;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    border: 1px solid #28a745;
-    transition: background-color 0.3s ease;
-    white-space: nowrap;
+  padding: 0.5rem 1rem;
+  background-color: var(--accent-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  transition: var(--transition);
+  font-size: 0.9rem;
 }
 
 .todas-mesas-link:hover {
-    background-color: #218838;
+  background-color: #2e7d32;
 }
 
-
-/* BARRA DE NAVEGACION DE CATEGORIAS ------------------------------------------------------------------------------ */
-
-
-  .barra-categorias {
-    background-color: #fcf8f8;
-    padding: 10px 0;
-    width: 100%;
-  }
-  
-  .contenedor-categorias {
-    display: flex;
-    
-    justify-content: center; /* Centra horizontalmente */
-    align-items: center;     /* Centra verticalmente */
-    flex-wrap: wrap;         /* Permite que bajen si no caben */
-    gap: 12px;               /* Espacio entre elementos */
-  }
-  
-  .categoria-link {
-    padding: 8px 16px;
-    color: rgb(0, 0, 0);
-    text-decoration: none;
-    border-radius: 20px; /* Bordes redondeados */
-    border: 1px solid #050505; /* Borde blanco visible */
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-    display: inline-block;
-  }
-  
-  .categoria-link:hover {
-    background-color: #ced4da;
-    color: #000000; /* Amarillo dorado al pasar el mouse */
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.cliente-activo {
-    color: rgb(0, 0, 0); /* Cambia el color a verde */
-    font-weight: bold; /* Opcional: hacer el texto en negrita */
+/* Barra de Categorías */
+.barra-categorias {
+  background-color: white;
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  margin-bottom: 1rem;
 }
 
-/* TARJETAS DE PRODUCTOS ------------------------------------------------------------------------------ */
+.contenedor-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
 
+.categoria-link {
+  padding: 0.5rem 1rem;
+  color: var(--text-dark);
+  text-decoration: none;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  transition: var(--transition);
+  font-size: 0.9rem;
+  background-color: var(--light-bg);
+}
+
+.categoria-link:hover {
+  background-color: var(--secondary-color);
+  color: white;
+  border-color: var(--secondary-color);
+}
+
+/* Tarjetas de Productos */
 .tarjeta-contenedor {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
-
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+  padding: 0.5rem;
 }
 
 .flip-card {
-    perspective: 1000px;
-    width: 140px;
-    height: 220px;
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    cursor: pointer;
+  perspective: 1000px;
+  width: 100%;
+  height: 220px;
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.flip-card:hover {
+  transform: translateY(-5px);
 }
 
 .flip-card-inner {
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.6s ease-in-out;
-    transform-origin: center;
-    position: relative;
-    border-radius: 20px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9);
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease-in-out;
+  position: relative;
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
-
 
 .flip-card:hover .flip-card-inner {
-    transform: rotateY(180deg);
-    box-shadow: none;
+  transform: rotateY(180deg);
 }
-
-
 
 .flip-card-front,
 .flip-card-back {
-    position: absolute;
-    color: azure;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    border: 4px double #070707; /* borde doble dorado */
-    border-radius: 20px;
-    box-shadow: 0 8px 28px rgb(0, 0, 9);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    border: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .flip-card-front {
-    background-size: cover;
-    background-position: center;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 28px rgb(0, 0, 9);
+  background-size: cover;
+  background-position: center;
 }
 
 .card-info {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 50%; /* Expande hasta la mitad de la tarjeta */
-    padding: 10px;
-    text-align: center;
-    background: linear-gradient(to top, #2f5651, rgba(0, 0, 0, 0)); /* Degradado suave */
-    color: white;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-}
-
-.flip-card-back {
-    background: linear-gradient(to top, #2f5651, rgba(0, 0, 0, 0.966)); /* Degradado suave */
-    transform: rotateY(180deg);
-    top: 0;
-    left: 0;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 1rem;
+  color: white;
+  text-align: center;
 }
 
 .nombre-card {
-    font-size: 18px;
-    font-weight: 700;
-    background: #0057b300;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
 }
 
 .precio-card {
-    font-size: 16px;
-    font-weight: 600;
-    background: #0057b300;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.lista-subproductos {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.btn-toggle-subproductos {
-    background-color: #64a7ac;
-    color: rgb(3, 3, 3);
-    padding: 6px 12px;
-    margin-bottom: 8px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-.btn-toggle-productoadicionales {
-    background-color: #64a7ac;
-    color: rgb(3, 3, 3);
-    padding: 6px 12px;
-    margin-bottom: 8px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.lista-subproductos {
-    list-style: none;
-    padding-left: 0;
-    margin: 0;
-    transition: all 0.3s ease;
-}
-
-.lista-subproductos.hidden {
-    display: none;
-}
-
-.precio-unico {
-    text-align: center;
-    font-size: 14px;
-    color: white;
+.flip-card-back {
+  background: linear-gradient(to bottom, var(--primary-color), var(--dark-bg));
+  transform: rotateY(180deg);
+  padding: 1rem;
+  color: white;
+  justify-content: center;
 }
 
 .titulo-back {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
-.flip-card:hover .flip-card-front {
-    box-shadow: none;
+/* Estilos mejorados para las listas */
+.btn-toggle-subproductos,
+.btn-toggle-productoadicionales {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-/* Sombra al hacer hover */
-
-
-
-.w-70 {
-    width: 70%;
-    
-   
+.btn-toggle-subproductos:hover,
+.btn-toggle-productoadicionales:hover {
+  background-color: #4d8c91;
 }
 
-
-
-
-.w-30 {
-    width: 40%;
-    background-color:#fafafa;
-    border-radius: 14px;
+.btn-toggle-subproductos::after,
+.btn-toggle-productoadicionales::after {
+  content: "▼";
+  font-size: 0.8rem;
+  transition: transform 0.3s;
 }
 
-/* Estilos generales del formulario */
+.btn-toggle-subproductos.active::after,
+.btn-toggle-productoadicionales.active::after {
+  transform: rotate(180deg);
+}
+
+.lista-subproductos,
+.lista-productoadicionales {
+  list-style: none;
+  max-height: 0;
+  overflow-y: auto;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  margin: 0.25rem 0 0.75rem;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.lista-subproductos.show,
+.lista-productoadicionales.show {
+  max-height: 200px;
+  padding: 0.5rem;
+}
+
+.lista-subproductos li,
+.lista-productoadicionales li {
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: var(--transition);
+  font-size: 0.85rem;
+  margin: 0.2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lista-subproductos li:hover,
+.lista-productoadicionales li:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.lista-subproductos li::after,
+.lista-productoadicionales li::after {
+  content: "+$" attr(data-precio);
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-left: 0.5rem;
+}
+
+/* Mejorar el scroll */
+.lista-subproductos::-webkit-scrollbar,
+.lista-productoadicionales::-webkit-scrollbar {
+  width: 5px;
+}
+
+.lista-subproductos::-webkit-scrollbar-thumb,
+.lista-productoadicionales::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+}
+
+/* Formulario de Pedido */
 form {
-    width: 100%;
-    background-color: #ffffff;
-    padding: 20px; /* Agrega un padding alrededor del contenido del formulario */
-    border-radius: 14px;
-    color: black; /* Cambié el color del texto a negro para que sea visible en el fondo claro */
-    margin: 50px;
-    
+  width: 100%;
 }
 
-/* Ajuste para los campos en línea */
 .mb-2 {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    align-items: center;
-    background-color: #f2f8f9;
-    
+  margin-bottom: 1rem;
+}
+
+.flex-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .label-tabla {
-    background: #fcfcfc;
-    color: black;
-    font-weight: bold; /* Esto hace que la letra sea negrita */
-    font-size: 12px; /* Esto aumenta ligeramente el tamaño de la letra (puedes ajustar el valor) */
-    /* También puedes usar unidades absolutas como '16px', '12pt', etc. */
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  min-width: 100px;
 }
 
-/* Ajustes generales para inputs y selects */
-.form-input,
-select {
-    -webkit-appearance: none; /* Safari / Chrome */
-    -moz-appearance: none;    /* Firefox */
-    appearance: none;        /* Estándar */
-    background-color: #ffffff; /* Mismo color del fondo */
-    color: rgb(2, 2, 2) !important;
-    border: 1px solid transparent !important; /* Hace que el borde sea transparente */
-    padding: 8px;
-    border-radius: 8px;
-    width: 100%;
+select, input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  color: #2c3e50;
 }
 
-/* Cuando el input/select está enfocado */
-form input:focus,
-form select:focus {
-    outline: none;
-    background-color: #f2f8f9;
-    border: 1px solid #f2f8f9 !important; /* Bordes sutiles al enfocar */
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 2px rgba(100, 167, 172, 0.2);
+  
 }
 
-/* Botón de guardado */
-.boton_guardar, .boton_pagar{
-    background: linear-gradient(to right, #498b91, #3d6f76);
-    color: rgb(255, 255, 255) !important;
-    padding: 10px;
-    border-radius: 14px;
-    border: 2px solid #385f66;
-    width: 40%;
-    margin-top: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 4px 10px rgba(56, 95, 102, 0.4);
-}
-
-button:hover {
-    background-color:  #f2f8f9;
-}
-
-/* Estilos para la tabla */
+/* Tabla de Pedidos */
 table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #fdfcfc;
-    margin-top: 10px;
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed; /* Importante para el control de anchos */
+  word-wrap: break-word; /* Permite saltos en palabras largas */
+  border-collapse: collapse;
 }
 
-/* Encabezados y celdas */
-table th,
-table td {
-    border: none !important;
-    padding: 6px;
+/* Estilo para todas las celdas y encabezados */
+th, td {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal; /* Permite múltiples líneas */
+  padding: 8px;
+  vertical-align: top;
+}
+
+/* Ajuste de anchos para las columnas */
+/* Columna Artículo */
+th:nth-child(1), td:nth-child(1) {
+  min-width: 120px;
+  max-width: 200px;
+  width: 25%;
+}
+
+/* Columna Subproducto */
+th:nth-child(2), td:nth-child(2) {
+  min-width: 80px;
+  max-width: 150px;
+  width: 20%;
+}
+
+/* Columna Valor */
+th:nth-child(4), td:nth-child(4) {
+  width: 15%;
+}
+
+/* Columna Cantidad */
+th:nth-child(5), td:nth-child(5) {
+  width: 10%;
+}
+
+/* Columna Total */
+th:nth-child(6), td:nth-child(6) {
+  width: 15%;
+}
+
+/* Ocultar la columna de adicional en el encabezado */
+th:nth-child(3) {
+  display: none;
+}
+
+/* Ocultar la celda de adicional por defecto */
+td:nth-child(3) {
+  display: none;
+}
+
+/* Crear una nueva fila para los adicionales */
+tr.adicional-row {
+  display: table-row;
+  background-color: #f9f9f9;
+}
+
+/* Estilo para la celda del adicional en la sub-fila */
+.adicional-cell {
+  padding-left: 25px; /* Indentación para mostrar jerarquía */
+  border-top: none;
+  font-style: italic;
+  color: #555;
+}
+
+/* Para los campos de entrada en las celdas */
+td input, td select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+  font-size: 0.85rem;
+}
+
+/* Estilo para el texto que muestra "Adicional:" */
+.adicional-label {
+  font-weight: bold;
+  margin-right: 5px;
+  color: var(--primary-color);
+}
+
+.fila-principal {
+    font-weight: 600;
     background-color: #ffffff;
-    color: rgb(0, 0, 0);
-    font-weight: 700;
-    white-space: normal;
-    word-break: break-word;
-    text-overflow: unset;
-    vertical-align: middle;
 }
 
-/* Encabezados personalizados */
-.titulos-tabla {
-    background-color: #388e3c;
-    color: white;
-}
-
-/* Campos ajustables */
-.valor-input,
-.cantidad-input,
-.total-input,
-.subtotal-input {
-    background-color: #ffffff;
-    border: 1px solid #ccc;
-    color: black;
-    padding: 5px;
-    width: 100%; /* Que se adapte al tamaño disponible */
-    min-width: 60px; /* Un mínimo para que no se hagan demasiado pequeños */
-    max-width: 100%;
-    resize: horizontal; /* Permite ajustar manualmente el tamaño */
-}
-
-/* Disposición de campos */
-.flex-field {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px 0;
-}
-
-.flex-field label {
-    white-space: nowrap;
-    min-width: 120px;
-    color: black;
-}
-
-.flex-field select {
-    flex: 1;
-    max-width: 300px;
-    background-color: #ffffff;
-    border: 1px solid #ccc !important;
-    color: black !important;
-}
-
-
-.valor-input,.cantidad-input, .total-input, .subtotal-input{
-    background-color: #f2f8f9;
-    border: none; /* Elimina los bordes */
-    color: black; /* Asegura que el texto sea negro */
-    padding: 5px; /* Agrega un poco de padding a los inputs de la tabla */
-}
-
-
-
-
-
-/* TARJETAS DE CLIENTES ACTIVOS ------------------------------------------------------------------------------------------------ */
-
-
-
-.card-cliente {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 20px;
-    justify-content: center;
-}
-
-.card {
-    background: linear-gradient(to top, #2f5651, rgba(75, 85, 84, 0.452));
-    border-radius: 1rem;
-    padding: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    width: 300px;
-    transition: transform 0.2s, box-shadow 0.3s;
-    
-    color: #ffffff;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-}
-
-.titulo-cliente {
-    margin-bottom: 0.5rem;
-    color: #000000;
-    font-size: 21px;  /* Puedes cambiar 18px por el tamaño que necesites */
-    font-weight: 900;
-
-}
-
-.card p {
-    
+.fila-adicional {
+    font-size: 0.8em;
+    background-color: #f8f9fa !important;
     color: #555;
 }
 
-.card a {
+.fila-adicional td:first-child {
+    padding-left: 2rem !important;
+    position: relative;
+}
+
+.fila-adicional td:first-child::before {
+    content: "↳ ";
+    position: absolute;
+    left: 1rem;
+    color: #64a7ac;
+}
+
+/* Asegurar que las filas se vean como una unidad */
+.fila-principal + .fila-adicional {
+    border-top: none;
+}
+
+/* Estilo para grupos de filas */
+.grupo-filas {
+    margin-bottom: 0.5rem;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+
+:root {
+    --text-color-dark: #333333;
+    --text-color-darker: #000000;
+    --input-bg: #f8f9fa;
+    --input-border: #ced4da;
+    --focus-color: #64a7ac;
+    --article-color: #2c3e50;
+}
+
+.campo_tabla {
+    color: var(--text-color-dark);
+}
+
+.valor-input,
+.cantidad-input,
+.total-input,
+.campo_tabla select {
+    color: var(--text-color-dark);
+    background-color: var(--input-bg);
+    width: 100%;
+    min-width: 60px; 
+}
+
+.articulo-nombre {
+    color: var(--article-color);
+    font-weight: 500;
     display: inline-block;
-    margin-top: 10px;
-    padding: 8px 14px;
-    background-color:#64a7ac;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    transition: background-color 0.3s;
+    max-width: 100%;
+    word-break: break-word; 
 }
 
-.card a:hover {
-    background-color: #388e3c;
+.campo_tabla select {
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    padding: 4px;
 }
 
-/* Estilo para tarjetas sin pedido activo */
-.inactive-pedido {
-    background-color: #f0f0f0;
-    border-left: 6px solid #9e9e9e;
-    color: #999;
-}
-
-.inactive-pedido h3,
-.inactive-pedido p {
-    color: #777;
+.valor-input:focus,
+.cantidad-input:focus,
+.campo_tabla select:focus {
+    color: var(--text-color-darker);
+    border-color: var(--focus-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(100, 167, 172, 0.25);
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.lista-subproductos {
-    max-height: 200px; /* Limita la altura */
-    overflow-y: auto;  /* Scroll vertical */
-    padding: 10px;
-    background-color: #1f1f1f;
-    border: 1px solid #444;
-    border-radius: 8px;
-    list-style: none;
-    margin-top: 10px;
+.subtotal-input {
+  font-weight: 600;
+  color: var(--primary-color);
 }
 
-.lista-subproductos li {
-    padding: 8px;
-    cursor: pointer;
-    color: white;
-    border-bottom: 1px solid #333;
+
+
+/* Botones */
+.boton_guardar, .boton_pagar {
+  background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+  color: white !important;
+  padding: 0.75rem;
+  border: none;
+  border-radius: var(--border-radius);
+  width: 48%;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  box-shadow: var(--box-shadow);
 }
 
-.lista-subproductos li:hover {
-    background-color: #305f51;
+.boton_guardar:hover, .boton_pagar:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
 }
 
-.hidden {
-    display: none;
+.boton_pagar {
+  background: linear-gradient(to right, var(--accent-color), #2e7d32);
+  margin-left: 4%;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .flex {
+    flex-direction: column;
+  }
+  
+  .w-70, .w-30 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .tarjeta-contenedor {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+  
+  .flip-card {
+    height: 180px;
+  }
+  
+  .nombre-card {
+    font-size: 0.9rem;
+  }
+  
+  .precio-card {
+    font-size: 0.8rem;
+  }
+}
+
+/* Efectos especiales */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flip-card {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Scroll personalizado */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a9da1;
 }

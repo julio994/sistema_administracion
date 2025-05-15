@@ -3,7 +3,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import ListView
 from django.db.models import Sum
-
+from django.views.generic.edit import DeleteView
+from django.views.generic.edit import UpdateView
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from insumo.models import Insumo
@@ -88,3 +89,41 @@ class TotalComprasPorMedioView(TemplateView):
         
         context['compras_por_medio'] = compras_por_medio
         return context
+    
+
+
+
+def editar_compra(request, pk):
+    compra = get_object_or_404(Compra, pk=pk)
+    establecimiento = obtener_establecimiento_desde_sesion(request)
+
+    if request.method == 'POST':
+        compra_form = CompraForm(request.POST, instance=compra)
+        formset = CompraInsumoFormSet(request.POST, instance=compra)
+
+        if compra_form.is_valid() and formset.is_valid():
+            compra = compra_form.save(commit=False)
+            compra.establecimiento = establecimiento
+            compra.save()
+
+            formset.save()
+
+            # Puedes recalcular stock si lo deseas
+            return redirect('compra')
+    else:
+        compra_form = CompraForm(instance=compra)
+        formset = CompraInsumoFormSet(instance=compra)
+
+    return render(request, 'compra/editar_compra.html', {
+        'compra_form': compra_form,
+        'formset': formset,
+    })
+
+class EliminarCompraView(DeleteView):
+    model = Compra
+    template_name = "compra/eliminar_compra.html"
+    success_url = reverse_lazy('compra')
+
+    def get_queryset(self):
+        establecimiento = obtener_establecimiento_desde_sesion(self.request)
+        return Compra.objects.filter(establecimiento=establecimiento)

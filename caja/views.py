@@ -9,6 +9,8 @@ from medio.models import Medio
 from gasto.models import Gasto
 from decimal import Decimal
 from establecimiento.mixins import obtener_establecimiento_desde_sesion
+from insumo.models import Insumo  # Importa el modelo Insumo
+from estacion.models import Estacion  # Importa el modelo Estacion
 
 
 import logging
@@ -54,47 +56,32 @@ def abrir_caja(request):
 
 
 def detalle_caja(request, caja_id):
-    establecimiento = obtener_establecimiento_desde_sesion(request) 
-    """Vista para ver los datos de la caja antes de cerrarla con resumen detallado."""
+    establecimiento = obtener_establecimiento_desde_sesion(request)
     caja = get_object_or_404(Caja, id=caja_id)
     medios = Medio.objects.all()
     bases = CajaBase.objects.filter(caja=caja)
     compras = Compra.objects.filter(fecha__gte=caja.fecha_apertura)
     pedidos = Pedido.objects.filter(order_date__gte=caja.fecha_apertura)
     gastos = Gasto.objects.filter(fecha__gte=caja.fecha_apertura)
-
-    # Sumar todas las bases de la caja
     total_bases = bases.aggregate(total=Sum('base'))['total'] or Decimal(0)
-
-    # Obtener la suma de compras por cada medio de pago
     compras_por_medio = compras.values('medio_pago__nombre').annotate(total=Sum('total'))
     suma_total_compras_por_medio = sum(item.get('total', 0) for item in compras_por_medio)
-
-    # Obtener la suma de pedidos por cada medio de pago
     pedidos_por_medio = pedidos.values('medio_pago__nombre').annotate(total=Sum('sub_total'))
     suma_total_pedidos_por_medio = sum(item.get('total', 0) for item in pedidos_por_medio)
-
-    # Obtener la suma de gastos por cada medio de pago
     gastos_por_medio = gastos.values('medio_pago__nombre').annotate(total=Sum('valor'))
     suma_total_gastos_por_medio = sum(item.get('total', 0) for item in gastos_por_medio)
-
-    # Calcular totales generales
     total_compras = suma_total_compras_por_medio
     total_pedidos = suma_total_pedidos_por_medio
     total_gastos = suma_total_gastos_por_medio
     total_general = total_bases + total_pedidos - total_compras - total_gastos
-
-    # Calcular resumen detallado por medio de pago
     resumen = []
     for medio in medios:
         base_obj = bases.filter(medio_pago=medio).first()
         base = base_obj.base if base_obj else Decimal(0)
-
         total_compras_medio = compras.filter(medio_pago=medio).aggregate(total=Sum('total'))['total'] or Decimal(0)
         total_pedidos_medio = pedidos.filter(medio_pago=medio).aggregate(total=Sum('sub_total'))['total'] or Decimal(0)
         total_gastos_medio = gastos.filter(medio_pago=medio).aggregate(total=Sum('valor'))['total'] or Decimal(0)
         total_medio = base + total_pedidos_medio -( total_compras_medio + total_gastos_medio)
-
         resumen.append({
             'medio': medio.nombre,
             'base': base,
@@ -104,19 +91,34 @@ def detalle_caja(request, caja_id):
             'total_medio': total_medio
         })
 
-    # Actualizar los valores en la base de datos si han cambiado
     if (
         caja.total_compras != total_compras or
         caja.total_pedidos != total_pedidos or
         caja.total_gastos != total_gastos or
-        caja.total_general != total_general 
-       
+        caja.total_general != total_general
     ):
         caja.total_compras = total_compras
         caja.total_pedidos = total_pedidos
         caja.total_gastos = total_gastos
         caja.total_general = total_general
         caja.save()
+
+    # Lógica para obtener los insumos (similar a InsumoListView)
+    estacion_id = request.GET.get('estacion_insumo')  # Puedes usar un parámetro diferente para evitar conflictos
+    queryset_insumos = Insumo.objects.filter(establecimiento=establecimiento)
+    if estacion_id:
+        queryset_insumos = queryset_insumos.filter(estacion_id=estacion_id)
+    insumos = queryset_insumos.order_by('categoria_insumo__name')
+
+    insumos_por_categoria = {}
+    for insumo in insumos:
+        categoria = insumo.categoria_insumo.name
+        if categoria not in insumos_por_categoria:
+            insumos_por_categoria[categoria] = []
+        insumos_por_categoria[categoria].append(insumo)
+
+    estaciones_insumo = Estacion.objects.all()
+    estacion_actual_id_insumo = int(estacion_id) if estacion_id else None
 
     return render(request, 'caja/detalle_caja.html', {
         'caja': caja,
@@ -127,6 +129,9 @@ def detalle_caja(request, caja_id):
         'resumen': resumen,
         'suma_total_gastos_por_medio': suma_total_gastos_por_medio,
         'total_general': total_general,
+        'insumos_por_categoria': insumos_por_categoria,  # Pasa los datos de insumos
+        'estaciones_insumo': estaciones_insumo,
+        'estacion_actual_id_insumo': estacion_actual_id_insumo,
     })
 
 from django.db.models import Sum

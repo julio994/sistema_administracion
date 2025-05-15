@@ -11,6 +11,7 @@
             <th class="p-2 border">Total</th>
             <th class="p-2 border">Medio de Pago</th>
             <th class="p-2 border">Insumos</th>
+            <th class="p-2 border">Acciones</th> <!-- Nueva columna -->
         </tr>
     </thead>
     <tbody>
@@ -33,16 +34,22 @@
                     {% endfor %}
                 </ul>
             </td>
+            <td class="p-2 border text-center">
+                <a href="{% url 'editar_compra' compra.id %}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded text-sm">Editar</a>
+                <a href="{% url 'eliminar_compra' compra.id %}" class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded text-sm ml-1">Eliminar</a>
+            </td>
         </tr>
         {% empty %}
         <tr>
-            <td colspan="5" class="text-center p-4">No hay compras registradas</td>
+            <td colspan="6" class="text-center p-4">No hay compras registradas</td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
 
-<a href="{% url 'total_compras_por_medio' %}" class="">
-    Ver Total de Ventas por Medio de Pago
-</a>
+<div class="mt-4">
+    <a href="{% url 'total_compras_por_medio' %}" class="bg-gray-800 hover:bg-gray-900 text-white py-2 px-4 rounded inline-block">
+        Ver Total de Compras por Medio de Pago
+    </a>
+</div>
 {% endblock %}
