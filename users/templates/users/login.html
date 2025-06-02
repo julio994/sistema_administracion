@@ -1,33 +1,92 @@
-{% extends "base.html"%}
-{% load tailwind_filters %}
-{% load static %}
-
-{% block css_extra %}
-<link rel="stylesheet" href="{% static 'users/css/styles.css' %}">
-{% endblock %}
-
-{% block content %}
-<div class="login-background">
-    <div class="login-card">
-        <h2 class="login-title">SIGN IN</h2>
-        <form method="post">
-            {% csrf_token %}
-            <div class="input-group">
-                {{ form.username.label_tag }}
-                {{ form.username }}
-                {{ form.username.errors }}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{% static 'users/css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="login-background">
+        <div class="image-section">
+            <div class="image-content">
+                <h1>SABADO</h1>
+                <p>Accede a tu cuenta y administra tu negocio</p>
             </div>
-            
-            <div class="input-group">
-                {{ form.password.label_tag }}
-                {{ form.password }}
-                {{ form.password.errors }}
+        </div>
+
+        <div class="login-card">
+            <div class="form-container">
+                <h2 class="login-title">Iniciar Sesión</h2>
+                <p class="login-subtitle">Ingresa tus credenciales para continuar</p>
+
+                <form method="post" id="loginForm">
+                    {% csrf_token %} 
+                    <div class="input-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i>
+                            Usuario
+                        </label>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               class="input-field"
+                               placeholder="Ingresa tu usuario"
+                               required>
+                        </div>
+
+                    <div class="input-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Contraseña
+                        </label>
+                        <div class="password-container">
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="input-field"
+                                   placeholder="Ingresa tu contraseña"
+                                   required>
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <i class="far fa-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                        </div>
+
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember" name="remember_me">
+                            <label for="remember">Recordarme</label>
+                        </div>
+                        <div class="forgot-password">
+                            <a href="#">¿Olvidaste tu contraseña?</a>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn-primary">Entrar</button>
+                        <a href="#" class="btn-secondary">Registrarse</a> </div>
+                </form>
             </div>
-
-            <button type="submit" class="btn-login">SIGN IN</button>
-
-            
-        </form>
+        </div>
     </div>
-</div>
-{% endblock %}
+
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const toggleIcon = document.getElementById('toggleIcon');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('far', 'fa-eye');
+                toggleIcon.classList.add('far', 'fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('far', 'fa-eye-slash');
+                toggleIcon.classList.add('far', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

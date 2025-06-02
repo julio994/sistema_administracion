@@ -1,534 +1,512 @@
-/* Estilos Base y Reset */
+/* Variables CSS */
 :root {
-  --primary-color: #2f5651;
-  --secondary-color: #64a7ac;
-  --accent-color: #388e3c;
-  --light-bg: #f8f9fa;
-  --dark-bg: #2c3e50;
-  --text-dark: #333;
-  --text-light: #0c0c0c;
-  --border-radius: 12px;
-  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
+    --primary-color: #007bff; /* Un azul vibrante */
+    --secondary-color: #1abc9c; /* Un verde azulado */
+    --accent-color: #28a745; /* Un verde fuerte */
+    --text-dark: #34495e; /* Texto oscuro principal */
+    --text-light: #ecf0f1; /* Texto claro (para fondos oscuros) */
+    --light-bg: #f8f9fa; /* Fondo claro para elementos */
+    --dark-bg: #2c3e50; /* Fondo oscuro para elementos */
+
+    --border-radius: 8px; /* Radio de borde general */
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    --transition: all 0.3s ease-in-out; /* Transición suave para animaciones */
+
+    /* Colores específicos para el formulario de pedido */
+    --text-color-dark: #333333;
+    --text-color-darker: #000000;
+    --input-bg: #f8f9fa;
+    --input-border: #ced4da;
+    --focus-color: #64a7ac; /* Mismo que secondary-color pero más específico */
+    --article-color: #2c3e50;
 }
 
+/* Reset y Base */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  background-color: #000000;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.6;
-  color: var(--text-dark);
-  background-color: #fcfcfc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--light-bg); /* Usamos la variable */
+    min-height: 100vh; /* Asegura que el body ocupe toda la altura */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea arriba si el contenido no ocupa toda la altura */
+    padding: 1rem; /* Padding general para el cuerpo */
 }
 
 /* Utilidades */
 .d-none {
-  display: none !important;
+    display: none !important;
 }
 
 .visible {
-  display: table-row !important;
+    display: table-row !important;
 }
 
-/* Layout Principal */
+/* --- Layout Principal --- */
 .flex {
-  display: flex;
-  gap: 2rem;
-  padding: 1rem;
+    display: flex;
+    gap: 2rem;
+    width: 100%; /* Asegura que el contenedor principal ocupe todo el ancho */
+    max-width: 1400px; /* Limita el ancho máximo del contenido */
 }
 
 .w-70 {
-  width: 60%;
+    flex: 1; /* Ocupa 2/3 del espacio */
+    /* width: 60%; */ /* Reemplazado por flex */
 }
 
 .w-30 {
-  width: 45%;
-  background-color: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  padding: 1.5rem;
-  overflow-x: auto; /* Permite scroll horizontal si es necesario */
+    flex: 2; /* Ocupa 1/3 del espacio */
+    /* width: 45%; */ /* Reemplazado por flex */
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 1.5rem;
+    overflow-x: auto;
+    /* Añadido para el encabezado del pedido */
+    display: flex;
+    flex-direction: column;
 }
 
-/* Barra de Clientes */
+.w-30 h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* --- Barra de Clientes --- */
 .barra-clientes {
-  display: flex;
-  align-items: center;
-  background: white;
-  padding: 0.75rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  margin-bottom: 1rem;
-  gap: 0.75rem;
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1rem;
+    gap: 0.75rem;
 }
 
 .clientes-y-scroll {
-  flex: 1;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+    flex: 1;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 .clientes-y-scroll::-webkit-scrollbar {
-  display: none;
+    display: none;
 }
 
 .lista-clientes {
-  display: inline-flex;
-  gap: 0.5rem;
+    display: inline-flex;
+    gap: 0.5rem;
 }
 
 .cliente-link {
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  text-decoration: none;
-  color: var(--text-dark);
-  background-color: var(--light-bg);
-  border: 1px solid #ddd;
-  transition: var(--transition);
-  white-space: nowrap;
-  font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text-dark);
+    background-color: var(--light-bg);
+    border: 1px solid #ddd;
+    transition: var(--transition);
+    white-space: nowrap;
+    font-size: 0.9rem;
 }
 
 .cliente-link:hover {
-  background-color: #e9ecef;
+    background-color: #e9ecef;
 }
 
 .cliente-activo {
-  background-color: var(--primary-color);
-  color: white;
-  border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
 }
 
 .scroll-button {
-  background: white;
-  border: none;
-  padding: 0.5rem;
-  cursor: pointer;
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  transition: var(--transition);
+    background: white;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .scroll-button:hover {
-  background-color: #e9ecef;
+    background-color: #e9ecef;
+    transform: scale(1.05);
 }
 
 .scroll-button svg {
-  width: 1rem;
-  height: 1rem;
-  fill: var(--primary-color);
+    width: 1.25rem; /* Iconos un poco más grandes */
+    height: 1.25rem;
+    fill: var(--primary-color);
+}
+
+.todas-mesas-boton {
+    margin-left: auto; /* Empuja el botón a la derecha */
 }
 
 .todas-mesas-link {
-  padding: 0.5rem 1rem;
-  background-color: var(--accent-color);
-  color: white;
-  text-decoration: none;
-  border-radius: 20px;
-  transition: var(--transition);
-  font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .todas-mesas-link:hover {
-  background-color: #2e7d32;
+    background-color: #2e7d32;
+    transform: translateY(-1px);
 }
 
-/* Barra de Categorías */
+/* --- Barra de Categorías --- */
 .barra-categorias {
-  background-color: white;
-  padding: 0.75rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  margin-bottom: 1rem;
+    background-color: white;
+    padding: 0.75rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 1rem;
 }
 
 .contenedor-categorias {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
 }
 
 .categoria-link {
-  padding: 0.5rem 1rem;
-  color: var(--text-dark);
-  text-decoration: none;
-  border-radius: 20px;
-  border: 1px solid #ddd;
-  transition: var(--transition);
-  font-size: 0.9rem;
-  background-color: var(--light-bg);
+    padding: 0.5rem 1rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    background-color: var(--light-bg);
+    cursor: pointer; /* Indica que es clickeable */
+    font-weight: 500;
 }
 
 .categoria-link:hover {
-  background-color: var(--secondary-color);
-  color: white;
-  border-color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
 }
 
-/* Tarjetas de Productos */
+/* --- Tarjetas de Productos --- */
 .tarjeta-contenedor {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 1.5rem;
-  padding: 0.5rem;
+    display: grid;
+    grid-template-columns:  repeat(5, 1fr); /* 2 columnas por defecto */
+    gap: 1.5rem;
+    
 }
 
 .flip-card {
-  perspective: 1000px;
-  width: 100%;
-  height: 220px;
-  position: relative;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s;
+    perspective: 1000px;
+    width: 100%;
+    height: 230px; /* ligeramente más altas */
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
 .flip-card:hover {
-  transform: translateY(-5px);
+    transform: translateY(-5px);
 }
 
 .flip-card-inner {
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.6s ease-in-out;
-  position: relative;
-  border-radius: var(--border-radius);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Curva de transición más suave */
+    position: relative;
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .flip-card:hover .flip-card-inner {
-  transform: rotateY(180deg);
+    transform: rotateY(180deg);
 }
 
 .flip-card-front,
 .flip-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  border-radius: var(--border-radius);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Info abajo */
+    align-items: stretch; /* Estira el contenido si es necesario */
 }
 
 .flip-card-front {
-  background-size: cover;
-  background-position: center;
+    background-size: cover;
+    background-position: center;
+    background-color: #ccc; /* Fallback si no hay imagen */
 }
 
 .card-info {
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-  padding: 1rem;
-  color: white;
-  text-align: center;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); /* Gradiente más oscuro */
+    padding: 1rem;
+    color: white;
+    text-align: center;
 }
 
 .nombre-card {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+    font-size: 1.1rem; /* Un poco más grande */
+    font-weight: 700;
+    margin-bottom: 0.25rem;
 }
 
 .precio-card {
-  font-size: 0.9rem;
-  font-weight: 600;
+    font-size: 1rem; /* Un poco más grande */
+    font-weight: 600;
 }
 
 .flip-card-back {
-  background: linear-gradient(to bottom, var(--primary-color), var(--dark-bg));
-  transform: rotateY(180deg);
-  padding: 1rem;
-  color: white;
-  justify-content: center;
+    background: linear-gradient(to bottom, var(--primary-color), var(--dark-bg));
+    transform: rotateY(180deg);
+    padding: 1rem;
+    color: white;
+    display: flex; /* Asegura el layout de flexbox */
+    flex-direction: column; /* Apila el contenido */
+    justify-content: center;
+    align-items: center; /* Centra elementos horizontalmente */
+    text-align: center;
 }
 
 .titulo-back {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  text-align: center;
+    font-size: 1.2rem; /* Un poco más grande */
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-align: center;
 }
 
-/* Estilos mejorados para las listas */
+/* Estilos mejorados para las listas de complementos/adicionales */
 .btn-toggle-subproductos,
 .btn-toggle-productoadicionales {
-  background-color: var(--secondary-color);
-  color: white;
-  padding: 0.6rem 1rem;
-  margin: 0.5rem 0;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  width: 100%;
-  transition: var(--transition);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.6rem 1rem;
+    margin: 0.5rem 0;
+    border: none;
+    border-radius: var(--border-radius); /* Usamos variable */
+    cursor: pointer;
+    font-weight: 600;
+    width: 90%; /* Un poco menos ancho para que respire */
+    max-width: 200px; /* Limita el ancho en tarjetas muy grandes */
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Sombra para botones */
 }
 
 .btn-toggle-subproductos:hover,
 .btn-toggle-productoadicionales:hover {
-  background-color: #4d8c91;
+    background-color: #4d8c91;
+    transform: translateY(-1px);
 }
 
 .btn-toggle-subproductos::after,
 .btn-toggle-productoadicionales::after {
-  content: "▼";
-  font-size: 0.8rem;
-  transition: transform 0.3s;
+    content: "▼";
+    font-size: 0.8rem;
+    transition: transform 0.3s;
 }
 
 .btn-toggle-subproductos.active::after,
 .btn-toggle-productoadicionales.active::after {
-  transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 
 .lista-subproductos,
 .lista-productoadicionales {
-  list-style: none;
-  max-height: 0;
-  overflow-y: auto;
-  padding: 0;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  margin: 0.25rem 0 0.75rem;
-  transition: max-height 0.3s ease, padding 0.3s ease;
+    list-style: none;
+    max-height: 0;
+    overflow-y: auto;
+    padding: 0;
+    background-color: rgba(255, 255, 255, 0.15); /* Ligeramente más opaco */
+    border-radius: var(--border-radius); /* Usamos variable */
+    margin: 0.25rem 0 0.75rem;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    width: 90%; /* Alinear con los botones */
+    max-width: 200px; /* Alinear con los botones */
 }
 
 .lista-subproductos.show,
 .lista-productoadicionales.show {
-  max-height: 200px;
-  padding: 0.5rem;
+    max-height: 200px;
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
 }
 
 .lista-subproductos li,
 .lista-productoadicionales li {
-  padding: 0.6rem 0.8rem;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: var(--transition);
-  font-size: 0.85rem;
-  margin: 0.2rem 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: var(--transition);
+    font-size: 0.85rem;
+    margin: 0.2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .lista-subproductos li:hover,
 .lista-productoadicionales li:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.25);
 }
 
 .lista-subproductos li::after,
 .lista-productoadicionales li::after {
-  content: "+$" attr(data-precio);
-  font-size: 0.75rem;
-  opacity: 0.8;
-  margin-left: 0.5rem;
+    content: "+$" attr(data-precio);
+    font-size: 0.75rem;
+    opacity: 0.9; /* Más visible */
+    margin-left: 0.5rem;
+    font-weight: 600;
 }
 
 /* Mejorar el scroll */
 .lista-subproductos::-webkit-scrollbar,
 .lista-productoadicionales::-webkit-scrollbar {
-  width: 5px;
+    width: 5px;
 }
 
 .lista-subproductos::-webkit-scrollbar-thumb,
 .lista-productoadicionales::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.3);
-  border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.4); /* Más visible */
+    border-radius: 3px;
+}
+
+.lista-subproductos::-webkit-scrollbar-thumb:hover,
+.lista-productoadicionales::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.6);
 }
 
 .badge {
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    padding: 0.1rem 0.5rem;
-    font-size: 0.7rem;
+    background-color: rgba(255, 255, 255, 0.3); /* Más visible */
+    border-radius: 12px; /* Más redondeado */
+    padding: 0.15rem 0.6rem; /* Más padding */
+    font-size: 0.75rem; /* Un poco más grande */
     margin-left: 0.5rem;
+    font-weight: 700;
 }
 
-/* Formulario de Pedido */
+/* --- Formulario de Pedido (Sección w-30) --- */
 form {
-  width: 100%;
+    width: 100%;
+    flex-grow: 1; /* Permite que el formulario ocupe el espacio restante */
+    display: flex;
+    flex-direction: column;
 }
 
 .mb-2 {
-  margin-bottom: 1rem;
+    margin-bottom: 1rem;
 }
 
 .flex-field {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 .label-tabla {
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--text-dark);
-  min-width: 100px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    min-width: 100px;
+    flex-shrink: 0; /* Evita que la etiqueta se encoja */
 }
 
-select, input {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid #ffffff;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  transition: var(--transition);
-  color: #2c3e50;
+select, input:not([type="checkbox"]) { /* Aplica a todos los inputs excepto checkbox */
+    width: 100%;
+    padding: 0.75rem; /* Un poco más de padding */
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 0.9rem; /* Un poco más grande */
+    transition: var(--transition);
+    color: var(--text-color-dark);
+    background-color: var(--input-bg);
 }
 
-select:focus, input:focus {
-  outline: none;
-  border-color: var(--secondary-color);
-  box-shadow: 0 0 0 2px rgba(100, 167, 172, 0.2);
-  
+select:focus, input:focus:not([type="checkbox"]) {
+    outline: none;
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgba(100, 167, 172, 0.25); /* Sombra más pronunciada */
 }
 
-/* Tabla de Pedidos */
+/* --- Tabla de Pedidos --- */
 table {
-  width: 100%;
-  max-width: 100%;
-  table-layout: fixed; /* Importante para el control de anchos */
-  word-wrap: break-word; /* Permite saltos en palabras largas */
-  border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+    word-wrap: break-word;
+    border-collapse: collapse;
+    margin-top: 1.5rem; /* Espacio superior para la tabla */
+    flex-grow: 1; /* Permite que la tabla ocupe espacio si es necesario */
+    display: table; /* Reestablece display para tablas */
 }
 
-/* Estilo para todas las celdas y encabezados */
 th, td {
-  word-break: break-word;
-  overflow-wrap: break-word;
-  white-space: normal; /* Permite múltiples líneas */
-  padding: 8px;
-  vertical-align: top;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    padding: 8px;
+    vertical-align: middle; /* Alinea el contenido verticalmente al medio */
+    border-bottom: 1px solid #eee; /* Bordes inferiores para celdas */
 }
+
+/* Encabezados de tabla */
+.titulos-tabla th {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-align: left;
+    padding: 10px 8px;
+    border-radius: 0; /* Quita el borde redondeado si lo tuviera */
+}
+
+.titulos-tabla th:first-child {
+    border-top-left-radius: var(--border-radius);
+}
+
+.titulos-tabla th:last-child {
+    border-top-right-radius: var(--border-radius);
+}
+
 
 /* Ajuste de anchos para las columnas */
-/* Columna Artículo */
-th:nth-child(1), td:nth-child(1) {
-  min-width: 120px;
-  max-width: 200px;
-  width: 25%;
-}
-
-/* Columna Subproducto */
-th:nth-child(2), td:nth-child(2) {
-  min-width: 80px;
-  max-width: 150px;
-  width: 20%;
-}
-
-/* Columna Valor */
-th:nth-child(4), td:nth-child(4) {
-  width: 15%;
-}
-
-/* Columna Cantidad */
-th:nth-child(5), td:nth-child(5) {
-  width: 10%;
-}
-
-/* Columna Total */
-th:nth-child(6), td:nth-child(6) {
-  width: 15%;
-}
-
-/* Ocultar la columna de adicional en el encabezado */
-th:nth-child(3) {
-  display: none;
-}
-
-/* Ocultar la celda de adicional por defecto */
-td:nth-child(3) {
-  display: none;
-}
-
-/* Crear una nueva fila para los adicionales */
-tr.adicional-row {
-  display: table-row;
-  background-color: #f9f9f9;
-}
-
-/* Estilo para la celda del adicional en la sub-fila */
-.adicional-cell {
-  padding-left: 25px; /* Indentación para mostrar jerarquía */
-  border-top: none;
-  font-style: italic;
-  color: #555;
-}
-
-/* Para los campos de entrada en las celdas */
-td input, td select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 4px;
-  font-size: 0.85rem;
-}
-
-/* Estilo para el texto que muestra "Adicional:" */
-.adicional-label {
-  font-weight: bold;
-  margin-right: 5px;
-  color: var(--primary-color);
-}
-
-.fila-principal {
-    font-weight: 600;
-    background-color: #ffffff;
-}
-
-.fila-adicional {
-    font-size: 0.8em;
-    background-color: #f8f9fa !important;
-    color: #555;
-}
-
-.fila-adicional td:first-child {
-    padding-left: 2rem !important;
-    position: relative;
-}
-
-.fila-adicional td:first-child::before {
-    content: "↳ ";
-    position: absolute;
-    left: 1rem;
-    color: #64a7ac;
-}
-
-/* Asegurar que las filas se vean como una unidad */
-.fila-principal + .fila-adicional {
-    border-top: none;
-}
-
-/* Estilo para grupos de filas */
-.grupo-filas {
-    margin-bottom: 0.5rem;
-    border: 1px solid #eee;
-    border-radius: 4px;
-}
-
-
-:root {
-    --text-color-dark: #333333;
-    --text-color-darker: #000000;
-    --input-bg: #f8f9fa;
-    --input-border: #ced4da;
-    --focus-color: #64a7ac;
-    --article-color: #2c3e50;
-}
+th:nth-child(1), td:nth-child(1) { width: 35%; } /* Artículo */
+th:nth-child(2), td:nth-child(2) { width: 20%; } /* Subproducto */
+th:nth-child(3), td:nth-child(3) { display: none; } /* Adicional (oculto en HTML) */
+th:nth-child(4), td:nth-child(4) { width: 15%; } /* Valor */
+th:nth-child(5), td:nth-child(5) { width: 10%; } /* Cantidad */
+th:nth-child(6), td:nth-child(6) { width: 20%; } /* Total (ajustado para que cuadre) */
 
 .campo_tabla {
     color: var(--text-color-dark);
@@ -536,12 +514,23 @@ td input, td select {
 
 .valor-input,
 .cantidad-input,
-.total-input,
-.campo_tabla select {
-    color: var(--text-color-dark);
+.total-input {
     background-color: var(--input-bg);
-    width: 100%;
-    min-width: 60px; 
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.85rem;
+    box-sizing: border-box; /* Asegura que el padding no desborde */
+    text-align: right; /* Alinea el texto a la derecha para valores */
+}
+
+.campo_tabla select {
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.85rem;
+    box-sizing: border-box;
 }
 
 .articulo-nombre {
@@ -549,15 +538,10 @@ td input, td select {
     font-weight: 500;
     display: inline-block;
     max-width: 100%;
-    word-break: break-word; 
+    word-break: break-word;
 }
 
-.campo_tabla select {
-    border: 1px solid var(--input-border);
-    border-radius: 4px;
-    padding: 4px;
-}
-
+/* Estilos de enfoque para inputs dentro de la tabla */
 .valor-input:focus,
 .cantidad-input:focus,
 .campo_tabla select:focus {
@@ -567,93 +551,208 @@ td input, td select {
     box-shadow: 0 0 0 2px rgba(100, 167, 172, 0.25);
 }
 
-
 .subtotal-input {
-  font-weight: 600;
-  color: var(--primary-color);
+    font-weight: 700; /* Más negrita */
+    color: var(--primary-color);
+    background-color: #e8f0fe; /* Fondo suave para el subtotal */
+    border-color: #c7dfff;
+    text-align: right; /* Asegura alineación a la derecha */
+    padding: 0.75rem; /* Un poco más de padding */
+    font-size: 1rem; /* Un poco más grande */
 }
 
+/* Estilos para filas de tabla */
+.detalle-form-row {
+    transition: background-color 0.2s ease;
+}
 
+.detalle-form-row:nth-child(even) {
+    background-color: #fcfcfc; /* Alterna colores para legibilidad */
+}
+.detalle-form-row:nth-child(odd) {
+    background-color: #ffffff;
+}
 
-/* Botones */
+.detalle-form-row:hover {
+    background-color: #e6f7ff; /* Resalta fila al pasar el mouse */
+}
+
+.fila-principal {
+    font-weight: 600;
+    background-color: #ffffff;
+}
+
+.fila-adicional {
+    font-size: 0.85em; /* Un poco más grande */
+    background-color: #f8f9fa !important;
+    color: #555;
+}
+
+.fila-adicional td:first-child {
+    padding-left: 2.5rem !important; /* Más indentación */
+    position: relative;
+}
+
+.fila-adicional td:first-child::before {
+    content: "↳ ";
+    position: absolute;
+    left: 1.25rem; /* Ajusta la posición de la flecha */
+    color: var(--secondary-color); /* Color de la flecha */
+    font-weight: bold;
+}
+
+/* Asegurar que las filas se vean como una unidad */
+.fila-principal + .fila-adicional {
+    border-top: none;
+}
+
+.grupo-filas {
+    margin-bottom: 0.5rem;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+/* --- Botones de Acción (Guardar, Pagar) --- */
+.flex.gap-2.justify-end.mt-2 {
+    display: flex;
+    gap: 1rem; /* Más espacio entre los botones */
+    justify-content: flex-end; /* Alinea a la derecha */
+    margin-top: auto; /* Empuja los botones al final del formulario */
+    padding-top: 1rem; /* Espacio antes de los botones */
+    border-top: 1px solid #eee; /* Separador sutil */
+}
+
 .boton_guardar, .boton_pagar {
-  background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
-  color: white !important;
-  padding: 0.75rem;
-  border: none;
-  border-radius: var(--border-radius);
-  width: 48%;
-  margin-top: 1rem;
-  cursor: pointer;
-  transition: var(--transition);
-  font-weight: 600;
-  box-shadow: var(--box-shadow);
+    flex: 1; /* Hace que los botones compartan el espacio equitativamente */
+    max-width: 180px; /* Limita su ancho máximo */
+    padding: 0.75rem 1.25rem; /* Más padding */
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 600;
+    box-shadow: var(--box-shadow);
+    color: white !important; /* Importante para asegurar el color blanco */
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none; /* Para enlaces */
+    display: inline-flex; /* Para centrar contenido si el texto es corto */
+    justify-content: center;
+    align-items: center;
 }
 
-.boton_guardar:hover, .boton_pagar:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+.boton_guardar {
+    background: linear-gradient(to right, var(--secondary-color), #4CAF50); /* Un verde más agradable */
+}
+
+.boton_guardar:hover {
+    background: linear-gradient(to right, #179f8a, #45a049);
+    transform: translateY(-2px);
 }
 
 .boton_pagar {
-  background: linear-gradient(to right, var(--accent-color), #2e7d32);
-  margin-left: 4%;
+    background: linear-gradient(to right, var(--primary-color), #0d6efd); /* Un azul más agradable */
 }
 
-/* Responsive */
+.boton_pagar:hover {
+    background: linear-gradient(to right, #0056b3, #0a58ca);
+    transform: translateY(-2px);
+}
+
+/* --- Responsive --- */
 @media (max-width: 1200px) {
-  .flex {
-    flex-direction: column;
-  }
-  
-  .w-70, .w-30 {
-    width: 100%;
-  }
+    .flex {
+        flex-direction: column;
+        gap: 1rem; /* Reduce el espacio entre secciones */
+        padding: 0.75rem;
+    }
+
+    .w-70, .w-30 {
+        width: 100%;
+        flex: none; /* Deshabilita flex-grow para que tomen el 100% del ancho */
+    }
+
+    .w-30 {
+        padding: 1rem; /* Reduce el padding en el formulario */
+    }
+
+    .barra-clientes, .barra-categorias {
+        padding: 0.5rem;
+    }
+
+    .scroll-button svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .todas-mesas-link, .cliente-link, .categoria-link {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
 }
 
-@media (max-width: 768px) {
-  .tarjeta-contenedor {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  }
-  
-  .flip-card {
-    height: 180px;
-  }
-  
-  .nombre-card {
-    font-size: 0.9rem;
-  }
-  
-  .precio-card {
-    font-size: 0.8rem;
-  }
-}
+@media (max-width: 568px) {
+    .tarjeta-contenedor {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* Más pequeño */
+        gap: 1rem;
+    }
 
-/* Efectos especiales */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .flip-card {
+        height: 200px; /* Ajusta la altura */
+    }
 
-.flip-card {
-  animation: fadeIn 0.5s ease forwards;
-}
+    .nombre-card {
+        font-size: 0.95rem;
+    }
 
-/* Scroll personalizado */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+    .precio-card {
+        font-size: 0.85rem;
+    }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
+    .titulo-back {
+        font-size: 1rem;
+    }
 
-::-webkit-scrollbar-thumb {
-  background: var(--secondary-color);
-  border-radius: 3px;
-}
+    .btn-toggle-subproductos,
+    .btn-toggle-productoadicionales {
+        width: 100%; /* Ocupan todo el ancho */
+        max-width: none;
+    }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #5a9da1;
+    .lista-subproductos,
+    .lista-productoadicionales {
+        width: 100%;
+        max-width: none;
+    }
+
+    /* Ajustes para la tabla en móviles */
+    table {
+        font-size: 0.75rem; /* Fuentes más pequeñas en la tabla */
+    }
+
+    th, td {
+        padding: 6px;
+    }
+
+    .valor-input, .cantidad-input, .total-input {
+        padding: 3px;
+        font-size: 0.75rem;
+    }
+
+    .subtotal-input {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    .boton_guardar, .boton_pagar {
+        width: 100%; /* Botones ocupan todo el ancho */
+        max-width: none;
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .flex.gap-2.justify-end.mt-2 {
+        flex-direction: column; /* Apila los botones */
+        gap: 0.75rem;
+    }
 }

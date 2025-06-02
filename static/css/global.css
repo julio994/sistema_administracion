@@ -1,17 +1,4 @@
 /* Variables y Reset */
-:root {
-  --primary-color: #1c2c30;
-  --secondary-color: #2f454a;
-  --accent-color: #02fdfd;
-  --accent-green: #02f716fb;
-  --text-light: #f8f9fa;
-  --text-dark: #0e0e0e;
-  --bg-dark: #191e1e;
-  --bg-darker: #222;
-  --border-radius: 8px;
-  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  --transition: all 0.3s ease;
-}
 
 * {
   box-sizing: border-box;
