@@ -1,46 +1,56 @@
-/* Variables CSS */
+/* ================================================================================================
+   SISTEMA DE VARIABLES CSS - PALETA DE COLORES Y CONFIGURACIONES GLOBALES
+   ================================================================================================ */
+
 :root {
-    --primary-color: #007bff; /* Un azul vibrante */
-    --secondary-color: #1abc9c; /* Un verde azulado */
-    --accent-color: #28a745; /* Un verde fuerte */
-    --text-dark: #34495e; /* Texto oscuro principal */
-    --text-light: #ecf0f1; /* Texto claro (para fondos oscuros) */
-    --light-bg: #f8f9fa; /* Fondo claro para elementos */
-    --dark-bg: #2c3e50; /* Fondo oscuro para elementos */
+    /* === COLORES PRINCIPALES === */
+    --primary-color: #007bff; /* Azul vibrante - Color principal de la aplicación */
+    --secondary-color: #1abc9c; /* Verde azulado - Color secundario para elementos destacados */
+    --accent-color: #28a745; /* Verde fuerte - Color de acento para botones importantes */
 
-    --border-radius: 8px; /* Radio de borde general */
-    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    /* === COLORES DE TEXTO === */
+    --text-dark: #34495e; /* Texto oscuro principal - Para contenido general */
+    --text-light: #ecf0f1; /* Texto claro - Para usar sobre fondos oscuros */
+    --text-color-dark: #333333; /* Texto muy oscuro - Para formularios */
+    --text-color-darker: #000000; /* Texto completamente negro - Para enfasis máximo */
+
+    /* === COLORES DE FONDO === */
+    --light-bg: #f8f9fa; /* Fondo claro - Para elementos sutiles */
+    --dark-bg: #2c3e50; /* Fondo oscuro - Para encabezados y elementos destacados */
+
+    /* === COLORES ESPECÍFICOS PARA FORMULARIOS === */
+    --input-bg: #f8f9fa; /* Fondo de campos de entrada */
+    --input-border: #ced4da; /* Borde de campos de entrada */
+    --focus-color: #64a7ac; /* Color al hacer focus en campos */
+    --article-color: #2c3e50; /* Color específico para nombres de artículos */
+
+    /* === PROPIEDADES DE DISEÑO GLOBAL === */
+    --border-radius: 8px; /* Radio de borde estándar para elementos redondeados */
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra suave para dar profundidad */
     --transition: all 0.3s ease-in-out; /* Transición suave para animaciones */
-
-    /* Colores específicos para el formulario de pedido */
-    --text-color-dark: #333333;
-    --text-color-darker: #000000;
-    --input-bg: #f8f9fa;
-    --input-border: #ced4da;
-    --focus-color: #64a7ac; /* Mismo que secondary-color pero más específico */
-    --article-color: #2c3e50;
 }
 
-/* Reset y Base */
+/* ================================================================================================
+   RESET Y CONFIGURACIÓN BASE
+   ================================================================================================ */
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: var(--text-dark);
-    background-color: var(--light-bg); /* Usamos la variable */
-    min-height: 100vh; /* Asegura que el body ocupe toda la altura */
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Alinea arriba si el contenido no ocupa toda la altura */
-    padding: 1rem; /* Padding general para el cuerpo */
+    align-items: flex-start;
 }
 
-/* Utilidades */
+/* ================================================================================================
+   CLASES UTILITARIAS
+   ================================================================================================ */
+
 .d-none {
     display: none !important;
 }
@@ -49,28 +59,30 @@ body {
     display: table-row !important;
 }
 
-/* --- Layout Principal --- */
+/* ================================================================================================
+   LAYOUT PRINCIPAL - ESTRUCTURA DE DOS COLUMNAS
+   ================================================================================================ */
+
 .flex {
     display: flex;
     gap: 2rem;
-    width: 100%; /* Asegura que el contenedor principal ocupe todo el ancho */
-    max-width: 1400px; /* Limita el ancho máximo del contenido */
+    width: 100%;
+    max-width: 1400px;
 }
 
+/* === COLUMNA IZQUIERDA - PRODUCTOS Y NAVEGACIÓN === */
 .w-70 {
-    flex: 1; /* Ocupa 2/3 del espacio */
-    /* width: 60%; */ /* Reemplazado por flex */
+    width: 60%;
 }
 
+/* === COLUMNA DERECHA - FORMULARIO DE PEDIDO === */
 .w-30 {
-    flex: 2; /* Ocupa 1/3 del espacio */
-    /* width: 45%; */ /* Reemplazado por flex */
+    width: 40%;
     background-color: white;
     border-radius: var(--border-radius);
     box-shadow: var(--box-shadow);
     padding: 1.5rem;
     overflow-x: auto;
-    /* Añadido para el encabezado del pedido */
     display: flex;
     flex-direction: column;
 }
@@ -82,7 +94,10 @@ body {
     text-align: center;
 }
 
-/* --- Barra de Clientes --- */
+/* ================================================================================================
+   BARRA DE NAVEGACIÓN DE CLIENTES
+   ================================================================================================ */
+
 .barra-clientes {
     display: flex;
     align-items: center;
@@ -94,6 +109,7 @@ body {
     gap: 0.75rem;
 }
 
+/* === CONTENEDOR CON SCROLL PARA LISTA DE CLIENTES === */
 .clientes-y-scroll {
     flex: 1;
     overflow-x: auto;
@@ -106,11 +122,13 @@ body {
     display: none;
 }
 
+/* === LISTA HORIZONTAL DE CLIENTES === */
 .lista-clientes {
     display: inline-flex;
     gap: 0.5rem;
 }
 
+/* === BOTONES INDIVIDUALES DE CLIENTE === */
 .cliente-link {
     padding: 0.5rem 1rem;
     border-radius: 20px;
@@ -127,12 +145,14 @@ body {
     background-color: #e9ecef;
 }
 
+/* === ESTADO ACTIVO PARA CLIENTE SELECCIONADO === */
 .cliente-activo {
     background-color: var(--primary-color);
     color: white;
     border-color: var(--primary-color);
 }
 
+/* === BOTONES DE SCROLL LATERAL === */
 .scroll-button {
     background: white;
     border: none;
@@ -152,13 +172,14 @@ body {
 }
 
 .scroll-button svg {
-    width: 1.25rem; /* Iconos un poco más grandes */
+    width: 1.25rem;
     height: 1.25rem;
     fill: var(--primary-color);
 }
 
+/* === BOTÓN "TODAS LAS MESAS" === */
 .todas-mesas-boton {
-    margin-left: auto; /* Empuja el botón a la derecha */
+    margin-left: auto;
 }
 
 .todas-mesas-link {
@@ -177,7 +198,10 @@ body {
     transform: translateY(-1px);
 }
 
-/* --- Barra de Categorías --- */
+/* ================================================================================================
+   BARRA DE NAVEGACIÓN DE CATEGORÍAS
+   ================================================================================================ */
+
 .barra-categorias {
     background-color: white;
     padding: 0.75rem;
@@ -202,7 +226,7 @@ body {
     transition: var(--transition);
     font-size: 0.9rem;
     background-color: var(--light-bg);
-    cursor: pointer; /* Indica que es clickeable */
+    cursor: pointer;
     font-weight: 500;
 }
 
@@ -212,18 +236,22 @@ body {
     border-color: var(--secondary-color);
 }
 
-/* --- Tarjetas de Productos --- */
+/* ================================================================================================
+   TARJETAS DE PRODUCTOS - GRID Y EFECTOS FLIP
+   ================================================================================================ */
+
+/* === CONTENEDOR GRID PARA PRODUCTOS === */
 .tarjeta-contenedor {
     display: grid;
-    grid-template-columns:  repeat(5, 1fr); /* 2 columnas por defecto */
+    grid-template-columns: repeat(5, 1fr);
     gap: 1.5rem;
-    
 }
 
+/* === CONTENEDOR PRINCIPAL DE CADA TARJETA === */
 .flip-card {
     perspective: 1000px;
     width: 100%;
-    height: 230px; /* ligeramente más altas */
+    height: 230px;
     position: relative;
     border-radius: var(--border-radius);
     overflow: hidden;
@@ -235,11 +263,12 @@ body {
     transform: translateY(-5px);
 }
 
+/* === CONTENEDOR INTERNO PARA EFECTO FLIP === */
 .flip-card-inner {
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Curva de transición más suave */
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     position: relative;
     border-radius: var(--border-radius);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
@@ -249,6 +278,7 @@ body {
     transform: rotateY(180deg);
 }
 
+/* === CARAS FRONTAL Y TRASERA DE LA TARJETA === */
 .flip-card-front,
 .flip-card-back {
     position: absolute;
@@ -258,54 +288,61 @@ body {
     border-radius: var(--border-radius);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* Info abajo */
-    align-items: stretch; /* Estira el contenido si es necesario */
+    justify-content: flex-end;
+    align-items: stretch;
 }
 
+/* === CARA FRONTAL - IMAGEN DEL PRODUCTO === */
 .flip-card-front {
     background-size: cover;
     background-position: center;
-    background-color: #ccc; /* Fallback si no hay imagen */
+    background-color: #ccc;
 }
 
+/* === INFORMACIÓN EN LA CARA FRONTAL === */
 .card-info {
-    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); /* Gradiente más oscuro */
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
     padding: 1rem;
     color: white;
     text-align: center;
 }
 
 .nombre-card {
-    font-size: 1.1rem; /* Un poco más grande */
+    font-size: 1.1rem;
     font-weight: 700;
     margin-bottom: 0.25rem;
 }
 
 .precio-card {
-    font-size: 1rem; /* Un poco más grande */
+    font-size: 1rem;
     font-weight: 600;
 }
 
+/* === CARA TRASERA - OPCIONES Y COMPLEMENTOS === */
 .flip-card-back {
     background: linear-gradient(to bottom, var(--primary-color), var(--dark-bg));
     transform: rotateY(180deg);
     padding: 1rem;
     color: white;
-    display: flex; /* Asegura el layout de flexbox */
-    flex-direction: column; /* Apila el contenido */
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: center; /* Centra elementos horizontalmente */
+    align-items: center;
     text-align: center;
 }
 
 .titulo-back {
-    font-size: 1.2rem; /* Un poco más grande */
+    font-size: 1.2rem;
     font-weight: 700;
     margin-bottom: 1rem;
     text-align: center;
 }
 
-/* Estilos mejorados para las listas de complementos/adicionales */
+/* ================================================================================================
+   BOTONES Y LISTAS DE COMPLEMENTOS/ADICIONALES
+   ================================================================================================ */
+
+/* === BOTONES PARA MOSTRAR/OCULTAR LISTAS === */
 .btn-toggle-subproductos,
 .btn-toggle-productoadicionales {
     background-color: var(--secondary-color);
@@ -313,16 +350,16 @@ body {
     padding: 0.6rem 1rem;
     margin: 0.5rem 0;
     border: none;
-    border-radius: var(--border-radius); /* Usamos variable */
+    border-radius: var(--border-radius);
     cursor: pointer;
     font-weight: 600;
-    width: 90%; /* Un poco menos ancho para que respire */
-    max-width: 200px; /* Limita el ancho en tarjetas muy grandes */
+    width: 90%;
+    max-width: 200px;
     transition: var(--transition);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Sombra para botones */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
 .btn-toggle-subproductos:hover,
@@ -331,6 +368,7 @@ body {
     transform: translateY(-1px);
 }
 
+/* === FLECHAS INDICADORAS EN BOTONES === */
 .btn-toggle-subproductos::after,
 .btn-toggle-productoadicionales::after {
     content: "▼";
@@ -343,27 +381,30 @@ body {
     transform: rotate(180deg);
 }
 
+/* === LISTAS DESPLEGABLES === */
 .lista-subproductos,
 .lista-productoadicionales {
     list-style: none;
     max-height: 0;
     overflow-y: auto;
     padding: 0;
-    background-color: rgba(255, 255, 255, 0.15); /* Ligeramente más opaco */
-    border-radius: var(--border-radius); /* Usamos variable */
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius);
     margin: 0.25rem 0 0.75rem;
     transition: max-height 0.3s ease, padding 0.3s ease;
-    width: 90%; /* Alinear con los botones */
-    max-width: 200px; /* Alinear con los botones */
+    width: 90%;
+    max-width: 200px;
 }
 
+/* === ESTADO EXPANDIDO DE LAS LISTAS === */
 .lista-subproductos.show,
 .lista-productoadicionales.show {
     max-height: 200px;
     padding: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* === ELEMENTOS INDIVIDUALES DE LAS LISTAS === */
 .lista-subproductos li,
 .lista-productoadicionales li {
     padding: 0.6rem 0.8rem;
@@ -382,16 +423,17 @@ body {
     background-color: rgba(255, 255, 255, 0.25);
 }
 
+/* === INDICADOR DE PRECIO EN ELEMENTOS DE LISTA === */
 .lista-subproductos li::after,
 .lista-productoadicionales li::after {
     content: "+$" attr(data-precio);
     font-size: 0.75rem;
-    opacity: 0.9; /* Más visible */
+    opacity: 0.9;
     margin-left: 0.5rem;
     font-weight: 600;
 }
 
-/* Mejorar el scroll */
+/* === PERSONALIZACIÓN DE SCROLLBARS === */
 .lista-subproductos::-webkit-scrollbar,
 .lista-productoadicionales::-webkit-scrollbar {
     width: 5px;
@@ -399,7 +441,7 @@ body {
 
 .lista-subproductos::-webkit-scrollbar-thumb,
 .lista-productoadicionales::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.4); /* Más visible */
+    background-color: rgba(255, 255, 255, 0.4);
     border-radius: 3px;
 }
 
@@ -408,351 +450,195 @@ body {
     background: rgba(255, 255, 255, 0.6);
 }
 
+/* === BADGES PARA CONTAR ELEMENTOS === */
 .badge {
-    background-color: rgba(255, 255, 255, 0.3); /* Más visible */
-    border-radius: 12px; /* Más redondeado */
-    padding: 0.15rem 0.6rem; /* Más padding */
-    font-size: 0.75rem; /* Un poco más grande */
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
     margin-left: 0.5rem;
     font-weight: 700;
 }
 
-/* --- Formulario de Pedido (Sección w-30) --- */
+/* ================================================================================================
+   FORMULARIO DE PEDIDO - ESTILO Y LAYOUT
+   ================================================================================================ */
+
+/* === CONTENEDOR PRINCIPAL DEL FORMULARIO === */
 form {
     width: 100%;
-    flex-grow: 1; /* Permite que el formulario ocupe el espacio restante */
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    background-color: #fff;
+    box-shadow: var(--box-shadow);
+    color: var(--text-dark);
 }
 
+/* === ESPACIADO ENTRE CAMPOS === */
 .mb-2 {
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
+/* === CONTENEDORES DE CAMPOS EN LÍNEA === */
 .flex-field {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
+/* === ETIQUETAS DE CAMPOS === */
 .label-tabla {
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     color: var(--text-dark);
     min-width: 100px;
-    flex-shrink: 0; /* Evita que la etiqueta se encoja */
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
-select, input:not([type="checkbox"]) { /* Aplica a todos los inputs excepto checkbox */
+/* === CAMPOS DE ENTRADA GENERALES === */
+select,
+input:not([type="checkbox"]) {
     width: 100%;
-    padding: 0.75rem; /* Un poco más de padding */
+    padding: 0.4rem 0.6rem; /* Reduced general input padding */
     border: 1px solid var(--input-border);
-    border-radius: 6px;
-    font-size: 0.9rem; /* Un poco más grande */
+    border-radius: var(--border-radius);
+    font-size: 0.85rem; /* Slightly smaller font for general inputs */
     transition: var(--transition);
     color: var(--text-color-dark);
     background-color: var(--input-bg);
+    box-sizing: border-box;
+    min-width: 0;
 }
 
-select:focus, input:focus:not([type="checkbox"]) {
+/* === ESTADO FOCUS DE CAMPOS === */
+select:focus,
+input:focus:not([type="checkbox"]) {
     outline: none;
     border-color: var(--focus-color);
-    box-shadow: 0 0 0 3px rgba(100, 167, 172, 0.25); /* Sombra más pronunciada */
+    box-shadow: 0 0 0 0.15rem rgba(128, 189, 255, 0.25); /* Tighter focus shadow */
+    color: var(--text-color-darker);
 }
 
-/* --- Tabla de Pedidos --- */
+/* ================================================================================================
+   TABLA DE PEDIDOS - LAYOUT COMPACTO
+   ================================================================================================ */
+
+/* === CONFIGURACIÓN PRINCIPAL DE TABLA === */
 table {
-    width: 100%;
-    max-width: 100%;
-    table-layout: fixed;
-    word-wrap: break-word;
-    border-collapse: collapse;
-    margin-top: 1.5rem; /* Espacio superior para la tabla */
-    flex-grow: 1; /* Permite que la tabla ocupe espacio si es necesario */
-    display: table; /* Reestablece display para tablas */
+    border-collapse: collapse; /* Elimina espacios entre celdas */
+    border-spacing: 0; /* Asegura que no haya espaciado adicional */
+    table-layout: auto;
+}
+
+
+
+th:nth-child(1), td:nth-child(1), 
+th:nth-child(2), td:nth-child(2), 
+th:nth-child(4), td:nth-child(4), 
+th:nth-child(5), td:nth-child(5), 
+th:nth-child(6), td:nth-child(6) { 
+    background-color: #0056b3;
+    padding: 2px 4px;
+    margin: 0;
+    vertical-align: middle;
+    width: auto; /* Permite que la celda se ajuste */
+    
+}
+
+th:nth-child(3), td:nth-child(3) { 
+    display: none; 
+}
+
+td input {
+    font-size: 8px; /* O el tamaño que prefieras */
+}
+
+/* Inputs auto-adaptables */
+
+/* Reducir altura de las filas */
+tr {
+    height: auto; /* Altura automática basada en contenido */
 }
 
 th, td {
-    word-break: break-word;
-    overflow-wrap: break-word;
-    white-space: normal;
-    padding: 8px;
-    vertical-align: middle; /* Alinea el contenido verticalmente al medio */
-    border-bottom: 1px solid #eee; /* Bordes inferiores para celdas */
+    height: 30px; /* Altura fija más pequeña para las celdas */
+    line-height: 1.2; /* Altura de línea compacta */
 }
 
-/* Encabezados de tabla */
-.titulos-tabla th {
-    background-color: var(--dark-bg);
-    color: var(--text-light);
-    font-size: 0.8rem;
-    text-align: left;
-    padding: 10px 8px;
-    border-radius: 0; /* Quita el borde redondeado si lo tuviera */
+/* Si necesitas aún menos espacio */
+.tabla-compacta th, .tabla-compacta td {
+    padding: 1px 2px; /* Padding aún más pequeño */
+    height: 25px; /* Altura aún más pequeña */
 }
 
-.titulos-tabla th:first-child {
-    border-top-left-radius: var(--border-radius);
-}
-
-.titulos-tabla th:last-child {
-    border-top-right-radius: var(--border-radius);
-}
-
-
-/* Ajuste de anchos para las columnas */
-th:nth-child(1), td:nth-child(1) { width: 35%; } /* Artículo */
-th:nth-child(2), td:nth-child(2) { width: 20%; } /* Subproducto */
-th:nth-child(3), td:nth-child(3) { display: none; } /* Adicional (oculto en HTML) */
-th:nth-child(4), td:nth-child(4) { width: 15%; } /* Valor */
-th:nth-child(5), td:nth-child(5) { width: 10%; } /* Cantidad */
-th:nth-child(6), td:nth-child(6) { width: 20%; } /* Total (ajustado para que cuadre) */
-
-.campo_tabla {
-    color: var(--text-color-dark);
-}
-
-.valor-input,
-.cantidad-input,
-.total-input {
-    background-color: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: 4px;
-    padding: 4px 6px;
-    font-size: 0.85rem;
-    box-sizing: border-box; /* Asegura que el padding no desborde */
-    text-align: right; /* Alinea el texto a la derecha para valores */
-}
-
-.campo_tabla select {
-    background-color: var(--input-bg);
-    border: 1px solid var(--input-border);
-    border-radius: 4px;
-    padding: 4px 6px;
-    font-size: 0.85rem;
-    box-sizing: border-box;
-}
-
-.articulo-nombre {
-    color: var(--article-color);
-    font-weight: 500;
-    display: inline-block;
-    max-width: 100%;
-    word-break: break-word;
-}
-
-/* Estilos de enfoque para inputs dentro de la tabla */
-.valor-input:focus,
-.cantidad-input:focus,
-.campo_tabla select:focus {
-    color: var(--text-color-darker);
-    border-color: var(--focus-color);
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(100, 167, 172, 0.25);
-}
-
-.subtotal-input {
-    font-weight: 700; /* Más negrita */
-    color: var(--primary-color);
-    background-color: #e8f0fe; /* Fondo suave para el subtotal */
-    border-color: #c7dfff;
-    text-align: right; /* Asegura alineación a la derecha */
-    padding: 0.75rem; /* Un poco más de padding */
-    font-size: 1rem; /* Un poco más grande */
-}
-
-/* Estilos para filas de tabla */
-.detalle-form-row {
-    transition: background-color 0.2s ease;
-}
-
-.detalle-form-row:nth-child(even) {
-    background-color: #fcfcfc; /* Alterna colores para legibilidad */
-}
-.detalle-form-row:nth-child(odd) {
-    background-color: #ffffff;
-}
-
-.detalle-form-row:hover {
-    background-color: #e6f7ff; /* Resalta fila al pasar el mouse */
-}
-
-.fila-principal {
-    font-weight: 600;
-    background-color: #ffffff;
-}
-
-.fila-adicional {
-    font-size: 0.85em; /* Un poco más grande */
-    background-color: #f8f9fa !important;
-    color: #555;
-}
-
-.fila-adicional td:first-child {
-    padding-left: 2.5rem !important; /* Más indentación */
-    position: relative;
-}
-
-.fila-adicional td:first-child::before {
-    content: "↳ ";
-    position: absolute;
-    left: 1.25rem; /* Ajusta la posición de la flecha */
-    color: var(--secondary-color); /* Color de la flecha */
-    font-weight: bold;
-}
-
-/* Asegurar que las filas se vean como una unidad */
-.fila-principal + .fila-adicional {
-    border-top: none;
-}
-
-.grupo-filas {
-    margin-bottom: 0.5rem;
-    border: 1px solid #eee;
-    border-radius: 4px;
-}
-
-/* --- Botones de Acción (Guardar, Pagar) --- */
-.flex.gap-2.justify-end.mt-2 {
-    display: flex;
-    gap: 1rem; /* Más espacio entre los botones */
-    justify-content: flex-end; /* Alinea a la derecha */
-    margin-top: auto; /* Empuja los botones al final del formulario */
-    padding-top: 1rem; /* Espacio antes de los botones */
-    border-top: 1px solid #eee; /* Separador sutil */
-}
-
-.boton_guardar, .boton_pagar {
-    flex: 1; /* Hace que los botones compartan el espacio equitativamente */
-    max-width: 180px; /* Limita su ancho máximo */
-    padding: 0.75rem 1.25rem; /* Más padding */
-    border: none;
-    border-radius: var(--border-radius);
-    cursor: pointer;
-    transition: var(--transition);
-    font-weight: 600;
-    box-shadow: var(--box-shadow);
-    color: white !important; /* Importante para asegurar el color blanco */
-    font-size: 1rem;
-    text-align: center;
-    text-decoration: none; /* Para enlaces */
-    display: inline-flex; /* Para centrar contenido si el texto es corto */
-    justify-content: center;
-    align-items: center;
-}
-
-.boton_guardar {
-    background: linear-gradient(to right, var(--secondary-color), #4CAF50); /* Un verde más agradable */
-}
-
-.boton_guardar:hover {
-    background: linear-gradient(to right, #179f8a, #45a049);
-    transform: translateY(-2px);
-}
-
-.boton_pagar {
-    background: linear-gradient(to right, var(--primary-color), #0d6efd); /* Un azul más agradable */
-}
-
-.boton_pagar:hover {
-    background: linear-gradient(to right, #0056b3, #0a58ca);
-    transform: translateY(-2px);
+.tabla-compacta td input {
+    padding: 1px 2px; /* Padding mínimo para inputs */
+    height: 22px; /* Altura específica para inputs */
 }
 
 /* --- Responsive --- */
 @media (max-width: 1200px) {
     .flex {
         flex-direction: column;
-        gap: 1rem; /* Reduce el espacio entre secciones */
-        padding: 0.75rem;
+        gap: 0.75rem;
+        padding: 0.5rem;
     }
 
     .w-70, .w-30 {
         width: 100%;
-        flex: none; /* Deshabilita flex-grow para que tomen el 100% del ancho */
+        flex: none;
     }
 
     .w-30 {
-        padding: 1rem; /* Reduce el padding en el formulario */
+        padding: 0.75rem;
     }
 
     .barra-clientes, .barra-categorias {
-        padding: 0.5rem;
+        padding: 0.4rem;
+        margin-bottom: 0.75rem;
     }
 
     .scroll-button svg {
-        width: 1rem;
-        height: 1rem;
+        width: 0.9rem;
+        height: 0.9rem;
     }
 
     .todas-mesas-link, .cliente-link, .categoria-link {
-        font-size: 0.85rem;
-        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+        padding: 0.3rem 0.6rem;
     }
-}
 
-@media (max-width: 568px) {
     .tarjeta-contenedor {
-        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* Más pequeño */
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
         gap: 1rem;
     }
 
     .flip-card {
-        height: 200px; /* Ajusta la altura */
+        height: 180px;
     }
 
     .nombre-card {
-        font-size: 0.95rem;
+        font-size: 1rem;
     }
 
     .precio-card {
-        font-size: 0.85rem;
-    }
-
-    .titulo-back {
-        font-size: 1rem;
+        font-size: 0.9rem;
     }
 
     .btn-toggle-subproductos,
     .btn-toggle-productoadicionales {
-        width: 100%; /* Ocupan todo el ancho */
-        max-width: none;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
     }
 
-    .lista-subproductos,
-    .lista-productoadicionales {
-        width: 100%;
-        max-width: none;
-    }
-
-    /* Ajustes para la tabla en móviles */
-    table {
-        font-size: 0.75rem; /* Fuentes más pequeñas en la tabla */
-    }
-
-    th, td {
-        padding: 6px;
-    }
-
-    .valor-input, .cantidad-input, .total-input {
-        padding: 3px;
+    .lista-subproductos li,
+    .lista-productoadicionales li {
         font-size: 0.75rem;
-    }
-
-    .subtotal-input {
-        font-size: 0.9rem;
-        padding: 0.5rem;
-    }
-
-    .boton_guardar, .boton_pagar {
-        width: 100%; /* Botones ocupan todo el ancho */
-        max-width: none;
-        font-size: 0.9rem;
-        padding: 0.6rem 1rem;
-    }
-
-    .flex.gap-2.justify-end.mt-2 {
-        flex-direction: column; /* Apila los botones */
-        gap: 0.75rem;
+        padding: 0.5rem 0.7rem;
     }
 }
