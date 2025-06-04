@@ -37,6 +37,7 @@
 * {
     margin: 0;
     padding: 0;
+    
 }
 
 body {
@@ -322,17 +323,19 @@ body {
 .flip-card-back {
     background: linear-gradient(to bottom, var(--primary-color), var(--dark-bg));
     transform: rotateY(180deg);
-    padding: 1rem;
+    padding: 10px;
     color: white;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: stretch;
     text-align: center;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .titulo-back {
-    font-size: 1.2rem;
+    font-size: small;
     font-weight: 700;
     margin-bottom: 1rem;
     text-align: center;
@@ -341,123 +344,189 @@ body {
 /* ================================================================================================
    BOTONES Y LISTAS DE COMPLEMENTOS/ADICIONALES
    ================================================================================================ */
-
-/* === BOTONES PARA MOSTRAR/OCULTAR LISTAS === */
-.btn-toggle-subproductos,
-.btn-toggle-productoadicionales {
-    background-color: var(--secondary-color);
-    color: white;
-    padding: 0.6rem 1rem;
-    margin: 0.5rem 0;
-    border: none;
-    border-radius: var(--border-radius);
-    cursor: pointer;
-    font-weight: 600;
-    width: 90%;
-    max-width: 200px;
-    transition: var(--transition);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+.lista-desplegable-container {
+    margin-bottom: 10px;
+    position: relative;
+    width: 100%;
 }
 
-.btn-toggle-subproductos:hover,
-.btn-toggle-productoadicionales:hover {
-    background-color: #4d8c91;
+/* === BOTONES DE TOGGLE === */
+.btn-toggle-lista {
+    background-color: #4CAF50;
+    color: rgb(3, 3, 3);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.btn-toggle-lista:hover {
+    background-color: #45a049;
     transform: translateY(-1px);
 }
 
-/* === FLECHAS INDICADORAS EN BOTONES === */
-.btn-toggle-subproductos::after,
-.btn-toggle-productoadicionales::after {
-    content: "▼";
-    font-size: 0.8rem;
-    transition: transform 0.3s;
-}
-
-.btn-toggle-subproductos.active::after,
-.btn-toggle-productoadicionales.active::after {
-    transform: rotate(180deg);
-}
-
-/* === LISTAS DESPLEGABLES === */
-.lista-subproductos,
-.lista-productoadicionales {
-    list-style: none;
-    max-height: 0;
-    overflow-y: auto;
-    padding: 0;
-    background-color: rgba(255, 255, 255, 0.15);
-    border-radius: var(--border-radius);
-    margin: 0.25rem 0 0.75rem;
-    transition: max-height 0.3s ease, padding 0.3s ease;
-    width: 90%;
-    max-width: 200px;
-}
-
-/* === ESTADO EXPANDIDO DE LAS LISTAS === */
-.lista-subproductos.show,
-.lista-productoadicionales.show {
-    max-height: 200px;
-    padding: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* === ELEMENTOS INDIVIDUALES DE LAS LISTAS === */
-.lista-subproductos li,
-.lista-productoadicionales li {
-    padding: 0.6rem 0.8rem;
-    cursor: pointer;
+/* === CONTENEDOR DE LISTA DESPLEGABLE === */
+.contenedor-lista-desplegable {
+    display: none;
+    background-color: white;
+    border: 1px solid #ddd;
     border-radius: 4px;
-    transition: var(--transition);
-    font-size: 0.85rem;
-    margin: 0.2rem 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-height: 300px; /* Altura máxima del contenedor */
+    flex-direction: column;
+    overflow: hidden; /* Importante: el contenedor no debe tener scroll */
+    box-sizing: border-box;
+}
+
+/* === LISTA CON SCROLL === */
+.lista-desplegable {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto; /* Scroll vertical cuando sea necesario */
+    overflow-x: hidden; /* Sin scroll horizontal */
+    max-height: 250px; /* Altura máxima de la lista */
+    color: #000000;
+    width: 100%;
+    font-size: small;
+    /* Asegurar que el scroll funcione correctamente */
+    display: block;
+}
+
+/* === ELEMENTOS DE LA LISTA === */
+.item-lista {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+    min-height: 44px; /* Altura mínima para mejor usabilidad */
 }
 
-.lista-subproductos li:hover,
-.lista-productoadicionales li:hover {
-    background-color: rgba(255, 255, 255, 0.25);
+.item-lista:hover {
+    background-color: #f9f9f9;
 }
 
-/* === INDICADOR DE PRECIO EN ELEMENTOS DE LISTA === */
-.lista-subproductos li::after,
-.lista-productoadicionales li::after {
-    content: "+$" attr(data-precio);
-    font-size: 0.75rem;
-    opacity: 0.9;
-    margin-left: 0.5rem;
-    font-weight: 600;
+.item-lista:last-child {
+    border-bottom: none;
 }
 
-/* === PERSONALIZACIÓN DE SCROLLBARS === */
-.lista-subproductos::-webkit-scrollbar,
-.lista-productoadicionales::-webkit-scrollbar {
-    width: 5px;
+/* === PRECIO EN ELEMENTOS === */
+.precio-item {
+    color: #4CAF50;
+    font-weight: bold;
+    flex-shrink: 0; /* Evita que el precio se comprima */
+    margin-left: 10px;
 }
 
-.lista-subproductos::-webkit-scrollbar-thumb,
-.lista-productoadicionales::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.4);
+/* === BADGE === */
+.badge {
+    background-color: #fff;
+    color: #4CAF50;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+/* === FLECHA INDICADORA === */
+.flecha {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    margin-left: 8px;
+}
+
+/* === ESTADOS ACTIVOS === */
+.lista-desplegable-container.active .flecha {
+    transform: rotate(180deg);
+}
+
+.lista-desplegable-container.active .contenedor-lista-desplegable {
+    display: flex;
+}
+
+.lista-desplegable-container.active .btn-toggle-lista {
+    background-color: #45a049;
+}
+
+/* === PERSONALIZACIÓN DE SCROLLBAR === */
+.lista-desplegable::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lista-desplegable::-webkit-scrollbar-track {
+    background: #f1f1f1;
     border-radius: 3px;
 }
 
-.lista-subproductos::-webkit-scrollbar-thumb:hover,
-.lista-productoadicionales::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.6);
+.lista-desplegable::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
 }
 
-/* === BADGES PARA CONTAR ELEMENTOS === */
-.badge {
-    background-color: rgba(255, 255, 255, 0.3);
-    border-radius: 12px;
-    padding: 0.15rem 0.6rem;
-    font-size: 0.75rem;
-    margin-left: 0.5rem;
-    font-weight: 700;
+.lista-desplegable::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* === SCROLLBAR PARA FIREFOX === */
+.lista-desplegable {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+/* === ANIMACIÓN SUAVE PARA LA APERTURA === */
+.contenedor-lista-desplegable {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lista-desplegable-container.active .contenedor-lista-desplegable {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === MEJORAS DE ACCESIBILIDAD === */
+.btn-toggle-lista:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+.item-lista:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: -2px;
+    background-color: #f0f8f0;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .contenedor-lista-desplegable {
+        max-height: 200px;
+    }
+    
+    .lista-desplegable {
+        max-height: 150px;
+    }
+    
+    .item-lista {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
 }
 
 /* ================================================================================================

@@ -1,21 +1,162 @@
 {% extends 'base.html' %}
 
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'receta/css/styles.css' %}"> 
+{% endblock %}
+
 {% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1 class="page-title">
+            <i class="fas fa-book-open"></i>
+            Mis Recetas
+        </h1>
+        <div class="header-actions">
+            <a href="{% url 'crear_receta' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Nueva Receta
+            </a>
+        </div>
+    </div>
 
+    {% if recetas %}
+        <div class="recetas-grid">
+            {% for receta in recetas %}
+                <div class="receta-card">
+                    <div class="card-header">
+                        <div class="articulo-info">
+                            {% if receta.articulo.foto %}
+                                <img src="{{ receta.articulo.foto.url }}" alt="{{ receta.articulo.nombre }}" class="articulo-imagen">
+                            {% else %}
+                                <div class="articulo-placeholder">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                            {% endif %}
+                            <div class="articulo-details">
+                                <h3 class="articulo-nombre">{{ receta.articulo.nombre }}</h3>
+                                <p class="articulo-precio">${{ receta.articulo.precio }}</p>
+                                {% if receta.articulo.categoria_producto %}
+                                    <span class="categoria-badge">{{ receta.articulo.categoria_producto.nombre }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
 
-<h2>Recetas</h2>
-<ul>
-  {% for receta in recetas %}
-    <li>{{ receta.id }} - {{ receta.producto }} - 
-    <button>
-      <a href="{% url 'detalle_receta'  %}">Ver Receta</a>
-    </button>
-    </li>
-  {% endfor %}
-</ul>
+                    <div class="card-body">
+                        <div class="receta-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span class="stat-label">Ingredientes:</span>
+                                <span class="stat-value">{{ receta.detalles.count }}</span>
+                            </div>
+                            
+                            {% if receta.detalles.exists %}
+                                <div class="ingredientes-preview">
+                                    <h4>Ingredientes principales:</h4>
+                                    <ul class="ingredientes-list">
+                                        {% for detalle in receta.detalles.all|slice:":3" %}
+                                            <li>
+                                                <span class="ingrediente-nombre">{{ detalle.insumo.nombre }}</span>
+                                                <span class="ingrediente-cantidad">{{ detalle.cantidad }} {{ detalle.medida.nombre }}</span>
+                                            </li>
+                                        {% endfor %}
+                                        {% if receta.detalles.count > 3 %}
+                                            <li class="mas-ingredientes">
+                                                <i class="fas fa-ellipsis-h"></i>
+                                                +{{ receta.detalles.count|add:"-3" }} más
+                                            </li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                            {% else %}
+                                <div class="no-ingredientes">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <p>Sin ingredientes definidos</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
 
-<div style="margin-top: 20px;">
-  <a href="{% url 'crear_receta' %}" class="btn btn-primary">Crear</a>
+                    <div class="card-footer">
+                        <div class="card-actions">
+                            <a href="{% url 'detalle_receta' receta.id %}" class="btn btn-outline-primary">
+                                <i class="fas fa-eye"></i>
+                                Ver Detalle
+                            </a>
+                            <a href="#" class="btn btn-outline-secondary">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </a>
+                            <button class="btn btn-outline-danger" onclick="confirmarEliminacion({{ receta.id }}, '{{ receta.articulo.nombre }}')">
+                                <i class="fas fa-trash"></i>
+                                Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Paginación (opcional) -->
+        <div class="pagination-section">
+            <p class="total-count">
+                Total: {{ recetas.count }} receta{{ recetas.count|pluralize }}
+            </p>
+        </div>
+
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h3>No tienes recetas creadas</h3>
+            <p>Comienza creando tu primera receta para organizar los ingredientes de tus productos.</p>
+            <a href="{% url 'crear_receta' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus"></i>
+                Crear Mi Primera Receta
+            </a>
+        </div>
+    {% endif %}
 </div>
+
+<!-- Modal de confirmación para eliminar -->
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle text-warning"></i>
+                    Confirmar Eliminación
+                </h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>¿Estás seguro de que deseas eliminar la receta <strong id="recetaNombre"></strong>?</p>
+                <p class="text-muted">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                <a href="#" id="confirmarEliminar" class="btn btn-danger">
+                    <i class="fas fa-trash"></i>
+                    Eliminar Receta
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmarEliminacion(recetaId, recetaNombre) {
+    document.getElementById('recetaNombre').textContent = recetaNombre;
+    document.getElementById('confirmarEliminar').href = '/recetas/eliminar/' + recetaId + '/';
+    $('#deleteModal').modal('show');
+}
+</script>
+
+<style>
 
 {% endblock %}

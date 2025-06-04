@@ -1,28 +1,222 @@
-<h2>RECETA #{{ receta.id }}</h2>
+{% extends 'base.html' %}
 
+{% load static %}
 
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'receta/css/styles.css' %}"> 
+{% endblock %}
 
-<table>
-  <thead>
-    <tr>
-      <th>Insumo</th>
-      <th>Medida</th>
-      <th>Cantidad</th>
-      <th>Valor</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for receta in receta_detalles %}
-    <tr>
-      <td>{{ receta.insumo }}</td>
-      <td>{{ receta.medida }}</td>
-      <td>{{ receta.cantidad }}</td>
-      
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+{% block content %}
+<div class="container">
+    <!-- Header con información del artículo -->
+    <div class="recipe-header">
+        <div class="header-content">
+            <div class="recipe-image-section">
+                {% if receta.articulo.foto %}
+                    <img src="{{ receta.articulo.foto.url }}" alt="{{ receta.articulo.nombre }}" class="recipe-image">
+                {% else %}
+                    <div class="recipe-placeholder">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="recipe-info">
+                <div class="breadcrumb">
+                    <a href="{% url 'receta_list' %}" class="breadcrumb-link">
+                        <i class="fas fa-arrow-left"></i>
+                        Volver a Recetas
+                    </a>
+                </div>
+                
+                <h1 class="recipe-title">{{ receta.articulo.nombre }}</h1>
+                
+                <div class="recipe-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span class="meta-label">Precio:</span>
+                        <span class="meta-value price">${{ receta.articulo.precio }}</span>
+                    </div>
+                    
+                    {% if receta.articulo.categoria_producto %}
+                        <div class="meta-item">
+                            <i class="fas fa-folder"></i>
+                            <span class="meta-label">Categoría:</span>
+                            <span class="meta-value">{{ receta.articulo.categoria_producto.nombre }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="meta-item">
+                        <i class="fas fa-layer-group"></i>
+                        <span class="meta-label">Ingredientes:</span>
+                        <span class="meta-value">{{ receta.detalles.count }}</span>
+                    </div>
+                </div>
+                
+                {% if receta.articulo.descripcion %}
+                    <div class="recipe-description">
+                        <h3>Descripción</h3>
+                        <p>{{ receta.articulo.descripcion }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-edit"></i>
+                Editar Receta
+            </a>
+            <button class="btn btn-danger" onclick="confirmarEliminacion({{ receta.id }}, '{{ receta.articulo.nombre }}')">
+                <i class="fas fa-trash"></i>
+                Eliminar
+            </button>
+        </div>
+    </div>
 
-<div style="margin-top: 20px;">
-  <a href="{% url 'receta_list' %}" class="btn btn-primary">Volver</a>
+    <!-- Sección de ingredientes -->
+    <div class="ingredients-section">
+        <div class="section-header">
+            <h2>
+                <i class="fas fa-list-ul"></i>
+                Lista de Ingredientes
+            </h2>
+            <div class="section-actions">
+                <button class="btn btn-outline-primary" onclick="imprimirReceta()">
+                    <i class="fas fa-print"></i>
+                    Imprimir
+                </button>
+                <button class="btn btn-outline-success" onclick="exportarReceta()">
+                    <i class="fas fa-download"></i>
+                    Exportar
+                </button>
+            </div>
+        </div>
+
+        {% if receta.detalles.all %}
+            <div class="ingredients-container">
+                <div class="ingredients-table-wrapper">
+                    <table class="ingredients-table">
+                        <thead>
+                            <tr>
+                                <th class="ingredient-col">
+                                    <i class="fas fa-cube"></i>
+                                    Ingrediente
+                                </th>
+                                <th class="medida-col">
+                                    <i class="fas fa-cube"></i>
+                                    Medida
+                                </th>
+                                <th class="quantity-col">
+                                    <i class="fas fa-balance-scale"></i>
+                                    Cantidad
+                                </th>
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for detalle in receta.detalles.all %}
+                                <tr class="ingredient-row">
+                                    <td class="ingredient-name">
+                                        <div class="ingredient-info">
+                                            <span class="name">{{ detalle.insumo.nombre }}</span>
+                                            {% if detalle.insumo.descripcion %}
+                                                <small class="description">{{ detalle.insumo.descripcion }}</small>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    <td class="unit">
+                                        <span class="unit-badge">{{ detalle.medida.medida }}</span>
+                                    </td>
+                                    <td class="quantity">
+                                        <span class="quantity-value">{{ detalle.cantidad }}</span>
+                                    </td>
+                                    
+                                    
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Resumen de costos -->
+                <div class="cost-summary">
+                    <div class="summary-card">
+                        <h3>Resumen de Costos</h3>
+                        <div class="summary-items">
+                            <div class="summary-item">
+                                <span class="summary-label">Costo Total Ingredientes:</span>
+                                <span class="summary-value">
+                                    {% comment %}
+                                    Aquí puedes implementar el cálculo real del costo total
+                                    {% endcomment %}
+                                    ${% widthratio receta.detalles.count 1 0 %}0.00
+                                </span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Precio de Venta:</span>
+                                <span class="summary-value price">${{ receta.articulo.precio }}</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span class="summary-label">Margen Estimado:</span>
+                                <span class="summary-value profit">${{ receta.articulo.precio }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-ingredients">
+                <div class="empty-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Sin Ingredientes</h3>
+                <p>Esta receta no tiene ingredientes definidos.</p>
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Agregar Ingredientes
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Modal de confirmación de eliminación -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">Confirmar Eliminación</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    ¿Estás seguro de que deseas eliminar la receta "<span id="recetaNombre"></span>"?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                    <a href="#" id="confirmarEliminar" class="btn btn-danger">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<script>
+function confirmarEliminacion(recetaId, recetaNombre) {
+    document.getElementById('recetaNombre').textContent = recetaNombre;
+    document.getElementById('confirmarEliminar').href = '/recetas/eliminar/' + recetaId + '/';
+    $('#deleteModal').modal('show');
+}
+
+function imprimirReceta() {
+    window.print();
+}
+
+function exportarReceta() {
+    // Aquí puedes implementar la funcionalidad de exportar
+    alert('Funcionalidad de exportar en desarrollo');
+}
+</script>
+
+{% endblock %}

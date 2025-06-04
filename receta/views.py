@@ -44,11 +44,7 @@ def crear_receta(request):
     })
 
 
-def detalle_receta(request, receta_id):
-    receta = get_object_or_404(Receta, id=receta_id)
-    detallerecetas = RecetaDetalle.objects.filter(receta=receta)
-
-    return render(request, 'receta/detalle_receta.html', {
-        'receta': receta,
-        'detallerecetas': detallerecetas
-    })
+def detalle_receta(request, pk):
+    # tu lógica aquí
+    receta = get_object_or_404(Receta, pk=pk)
+    return render(request, 'receta/detalle_receta.html', {'receta': receta})

@@ -71,61 +71,76 @@
      
 
         <div class="tarjeta-contenedor">
-            {% for articulo in articulos %}
-                <div class="flip-card"
-                     data-categoria="{{ articulo.categoria_producto.id }}"
-                     {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
-                         onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
-                     {% endif %}>
-        
-                     <div class="flip-card-inner">
-                        <div class="flip-card-front"
-                            data-id="{{ articulo.id }}"
-                            data-precio="{{ articulo.precio }}"
-                            style="{% if articulo.foto %}background-image: url('{{ articulo.foto.url }}');{% else %}background-color: #ccc;{% endif %}">
-                            <div class="card-info">
-                                <h3 class="nombre-card">{{ articulo.nombre }}</h3>
-                                <h3 class="precio-card">${{ articulo.precio }}</h3>
-                            </div>
-                        </div>
-                       <div class="flip-card-back">
-    <h3 class="titulo-back">{{ articulo.nombre }}</h3>
-    
-    {% if articulo.complemento and articulo.complemento.subproductos.all %}
-        <button type="button" class="btn-toggle-subproductos" onclick="toggleLista(this)">
-            Complementos <span class="badge">{{ articulo.complemento.subproductos.all|length }}</span>
-        </button>
-
-        <ul class="lista-subproductos">
-            {% for subproducto in articulo.complemento.subproductos.all %}
-                <li class="lista"
-                    onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.insumo }}', '{{ subproducto.precio }}')"
-                    data-id="{{ subproducto.id }}"
-                    data-precio="{{ subproducto.precio }}">
-                    {{ subproducto.insumo }}
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-    
-    {% if articulo.adicional %}
-        <button type="button" class="btn-toggle-productoadicionales" onclick="event.stopPropagation(); toggleLista(this);">
-            Adicionales <span class="badge">{{ articulo.adicional.producto_adicional.all|length }}</span>
-        </button>
-        <ul class="lista-productoadicionales" data-id-articulo="{{ articulo.id }}">
-            {% for producto_adicional in articulo.adicional.producto_adicional.all %}
-                <li class="lista"
-                    onclick="agregarFilaDesdeListaAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')"
-                    data-precio="{{ producto_adicional.precio }}">
-                    {{ producto_adicional.nombre }}
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-</div>
+              {% for articulo in articulos %}
+        <div class="flip-card"
+             data-categoria="{{ articulo.categoria_producto.id }}"
+             {% if not articulo.complemento or not articulo.complemento.subproductos.all %}
+                 onclick="agregarArticuloDirecto('{{ articulo.id }}', '{{ articulo.nombre }}', '{{ articulo.precio }}')"
+             {% endif %}>
+             
+             <div class="flip-card-inner">
+                <div class="flip-card-front"
+                    data-id="{{ articulo.id }}"
+                    data-precio="{{ articulo.precio }}"
+                    style="{% if articulo.foto %}background-image: url('{{ articulo.foto.url }}');{% else %}background-color: #ccc;{% endif %}">
+                    <div class="card-info">
+                        <h3 class="nombre-card">{{ articulo.nombre }}</h3>
+                        <h3 class="precio-card">${{ articulo.precio }}</h3>
                     </div>
                 </div>
-            {% endfor %}
+                <div class="flip-card-back">
+                    
+                    
+                    {% if articulo.complemento and articulo.complemento.subproductos.all %}
+                        <div class="lista-desplegable-container">
+                            <button type="button" class="btn-toggle-lista" onclick="toggleLista(this)">
+                                Complementos <span class="badge">{{ articulo.complemento.subproductos.all|length }}</span>
+                                <span class="flecha">▼</span>
+                            </button>
+                            
+                            <div class="contenedor-lista-desplegable">
+                                
+                                <ul class="lista-desplegable">
+                                    {% for subproducto in articulo.complemento.subproductos.all %}
+                                        <li class="item-lista"
+                                            onclick="agregarSubproducto('{{ articulo.id }}', '{{ subproducto.id }}', '{{ articulo.nombre }} - {{ subproducto.insumo }}', '{{ subproducto.precio }}')"
+                                            data-id="{{ subproducto.id }}"
+                                            data-precio="{{ subproducto.precio }}">
+                                            {{ subproducto.insumo }}
+                                            <span class="precio-item">${{ subproducto.precio }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    {% if articulo.adicional %}
+                        <div class="lista-desplegable-container">
+                            <button type="button" class="btn-toggle-lista" onclick="toggleLista(this)">
+                                Adicionales <span class="badge">{{ articulo.adicional.producto_adicional.all|length }}</span>
+                                <span class="flecha">▼</span>
+                            </button>
+                            
+                            <div class="contenedor-lista-desplegable">
+                                
+                                <ul class="lista-desplegable">
+                                    {% for producto_adicional in articulo.adicional.producto_adicional.all %}
+                                        <li class="item-lista"
+                                            onclick="agregarFilaDesdeListaAdicional('{{ articulo.id }}', '{{ producto_adicional.id }}', '{{ producto_adicional.nombre }}', '{{ producto_adicional.precio }}')"
+                                            data-precio="{{ producto_adicional.precio }}">
+                                            {{ producto_adicional.nombre }}
+                                            <span class="precio-item">${{ producto_adicional.precio }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
         </div>
         </div>
 
@@ -543,21 +558,118 @@ function filtrarProductos(categoriaId) {
     });
 }
 
+// Botones de litas desplegables de las tarjetas --------------------------------------------------------------------------------------------------------------------------------------
 function toggleLista(button) {
-    const lista = button.nextElementSibling;
-    button.classList.toggle('active');
-    lista.classList.toggle('show');
+    // Obtener el contenedor padre de la lista
+    const container = button.closest('.lista-desplegable-container');
     
-    // Cerrar otras listas del mismo tipo
-    const allLists = document.querySelectorAll('.lista-subproductos, .lista-productoadicionales');
-    allLists.forEach(otherList => {
-        if (otherList !== lista && otherList.classList.contains('show')) {
-            otherList.classList.remove('show');
-            otherList.previousElementSibling.classList.remove('active');
+    if (!container) {
+        console.warn('No se encontró contenedor de lista');
+        return;
+    }
+    
+    // Verificar si está activo
+    const isActive = container.classList.contains('active');
+    
+    if (isActive) {
+        // Cerrar la lista
+        container.classList.remove('active');
+        button.setAttribute('aria-expanded', 'false');
+    } else {
+        // Opcional: Cerrar otras listas abiertas en la misma tarjeta
+        const card = button.closest('.flip-card');
+        if (card) {
+            const otherContainers = card.querySelectorAll('.lista-desplegable-container.active');
+            otherContainers.forEach(otherContainer => {
+                if (otherContainer !== container) {
+                    otherContainer.classList.remove('active');
+                    const otherButton = otherContainer.querySelector('.btn-toggle-lista');
+                    if (otherButton) {
+                        otherButton.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
         }
+        
+        // Abrir la lista actual
+        container.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+        
+        // Scroll suave hacia la lista si es necesaria
+        setTimeout(() => {
+            const lista = container.querySelector('.lista-desplegable');
+            if (lista && lista.scrollHeight > lista.clientHeight) {
+                // Solo hacer scroll si la lista tiene contenido que se desborda
+                container.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'nearest' 
+                });
+            }
+        }, 100);
+    }
+}
+
+// Función para cerrar todas las listas
+function closeAllLists() {
+    const allContainers = document.querySelectorAll('.lista-desplegable-container.active');
+    const allButtons = document.querySelectorAll('.btn-toggle-lista[aria-expanded="true"]');
+    
+    allContainers.forEach(container => {
+        container.classList.remove('active');
+    });
+    
+    allButtons.forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
     });
 }
 
+// Cerrar listas al hacer click fuera
+document.addEventListener('click', function(event) {
+    const isButton = event.target.closest('.btn-toggle-lista');
+    const isList = event.target.closest('.contenedor-lista-desplegable');
+    
+    // Si el click no fue en un botón ni en una lista, cerrar todas
+    if (!isButton && !isList) {
+        closeAllLists();
+    }
+});
+
+// Soporte para teclado
+document.addEventListener('keydown', function(event) {
+    if (event.target.matches('.btn-toggle-lista')) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleLista(event.target);
+        }
+    }
+    
+    // Cerrar con Escape
+    if (event.key === 'Escape') {
+        closeAllLists();
+    }
+});
+
+// Función para manejar el scroll dentro de las listas con teclado
+document.addEventListener('keydown', function(event) {
+    const lista = event.target.closest('.lista-desplegable');
+    if (lista && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        event.preventDefault();
+        
+        const items = lista.querySelectorAll('.item-lista');
+        const currentIndex = Array.from(items).indexOf(event.target.closest('.item-lista'));
+        
+        let nextIndex;
+        if (event.key === 'ArrowDown') {
+            nextIndex = currentIndex + 1 < items.length ? currentIndex + 1 : 0;
+        } else {
+            nextIndex = currentIndex - 1 >= 0 ? currentIndex - 1 : items.length - 1;
+        }
+        
+        items[nextIndex].focus();
+        items[nextIndex].scrollIntoView({ block: 'nearest' });
+    }
+});
+// ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function agregarFilaDesdeListaAdicional(articuloId, adicionalId, adicionalNombre, adicionalPrecio) {
     // Buscar si ya existe una fila principal para este artículo
     let filaPrincipal = null;
