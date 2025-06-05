@@ -18,6 +18,14 @@
 
 <body>
     <header>
+
+
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   
         <nav class="navbar">
             <div class="nav-container">
                 <div class="nav-logo">
@@ -35,7 +43,7 @@
                         <div class="dropdown-content">
                             <a href="{% url 'lista_articulos' %}" class="dropdown-item">Articulo</a>
                             <a href="{% url 'lista_insumo' %}" class="dropdown-item">Insumo</a>
-                            </div>
+                        </div>
                     </div>
 
                     {% obtener_id_caja_abierta as caja_abierta_id %}
@@ -46,14 +54,15 @@
                     {% endif %}
                 </div>
 
-                <div>
+                {# Moved the user authentication block directly into nav-links or as a peer for better control #}
+                <div class="nav-auth"> {# New wrapper for auth actions #}
                     {% if user.is_authenticated %}
                         <form action="{% url 'logout' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="nav-button">Cerrar</button>
+                            <button type="submit" class="nav-button nav-button-small">Cerrar</button> {# Added nav-button-small #}
                         </form>
                     {% else %}
-                        <a href="{% url 'login' %}" class="nav-button">Login</a>
+                        <a href="{% url 'login' %}" class="nav-button nav-button-small">Login</a> {# Added nav-button-small #}
                     {% endif %}
                 </div>
             </div>
@@ -74,6 +83,10 @@
         </div>
         {% endif %}
     </div>
+    </header>
+
+
+   
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.0/dist/umd/popper.min.js"></script>

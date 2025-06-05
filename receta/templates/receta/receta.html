@@ -22,84 +22,66 @@
     </div>
 
     {% if recetas %}
-        <div class="recetas-grid">
-            {% for receta in recetas %}
-                <div class="receta-card">
-                    <div class="card-header">
-                        <div class="articulo-info">
-                            {% if receta.articulo.foto %}
-                                <img src="{{ receta.articulo.foto.url }}" alt="{{ receta.articulo.nombre }}" class="articulo-imagen">
-                            {% else %}
-                                <div class="articulo-placeholder">
-                                    <i class="fas fa-utensils"></i>
+        <div class="table-responsive">
+            <table class="recetas-table">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Categoría</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for receta in recetas %}
+                        <tr>
+                            <td>
+                                <div class="articulo-info-table">
+                                    {% if receta.articulo.foto %}
+                                        <img src="{{ receta.articulo.foto.url }}" alt="{{ receta.articulo.nombre }}" class="articulo-imagen-table">
+                                    {% else %}
+                                        <div class="articulo-placeholder-table">
+                                            <i class="fas fa-utensils"></i>
+                                        </div>
+                                    {% endif %}
+                                    <div class="articulo-details-table">
+                                        <h3>{{ receta.articulo.nombre }}</h3>
+                                    </div>
                                 </div>
-                            {% endif %}
-                            <div class="articulo-details">
-                                <h3 class="articulo-nombre">{{ receta.articulo.nombre }}</h3>
-                                <p class="articulo-precio">${{ receta.articulo.precio }}</p>
+                            </td>
+                            <td>
+                                <p class="articulo-precio-table">${{ receta.articulo.precio }}</p>
+                            </td>
+                            <td>
                                 {% if receta.articulo.categoria_producto %}
-                                    <span class="categoria-badge">{{ receta.articulo.categoria_producto.nombre }}</span>
+                                    <span class="categoria-badge-table">{{ receta.articulo.categoria_producto.nombre }}</span>
+                                {% else %}
+                                    <span class="text-muted">Sin categoría</span>
                                 {% endif %}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card-body">
-                        <div class="receta-stats">
-                            <div class="stat-item">
-                                <i class="fas fa-layer-group"></i>
-                                <span class="stat-label">Ingredientes:</span>
-                                <span class="stat-value">{{ receta.detalles.count }}</span>
-                            </div>
-                            
-                            {% if receta.detalles.exists %}
-                                <div class="ingredientes-preview">
-                                    <h4>Ingredientes principales:</h4>
-                                    <ul class="ingredientes-list">
-                                        {% for detalle in receta.detalles.all|slice:":3" %}
-                                            <li>
-                                                <span class="ingrediente-nombre">{{ detalle.insumo.nombre }}</span>
-                                                <span class="ingrediente-cantidad">{{ detalle.cantidad }} {{ detalle.medida.nombre }}</span>
-                                            </li>
-                                        {% endfor %}
-                                        {% if receta.detalles.count > 3 %}
-                                            <li class="mas-ingredientes">
-                                                <i class="fas fa-ellipsis-h"></i>
-                                                +{{ receta.detalles.count|add:"-3" }} más
-                                            </li>
-                                        {% endif %}
-                                    </ul>
+                            </td>
+                            <td>
+                                <div class="acciones-table">
+                                    <a href="{% url 'detalle_receta' receta.id %}" class="btn-table btn-outline-primary-table">
+                                        <i class="fas fa-eye"></i>
+                                        Ver
+                                    </a>
+                                    <a href="#" class="btn-table btn-outline-secondary-table">
+                                        <i class="fas fa-edit"></i>
+                                        Editar
+                                    </a>
+                                    <button class="btn-table btn-outline-danger-table" onclick="confirmarEliminacion({{ receta.id }}, '{{ receta.articulo.nombre }}')">
+                                        <i class="fas fa-trash"></i>
+                                        Eliminar
+                                    </button>
                                 </div>
-                            {% else %}
-                                <div class="no-ingredientes">
-                                    <i class="fas fa-exclamation-triangle"></i>
-                                    <p>Sin ingredientes definidos</p>
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
-
-                    <div class="card-footer">
-                        <div class="card-actions">
-                            <a href="{% url 'detalle_receta' receta.id %}" class="btn btn-outline-primary">
-                                <i class="fas fa-eye"></i>
-                                Ver Detalle
-                            </a>
-                            <a href="#" class="btn btn-outline-secondary">
-                                <i class="fas fa-edit"></i>
-                                Editar
-                            </a>
-                            <button class="btn btn-outline-danger" onclick="confirmarEliminacion({{ receta.id }}, '{{ receta.articulo.nombre }}')">
-                                <i class="fas fa-trash"></i>
-                                Eliminar
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            {% endfor %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
 
-        <!-- Paginación (opcional) -->
+        <!-- Paginación -->
         <div class="pagination-section">
             <p class="total-count">
                 Total: {{ recetas.count }} receta{{ recetas.count|pluralize }}
@@ -156,7 +138,5 @@ function confirmarEliminacion(recetaId, recetaNombre) {
     $('#deleteModal').modal('show');
 }
 </script>
-
-<style>
 
 {% endblock %}

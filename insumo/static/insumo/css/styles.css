@@ -1,3 +1,353 @@
+/* ===== VARIABLES CSS ===== */
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --success-color: #28a745;
+  --success-hover: #218838;
+  --danger-color: #dc3545;
+  --danger-hover: #c82333;
+  --dark-color: #343a40;
+  --light-bg: #f8f9fa;
+  --border-color: #dee2e6;
+  --text-muted: #6c757d;
+  --shadow: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-hover: 0 4px 8px rgba(0,0,0,0.15);
+  --border-radius: 8px;
+  --transition: all 0.3s ease;
+}
+
+/* ===== ESTILOS GENERALES ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.titulo2 {
+  color: var(--dark-color);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--primary-color);
+  position: relative;
+}
+
+.titulo2::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--success-color);
+}
+
+/* ===== BARRA DE CATEGORÍAS ===== */
+.barra-categorias {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.contenedor-categorias {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.categoria-link {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.categoria-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: white;
+}
+
+.categoria-link.cliente-activo {
+  background: white;
+  color: var(--primary-color);
+  border-color: var(--success-color);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+/* ===== BOTÓN PRINCIPAL ===== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-hover), #003d82);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  text-decoration: none;
+  color: white;
+}
+
+/* ===== SECCIONES DE CATEGORÍAS ===== */
+.category-section {
+  margin-bottom: 3rem;
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.category-section .titulo2 {
+  background: var(--light-bg);
+  margin: 0;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ===== TABLAS ===== */
+.table-responsive {
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  overflow: hidden;
+}
+
+.table {
+  margin-bottom: 0;
+  background: white;
+}
+
+.table thead th {
+  background: var(--dark-color);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 1rem 0.75rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.table tbody td {
+  padding: 0.75rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--border-color);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.table tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+  transform: scale(1.01);
+  transition: var(--transition);
+}
+
+/* ===== BOTONES DE ACCIÓN ===== */
+.boton_editar,
+.boton_eliminar {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  margin: 0.2rem;
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.boton_editar {
+  background: var(--success-color);
+  color: white;
+}
+
+.boton_editar:hover {
+  background: var(--success-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: white;
+}
+
+.boton_eliminar {
+  background: var(--danger-color);
+  color: white;
+}
+
+.boton_eliminar:hover {
+  background: var(--danger-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: white;
+}
+
+/* ===== UTILIDADES ===== */
+.text-center {
+  text-align: center;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.font-bold {
+  font-weight: bold;
+  color: var(--dark-color);
+}
+
+/* ===== MENSAJE VACÍO ===== */
+.table tbody td[colspan] {
+  background: var(--light-bg);
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 2rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .contenedor-categorias {
+    justify-content: center;
+  }
+  
+  .categoria-link {
+    font-size: 0.875rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .table thead th,
+  .table tbody td {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.875rem;
+  }
+  
+  .boton_editar,
+  .boton_eliminar {
+    display: block;
+    margin: 0.1rem 0;
+    text-align: center;
+  }
+  
+  .titulo2 {
+    font-size: 1.25rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 10px;
+  }
+  
+  .barra-categorias {
+    padding: 0.5rem 0;
+  }
+  
+  .btn-primary {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .table-responsive {
+    font-size: 0.8rem;
+  }
+  
+  .category-section {
+    margin-bottom: 2rem;
+  }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.category-section {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ===== MEJORAS DE ACCESIBILIDAD ===== */
+.categoria-link:focus,
+.btn:focus,
+.boton_editar:focus,
+.boton_eliminar:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ===== INDICADORES VISUALES ===== */
+.table tbody tr.low-stock {
+  background-color: rgba(220, 53, 69, 0.1);
+  border-left: 4px solid var(--danger-color);
+}
+
+.table tbody tr.good-stock {
+  background-color: rgba(40, 167, 69, 0.1);
+  border-left: 4px solid var(--success-color);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* Barra Navegacion Categorias ---------------------------------------------------------------------- */
 
 .barra-categorias {

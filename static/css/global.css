@@ -1,418 +1,267 @@
-/* Variables y Reset */
+/* --- Variables --- */
+:root {
+    /* Colors */
+    --primary-color: #007bff; /* Example primary color, adjust as needed */
+    --accent-color: #000000; /* Main accent for active states and highlights */
+    --text-dark: #333;
+    --text-light: #555;
+    --background-light: #f5f5f5;
+    --hover-bg: #f0f0f0;
+    --button-bg: #000000;
+    --button-text: #ffffff;
+    --message-bg-warning: #fff3cd;
+    --message-border-warning: #ffc107;
+    --message-text-warning: #856404;
 
+    /* Spacing */
+    --padding-sm: 0.5rem;
+    --padding-md: 1rem;
+    --padding-lg: 2rem;
+    --gap-sm: 0.5rem;
+    --gap-md: 1.5rem;
+
+    /* Borders & Shadows */
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --transition-speed: 0.3s;
+    --transition-timing: ease-out;
+    --transition: all var(--transition-speed) var(--transition-timing);
+}
+
+/* --- Base Styles & Reset --- */
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  color: var(--text-light);
-  background-color: #f5f5f5;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: var(--text-light);
+    background-color: var(--background-light);
 }
 
-/* Navbar Mejorada */
+a {
+    text-decoration: none;
+    color: inherit; /* Inherit color from parent by default */
+}
+
+/* --- Navbar --- */
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  background-color: var(--primary-color);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  padding: 0 2rem;
-  box-shadow: var(--box-shadow);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: #4b8b8fbd; /* Explicitly set a background color if desired, or remove */
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    
+   
 }
 
 .nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .nav-logo img {
-  height: 50px;
-  width: auto;
-  transition: var(--transition);
+    height: 300px; /* Reduced height for better fit */
+    width: auto;
+    transition: var(--transition);
 }
 
 .nav-logo img:hover {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 .nav-links {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
+    display: flex;
+    gap: var(--gap-md);
+    align-items: center;
 }
 
 .nav-link {
-  color: var(--text-light);
-  text-decoration: none;
-  font-weight: 500;
-  padding: 0.5rem 0;
-  position: relative;
-  transition: var(--transition);
+    color: white;
+    font-weight: 500;
+    padding: var(--padding-sm) 0;
+    position: relative;
+    transition: var(--transition);
 }
 
 .nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--accent-color);
-  transition: var(--transition);
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: var(--transition);
 }
 
 .nav-link:hover::after,
 .nav-link.active::after {
-  width: 100%;
+    width: 100%;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent-color);
+    color: var(--accent-color);
 }
 
-/* Dropdown Mejorado */
+/* --- Dropdown Menu --- */
 .dropdown {
-  position: relative;
+    position: relative;
 }
 
 .dropdown-toggle {
-  background: none;
-  border: none;
-  color: var(--text-light);
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 500;
-  padding: 0.5rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: var(--padding-sm) var(--padding-md);
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    transition: var(--transition);
+}
+
+.dropdown-toggle:hover {
+    color: var(--accent-color);
 }
 
 .dropdown-toggle::after {
-  content: '▼';
-  font-size: 0.6rem;
-  transition: var(--transition);
+    content: '▼';
+    font-size: 0.6rem;
+    transition: transform var(--transition-speed) var(--transition-timing);
 }
 
 .dropdown-content {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background-color: white;
-  min-width: 200px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: var(--transition);
-  z-index: 100;
+    position: absolute;
+    top: 100%; /* Positions it directly below the toggle */
+    left: 0;
+    background-color: white;
+    min-width: 200px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px); /* Starts slightly below and moves up */
+    transition: var(--transition);
+    z-index: 100;
+    overflow: hidden; /* Ensures rounded corners apply to content */
 }
 
 .dropdown-content.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
 .dropdown-item {
-  color: var(--text-dark);
-  padding: 0.75rem 1rem;
-  text-decoration: none;
-  display: block;
-  transition: var(--transition);
+    color: var(--text-dark);
+    padding: 0.75rem var(--padding-md);
+    text-decoration: none;
+    display: block;
+    transition: var(--transition);
 }
 
 .dropdown-item:hover {
-  background-color: #f0f0f0;
-  color: var(--primary-color);
+    background-color: var(--hover-bg);
+    color: var(--primary-color);
 }
 
-/* Botones */
-.nav-button {
-  background-color: var(--accent-green);
-  color: var(--text-dark);
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: var(--border-radius);
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+/* --- Authentication Section --- */
+.nav-auth {
+    /* Ensures this container only takes up the necessary space */
+    display: flex;
+    align-items: center; 
+    background-color: #4b8b8fbd;
 }
 
-.nav-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+/* --- Buttons --- */
+
+.nav-auth {
+    height: 100%;
+    background-color: #4b8b8fbd; /* Asegura mismo color que navbar */
+    padding: 0 var(--padding-md); /* Si quieres separación horizontal */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Contenido Principal */
+.nav-auth form {
+    margin: 0;
+}
+
+.nav-button-small {
+    background-color: #304449;
+    color: var(--button-text);
+    border: none;
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.nav-auth,
+.nav-auth form {
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Main Content Area --- */
 .main-content {
-  margin-top: 70px;
-  padding: 2rem;
-  min-height: calc(100vh - 70px);
+    margin-top: 70px; /* Offset by navbar height */
+    padding: var(--padding-lg);
+    min-height: calc(100vh - 70px); /* Ensure content fills remaining height */
 }
 
-/* Mensajes */
+/* --- Message Alerts (Django Messages) --- */
 .messages {
-  position: fixed;
-  top: 90px;
-  right: 2rem;
-  z-index: 100;
-  max-width: 400px;
+    position: fixed;
+    top: 90px; /* Adjust based on navbar height + desired spacing */
+    right: var(--padding-lg);
+    z-index: 100;
+    max-width: 400px;
+    pointer-events: none; /* Allows clicks through if needed */
 }
 
 .messages div {
-  padding: 1rem;
-  margin-bottom: 1rem;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  animation: slideIn 0.3s ease-out;
+    padding: var(--padding-md);
+    margin-bottom: var(--padding-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    animation: slideIn 0.3s var(--transition-timing) forwards; /* Use forwards to keep final state */
+    pointer-events: auto; /* Re-enable clicks on the message itself */
 }
 
+/* Specific styling for the existing yellow message */
+.messages .rounded.bg-yellow-100 { /* Targeting based on your HTML classes */
+    background-color: var(--message-bg-warning);
+    border-left: 4px solid var(--message-border-warning);
+    color: var(--message-text-warning);
+}
+
+/* --- Animations --- */
 @keyframes slideIn {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-/* Títulos */
-.titulo1 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  margin-bottom: 2rem;
-  text-align: center;
-  position: relative;
-  padding-bottom: 0.5rem;
-}
-
-.titulo1::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100px;
-  height: 3px;
-  background-color: var(--accent-color);
-}
-
-/* Tablas */
-.container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background-color: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-}
-
-.thead-dark {
-  background-color: var(--secondary-color);
-}
-
-.table th {
-  padding: 1rem;
-  text-align: left;
-  font-weight: 600;
-  color: rgb(3, 3, 3);
-}
-
-.table td {
-  padding: 1rem;
-  border-bottom: 1px solid #eee;
-  color: var(--text-dark);
-}
-
-.table-striped tbody tr:nth-child(odd) {
-  background-color: #f9f9f9;
-}
-
-.table tbody tr:hover {
-  background-color: #f0f0f0;
-}
-
-/* Botones de Acción */
-.btn {
-  padding: 0.5rem 1rem;
-  border-radius: var(--border-radius);
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: var(--transition);
-  cursor: pointer;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-  color: white;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.boton_editar {
-  background: linear-gradient(135deg, #385f66, #345056);
-  color: white;
-}
-
-.boton_eliminar {
-  background: linear-gradient(135deg, #8b2e3e, #a71d2a);
-  color: white;
-}
-
-/* Formularios */
-.form-container {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 2rem;
-  background-color: white;
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-}
-
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: var(--text-dark);
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: var(--border-radius);
-  font-size: 1rem;
-  transition: var(--transition);
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus {
-  outline: none;
-  border-color: var(--secondary-color);
-  box-shadow: 0 0 0 2px rgba(47, 69, 74, 0.2);
-}
-
-.botones-container {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.btn-submit,
-.btn-cancelar {
-  flex: 1;
-  padding: 0.75rem;
-  border: none;
-  border-radius: var(--border-radius);
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.btn-submit {
-  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-  color: white;
-}
-
-.btn-cancelar {
-  background: #f0f0f0;
-  color: var(--text-dark);
-  text-align: center;
-}
-
-.btn-submit:hover,
-.btn-cancelar:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 0 1rem;
-    height: 60px;
-  }
-  
-  .nav-container {
-    flex-direction: column;
-    padding: 0.5rem 0;
-  }
-  
-  .nav-logo {
-    margin-bottom: 0.5rem;
-  }
-  
-  .nav-links {
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  
-  .main-content {
-    padding: 1rem;
-  }
-  
-  .container,
-  .form-container {
-    padding: 1rem;
-  }
-  
-  .table th,
-  .table td {
-    padding: 0.75rem;
-  }
-  
-  .botones-container {
-    flex-direction: column;
-  }
-}
-
-/* Animaciones */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animated {
-  animation: fadeIn 0.5s ease forwards;
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
