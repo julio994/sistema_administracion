@@ -9,4 +9,6 @@ urlpatterns = [
     path("categoria/<int:categoria_id>/", productos_por_categoria, name="productos_por_categoria"),
     path('editar/<int:pk>/', views.editar_articulo, name='editar_articulo'),
     path('eliminar/<int:pk>/', views.eliminar_articulo, name='eliminar_articulo'),
+    
+    
 ]

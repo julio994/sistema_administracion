@@ -1,8 +1,7 @@
-
-<!-- templates/articulos/lista_articulos.html -->
 {% extends "base.html" %}
 
 {% block content %}
+
 <h2>Lista de Artículos</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px;">
     {% for articulo in articulos %}
@@ -31,9 +30,16 @@
         {% endif %}
 
         <!-- Botones de acción -->
-        <div style="margin-top: 10px; display: flex; justify-content: space-between;">
-            <a href="{% url 'editar_articulo' articulo.pk %}" style="padding: 5px 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Editar</a>
-            <a href="{% url 'eliminar_articulo' articulo.pk %}" style="padding: 5px 10px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 5px;">Eliminar</a>
+        <div style="margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px;">
+            <a href="{% url 'editar_articulo' articulo.pk %}" style="padding: 5px 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; font-size: 12px;">Editar</a>
+            <a href="{% url 'eliminar_articulo' articulo.pk %}" style="padding: 5px 10px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 5px; font-size: 12px;">Eliminar</a>
+            
+            <!-- Botón de Receta -->
+            {% if articulo.receta %}
+                <a href="{% url 'ver_receta' articulo.pk %}" style="padding: 5px 10px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; font-size: 12px;">Ver Receta</a>
+            {% else %}
+                <span style="padding: 5px 10px; background-color: #6c757d; color: white; border-radius: 5px; font-size: 12px;">Sin Receta</span>
+            {% endif %}
         </div>
     </div>
     {% endfor %}

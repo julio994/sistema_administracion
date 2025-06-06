@@ -3,6 +3,8 @@ from django.forms import inlineformset_factory
 from .models import Receta, RecetaDetalle
 from .forms import RecetaForm, RecetaDetalleFormSet
 from establecimiento.mixins import obtener_establecimiento_desde_sesion
+from django.contrib import messages
+from .models import Articulo
 
 
 # Vista para listar recetas
@@ -48,3 +50,36 @@ def detalle_receta(request, pk):
     # tu lógica aquí
     receta = get_object_or_404(Receta, pk=pk)
     return render(request, 'receta/detalle_receta.html', {'receta': receta})
+
+def ver_receta(request, articulo_id):
+    """
+    Vista para mostrar la receta de un artículo específico
+    """
+    establecimiento_id = request.session.get("establecimiento_id")
+    
+    # Obtener el artículo del establecimiento actual
+    articulo = get_object_or_404(
+        Articulo, 
+        id=articulo_id, 
+        establecimiento_id=establecimiento_id
+    )
+    
+    try:
+        # Buscar la receta asociada al artículo
+        receta = Receta.objects.get(articulo=articulo)
+        # Obtener todos los detalles de la receta
+        detalles = RecetaDetalle.objects.filter(receta=receta).select_related('insumo', 'medida')
+    except Receta.DoesNotExist:
+        # Si no existe receta, mostrar mensaje
+        messages.error(request, f'No existe receta para el artículo "{articulo.nombre}"')
+        receta = None
+        detalles = []
+    
+    context = {
+        'articulo': articulo,
+        'receta': receta,
+        'detalles': detalles,
+    }
+    
+    return render(request, 'receta/ver_receta.html', context)
+
