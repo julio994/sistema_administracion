@@ -20,7 +20,7 @@ class InsumoFormView(generic.FormView):
 
 class InsumoListView(generic.ListView):
     model = Insumo
-    template_name = 'insumo/insumo.html'
+    template_name = 'insumo/lista_insumo.html'
     context_object_name = 'insumos'
 
     def get_queryset(self):
@@ -71,5 +71,7 @@ class InsumoDeleteView(DeleteView):
     model = Insumo
     template_name = 'insumo/eliminar_insumo.html'
     success_url = reverse_lazy('lista_insumo')
+
+
 
 

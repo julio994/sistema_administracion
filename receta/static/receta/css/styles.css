@@ -21,6 +21,7 @@
     font-size: 0.9rem;
     text-align: left;
     border-bottom: 2px solid var(--secondary-color);
+    background-color: #1f618d;
 }
 
 .recetas-table th:last-child {

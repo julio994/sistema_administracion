@@ -1,7 +1,7 @@
 /* ===== VARIABLES CSS ===== */
 :root {
-  --primary-color: #007bff;
-  --primary-hover: #0056b3;
+  --primary-color: #ffffff;
+  --primary-hover: #ffffff;
   --success-color: #28a745;
   --success-hover: #218838;
   --danger-color: #dc3545;
@@ -407,7 +407,7 @@
     font-size: 28px;
     font-weight: bold;
     margin-bottom: 25px;
-    color: #0f68c2;
+    color: #ffffff;
 }
 
 /* Estilo del formulario */
@@ -475,11 +475,142 @@
 
 
 
-
-
-
-
-.titulo2{
+.titulo2 {
     font-size: 20px;
     font-family: sans-serif;
+}
+
+/* Contenedor principal */
+.contenedor-insumos {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+/* Título */
+.titulo {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Filtro */
+.filtro {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.filtro select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Categoría */
+.categoria {
+    margin: 20px 0 10px;
+    font-size: 20px;
+    color: #4CAF50;
+}
+
+/* Contenedor de tarjetas por categoría */
+.tarjetas-categoria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+/* Tarjeta individual */
+.tarjeta-insumo {
+    flex: 1 1 calc(25% - 16px); /* 4 tarjetas por fila */
+    min-width: 220px;
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-insumo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta-insumo .nombre {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.tarjeta-insumo p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Cantidad destacada */
+.tarjeta-insumo .cantidad {
+    font-weight: bold;
+    font-size: 16px;
+    color: #007bff;
+    margin-top: 10px;
+}
+
+/* Acciones */
+.acciones {
+    margin-top: 12px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    margin-right: 5px;
+    transition: background 0.3s ease;
+}
+
+.editar {
+    background: #ffc107;
+    color: black;
+}
+
+.editar:hover {
+    background: #e0a800;
+}
+
+.eliminar {
+    background: #dc3545;
+    color: white;
+}
+
+.eliminar:hover {
+    background: #a71d2a;
+}
+
+/* Mensaje vacío */
+.vacio {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    margin-top: 20px;
+}
+
+/* Responsivo para pantallas más pequeñas */
+@media (max-width: 768px) {
+    .tarjeta-insumo {
+        flex: 1 1 calc(50% - 16px); /* 2 tarjetas por fila en tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .tarjeta-insumo {
+        flex: 1 1 100%; /* 1 tarjeta por fila en móviles */
+        min-width: unset;
+    }
 }

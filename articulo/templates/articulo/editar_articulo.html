@@ -1,7 +1,126 @@
-<h2>Editar artículo: {{ articulo.nombre }}</h2>
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Guardar cambios</button>
-    <a href="{% url 'lista_articulos' %}">Cancelar</a>
-</form>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css_extra %}
+<style>
+  body {
+    background-color: #e9ecef;
+    font-family: Arial, sans-serif;
+  }
+
+  .form-contenedor {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #2c3e50; /* gris azulado */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.25);
+    color: #fff;
+  }
+
+  .form-contenedor h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  form p {
+    margin-bottom: 15px;
+  }
+
+  form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #ddd;
+  }
+  form textarea#id_descripcion {
+  width: 100%;       /* ocupa todo el ancho */
+  min-height: 100px; /* más alto que los demás campos */
+  resize: vertical;  /* se puede agrandar hacia abajo */
+}
+
+
+  form input,
+  form select,
+  form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: #34495e;
+    color: #fff;
+  }
+
+  form input[type="file"] {
+    background: #2c3e50;
+    padding: 5px;
+  }
+
+  form input:focus,
+  form select:focus,
+  form textarea:focus {
+    border: 1px solid #1abc9c;
+    background: #3c556e;
+  }
+
+  .acciones {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button[type="submit"] {
+    background: #1abc9c; /* verde */
+    color: #fff;
+  }
+
+  button[type="submit"]:hover {
+    background: #16a085;
+  }
+
+  .btn-cancelar {
+    flex: 1;
+    background: #7f8c8d; /* gris */
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn-cancelar:hover {
+    background: #95a5a6;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-contenedor">
+  <h2>Editar artículo: {{ articulo.nombre }}</h2>
+  <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="acciones">
+        <button type="submit">Guardar cambios</button>
+        <a href="{% url 'lista_articulos' %}" class="btn-cancelar">Cancelar</a>
+      </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+   body {
+    background-color: #f5f6fa;
+    font-family: Arial, sans-serif;
+  }
+
+  .contenedor-insumos {
+    padding: 20px;
+  }
+
+  .titulo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  /* Filtro */
+  .filtro {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filtro label {
+    font-weight: bold;
+    color: #444;
+  }
+
+  .filtro select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  /* Grid general */
+  .grid-insumos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .categoria {
+    grid-column: 1 / -1;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0 10px;
+    color: #009688;
+    border-bottom: 2px solid #009688;
+    padding-bottom: 5px;
+  }
+
+  /* Tarjetas con gris */
+  .tarjeta-insumo {
+    background: #e0e0e0; /* gris claro */
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+
+  .tarjeta-insumo:hover {
+    transform: translateY(-5px);
+    background: #d6d6d6; /* gris más oscuro al pasar el mouse */
+  }
+
+  .nombre {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #222;
+  }
+
+  .cantidad {
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #009688;
+  }
+
+  /* Acciones */
+  .acciones {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+  }
+
+  .btn.editar {
+    background-color: #00c853; /* verde */
+    color: #fff;
+  }
+
+  .btn.editar:hover {
+    background-color: #009624;
+  }
+
+  .btn.eliminar {
+    background-color: #f44336; /* rojo */
+    color: #fff;
+  }
+
+  .btn.eliminar:hover {
+    background-color: #c62828;
+  }
+
+  .vacio {
+    font-style: italic;
+    color: #777;
+  }
+</style>
+
+<div class="contenedor-insumos">
+  <h2 class="titulo">Lista de Insumos</h2>
+
+  <!-- Filtro -->
+  <form method="get" class="filtro">
+    <label for="estacion">Filtrar por estación:</label>
+    <select name="estacion" id="estacion" onchange="this.form.submit()">
+      <option value="">Todas</option>
+      {% for estacion in estaciones %}
+        <option value="{{ estacion.id }}" {% if estacion.id == estacion_actual_id %}selected{% endif %}>
+          {{ estacion.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <div class="grid-insumos">
+    {% for categoria, lista_insumos in insumos_por_categoria.items %}
+      <h3 class="categoria">{{ categoria }}</h3>
+      {% for insumo in lista_insumos %}
+        <div class="tarjeta-insumo">
+          <h4 class="nombre">{{ insumo.nombre }}</h4>
+          <p><strong>Categoría:</strong> {{ insumo.categoria_insumo.name }}</p>
+          <p><strong>Estación:</strong> {{ insumo.estacion.nombre }}</p>
+          <p><strong>Medida:</strong> {{ insumo.medida.nombre }}</p>
+          <p class="cantidad"><strong>Total:</strong> {{ insumo.cantidad_total }}</p>
+          <div class="acciones">
+            <a href="{% url 'editar_insumo' insumo.id %}" class="btn editar">Editar</a>
+            <a href="{% url 'eliminar_insumo' insumo.id %}" class="btn eliminar">Eliminar</a>
+          </div>
+        </div>
+      {% endfor %}
+    {% empty %}
+      <p class="vacio">No hay insumos registrados.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

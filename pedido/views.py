@@ -48,7 +48,7 @@ PedidoArticuloFormSet = inlineformset_factory(
     can_delete=True,
     validate_min=0
 )
-class CrearPedidoView(LoginRequiredMixin, CreateView):
+class CrearPedidoView( CreateView):
     model = Pedido
     form_class = PedidoForm
     template_name = "pedido/crear_pedido.html"
@@ -65,8 +65,7 @@ class CrearPedidoView(LoginRequiredMixin, CreateView):
         context['categoria_seleccionada'] = self.request.GET.get("categoria", None)
         context['clientes_con_pedido_activo'] = clientes_con_pedido_activo
 
-        establecimiento = obtener_establecimiento_desde_sesion(self.request)
-        context['articulos'] = Articulo.objects.filter(establecimiento=establecimiento)
+       
 
         # Obtener todos los complementos para el establecimiento actual
         context['complementos'] = Complemento.objects.filter(establecimiento=establecimiento).prefetch_related('subproductos')

@@ -1,5 +1,12 @@
 {% extends 'base.html' %}
 
+
+{% load static %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'caja/css/styles.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container mt-4">
     <h2>Lista de Cajas</h2>

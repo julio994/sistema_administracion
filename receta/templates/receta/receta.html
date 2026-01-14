@@ -4,7 +4,53 @@
 
 {% block css_extra %}
 <link rel="stylesheet" href="{% static 'receta/css/styles.css' %}"> 
+<style>
+  .recetas-table thead {
+      background-color: #dcdcdc; /* gris claro */
+  }
+
+  .recetas-table thead th {
+      color: #333;          /* texto oscuro */
+      font-weight: bold;
+      padding: 12px;
+      text-align: left;
+  }
+
+  .recetas-table tbody td {
+      padding: 10px;
+      border-top: 1px solid #ccc; /* separador entre filas */
+
+  }
+  .btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Botón verde (Editar, Ver, etc.) */
+.btn-verde {
+    background-color: #27ae60; /* verde */
+    color: white;
+}
+.btn-verde:hover {
+    background-color: #1e8449;
+}
+
+/* Botón rojo (Eliminar) */
+.btn-rojo {
+    background-color: #e74c3c; /* rojo */
+    color: white;
+}
+.btn-rojo:hover {
+    background-color: #c0392b;
+}
+</style>
 {% endblock %}
+
 
 {% block content %}
 <div class="container">
@@ -27,7 +73,6 @@
                 <thead>
                     <tr>
                         <th>Producto</th>
-                        <th>Precio</th>
                         <th>Categoría</th>
                         <th>Acciones</th>
                     </tr>
@@ -49,9 +94,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
-                                <p class="articulo-precio-table">${{ receta.articulo.precio }}</p>
-                            </td>
+                            
                             <td>
                                 {% if receta.articulo.categoria_producto %}
                                     <span class="categoria-badge-table">{{ receta.articulo.categoria_producto.nombre }}</span>
@@ -60,21 +103,11 @@
                                 {% endif %}
                             </td>
                             <td>
-                                <div class="acciones-table">
-                                    <a href="{% url 'detalle_receta' receta.id %}" class="btn-table btn-outline-primary-table">
-                                        <i class="fas fa-eye"></i>
-                                        Ver
-                                    </a>
-                                    <a href="#" class="btn-table btn-outline-secondary-table">
-                                        <i class="fas fa-edit"></i>
-                                        Editar
-                                    </a>
-                                    <button class="btn-table btn-outline-danger-table" onclick="confirmarEliminacion({{ receta.id }}, '{{ receta.articulo.nombre }}')">
-                                        <i class="fas fa-trash"></i>
-                                        Eliminar
-                                    </button>
-                                </div>
-                            </td>
+    <a href="{% url 'ver_receta' receta.id %}" class="btn btn-verde">Editar</a>
+    <a href="{% url 'detalle_receta' receta.id %}" class="btn btn-verde">Ver</a>
+    <a href="{% url 'ver_receta' receta.id %}" class="btn btn-rojo">Eliminar</a>
+</td>
+
                         </tr>
                     {% endfor %}
                 </tbody>
